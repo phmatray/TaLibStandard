@@ -681,9 +681,10 @@ signal trigger a .NET strategy.
 
 ### 4.1 The alert payload
 
-The alert message is a free-text field; make it JSON and template it with Pine placeholders:
+The alert message can use Pine placeholders to produce JSON. The following is a template;
+the unquoted numeric placeholder must be substituted before the body is valid JSON:
 
-```json
+```text
 {
   "id": "{{timenow}}-{{ticker}}-{{interval}}",
   "secret": "REPLACE_WITH_YOUR_SHARED_SECRET",
@@ -695,9 +696,11 @@ The alert message is a free-text field; make it JSON and template it with Pine p
 }
 ```
 
-TradingView substitutes the `{{…}}` placeholders and POSTs the result with
-`Content-Type: text/plain` (not `application/json`), so read the raw body rather than relying on
-model binding.
+After substitution, TradingView uses `Content-Type: application/json` when the message is
+valid JSON; other messages use `text/plain`. See its
+[webhook configuration guide](https://www.tradingview.com/support/solutions/43000529348-how-to-configure-webhook-alerts/).
+Reading the raw body below is an implementation choice, not a requirement imposed by TradingView.
+A plain-text body is not necessarily parseable JSON.
 
 ### 4.2 The endpoint
 
@@ -769,8 +772,8 @@ internal interface IReplayGuard
 TradingView webhooks are **unauthenticated HTTP POSTs to a public URL**. Treat the endpoint as
 hostile-facing.
 
-- **HTTPS only.** TradingView will not call plain HTTP endpoints, and the shared secret travels in
-  the body.
+- **Use HTTPS.** Protect the secret in transit and expose the public endpoint on port 443.
+  TradingView documents ports 80 and 443 as the supported webhook ports; other ports are rejected.
 - **Shared secret in the body, compared in constant time.** There is no signature header and no HMAC
   from TradingView, so a secret in the payload is what you have. Compare with
   `CryptographicOperations.FixedTimeEquals`, never with `==` or `string.Equals`.
@@ -792,16 +795,22 @@ hostile-facing.
   Behind a reverse proxy or CDN you must configure `ForwardedHeadersOptions` (and its
   `KnownProxies`/`KnownNetworks`) first, or `RemoteIpAddress` will be your proxy. Check TradingView's
   current published list before deploying; do not copy an IP list out of a blog post.
-- **Replay protection.** Alerts are retried and can be duplicated. Give each alert a unique `id`
-  (the `{{timenow}}-{{ticker}}-{{interval}}` template above works) and consume it exactly once —
-  a `MemoryCache` with the freshness window as TTL is sufficient for a single instance; use Redis
-  with `SET key value NX EX 120` for a cluster.
+- **Replay protection.** Keep an event's `id` stable for retries and different from other events.
+  The template above is illustrative: [`{{timenow}}` has second-level precision](https://www.tradingview.com/support/solutions/43000531021-how-to-use-a-variable-value-in-alert/),
+  so distinct events for the same ticker and interval in one second can collide. Include
+  strategy and event identity appropriate to your producer before using this for execution.
+  An atomic in-memory consume operation can guard a single instance during its lifetime;
+  preserve deduplication state across restarts and use shared durable storage for multiple instances.
 - **Timestamp freshness.** Reject anything older than a couple of minutes so a captured request
   cannot be replayed later, even against a fresh replay-guard store.
 - **Rate limit.** Use ASP.NET Core's built-in rate limiting on this endpoint; a fixed window of a
   few requests per second per IP is generous for alerts and stops floods.
-- **Return fast, act asynchronously.** TradingView times out quickly and retries. Enqueue the order
-  intent and return `202 Accepted`; do not place the order inside the request.
+- **Return fast, act asynchronously.** TradingView cancels a webhook request after three seconds.
+  Its [documented resubmissions](https://www.tradingview.com/support/solutions/43000735201-webhook-resubmission/)
+  apply to HTTP 500–599 responses except 504: up to three retries, five seconds apart.
+  Do not assume every timeout or delivery failure will be retried. Persist/enqueue the order
+  intent before acknowledging receipt. `202 Accepted` does not prove an order was executed;
+  the snippet above returns that status but leaves the actual queue handoff to your application.
 - **Never trust the payload's prices for execution.** `{{close}}` is TradingView's view of the
   market, possibly from a different feed than your broker's. Re-validate against your own data
   before sending an order — and recompute the confirming indicator with TaLibStandard on your own
