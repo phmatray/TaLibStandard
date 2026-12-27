@@ -3,7 +3,7 @@
 
 ## CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\) Constructor
 
-Initializes a new instance of the CandleIndicator class\.
+Represents an abstract base class for candlestick pattern recognition indicators\.
 
 ```csharp
 protected CandleIndicator(T[] open, T[] high, T[] low, T[] close);

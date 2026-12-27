@@ -15,11 +15,13 @@ public abstract class CandleIndicator<T>
 
 `T`
 
+The floating\-point type the price arrays are expressed in\.
+
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → CandleIndicator\<T\>
 
 | Constructors | |
 | :--- | :--- |
-| [CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)](CandleIndicator_T_.CandleIndicator(T[],T[],T[],T[]).md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>\.CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)') | Initializes a new instance of the CandleIndicator class\. |
+| [CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)](CandleIndicator_T_.CandleIndicator(T[],T[],T[],T[]).md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>\.CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)') | Represents an abstract base class for candlestick pattern recognition indicators\. |
 
 | Properties | |
 | :--- | :--- |

@@ -97,6 +97,8 @@ Array of low prices\.
 
 `timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+The number of periods in each rolling window\. Defaults to 14\.
+
 #### Returns
 [MidPriceResult](MidPriceResult.md 'TechnicalAnalysis\.Functions\.MidPriceResult')  
 A MidPriceResult containing the midprice values over each rolling window\.

@@ -15,6 +15,11 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 Implements [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')[LinearRegResult](LinearRegResult.md 'TechnicalAnalysis\.Functions\.LinearRegResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')
 
+### Remarks
+The [TechnicalAnalysis\.Common\.SingleOutputResult\.Real](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.singleoutputresult.real 'TechnicalAnalysis\.Common\.SingleOutputResult\.Real') array holds the linear regression line values\.
+Each value represents the y\-coordinate of the regression line at that point in time,
+calculated using least squares method over the specified lookback period\.
+
 | Constructors | |
 | :--- | :--- |
 | [LinearRegResult\(RetCode, int, int, double\[\]\)](LinearRegResult.LinearRegResult(RetCode,int,int,double[]).md 'TechnicalAnalysis\.Functions\.LinearRegResult\.LinearRegResult\(TechnicalAnalysis\.Common\.RetCode, int, int, double\[\]\)') | Initializes a new instance of the [LinearRegResult](LinearRegResult.md 'TechnicalAnalysis\.Functions\.LinearRegResult') class\. |

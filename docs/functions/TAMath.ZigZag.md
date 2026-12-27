@@ -99,6 +99,8 @@ Array of low prices\.
 
 `deviation` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
+The minimum percentage move required to start a new leg\. Defaults to 5\.0\.
+
 #### Returns
 [ZigZagResult](ZigZagResult.md 'TechnicalAnalysis\.Functions\.ZigZagResult')  
 A ZigZagResult object containing the calculated values and metadata\.

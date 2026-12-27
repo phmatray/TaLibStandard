@@ -111,6 +111,8 @@ An array of closing prices\.
 
 `timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+The number of periods to average over\. Defaults to 14\.
+
 #### Returns
 [NatrResult](NatrResult.md 'TechnicalAnalysis\.Functions\.NatrResult')  
 A NatrResult object containing the calculated values\.

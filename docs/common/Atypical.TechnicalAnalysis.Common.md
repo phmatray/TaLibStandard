@@ -15,7 +15,7 @@
 - **[ArrayExtension](ArrayExtension.md 'TechnicalAnalysis\.Common\.ArrayExtension')** `Class` Provides a set of extension methods for arrays\.
   - **[ToDouble\(this float\[\]\)](ArrayExtension.ToDouble(thisfloat[]).md 'TechnicalAnalysis\.Common\.ArrayExtension\.ToDouble\(this float\[\]\)')** `Method` Converts an array of floats to an array of doubles\.
 - **[CandleIndicator&lt;T&gt;](CandleIndicator_T_.md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>')** `Class` Represents an abstract base class for candlestick pattern recognition indicators\.
-  - **[CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)](CandleIndicator_T_.CandleIndicator(T[],T[],T[],T[]).md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>\.CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)')** `Constructor` Initializes a new instance of the CandleIndicator class\.
+  - **[CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)](CandleIndicator_T_.CandleIndicator(T[],T[],T[],T[]).md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>\.CandleIndicator\(T\[\], T\[\], T\[\], T\[\]\)')** `Constructor` Represents an abstract base class for candlestick pattern recognition indicators\.
   - **[Close](CandleIndicator_T_.Close.md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>\.Close')** `Property` An array of close prices\.
   - **[High](CandleIndicator_T_.High.md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>\.High')** `Property` An array of high prices\.
   - **[Low](CandleIndicator_T_.Low.md 'TechnicalAnalysis\.Common\.CandleIndicator\<T\>\.Low')** `Property` An array of low prices\.
