@@ -99,4 +99,33 @@ public class SinglePassTests
         TAMath.MinMax(values, period).Max.Take(highest.Length).ShouldBe(highest);
         TAMath.MinMax(values, period).Min.Take(lowest.Length).ShouldBe(lowest);
     }
+
+    [Fact]
+    public void Elementwise_SeveralBarsAtATimeGiveTheBitsOfOneBar()
+    {
+        Random random = new(1);
+        double[][] x = [.. Enumerable.Range(0, 4).Select(_ => Enumerable.Range(0, 101).Select(_ => 200 * (random.NextDouble() - 0.3)).ToArray())];
+        x[0][7] = double.NaN;
+        x[1][9] = 0;
+        Func<int, int, double[]>[] functions =
+        [
+            (s, e) => TAMath.Add(s, e, x[0], x[1]).Real, (s, e) => TAMath.Sub(s, e, x[0], x[1]).Real,
+            (s, e) => TAMath.Mult(s, e, x[0], x[1]).Real, (s, e) => TAMath.Div(s, e, x[0], x[1]).Real,
+            (s, e) => TAMath.Ceil(s, e, x[0]).Real, (s, e) => TAMath.Floor(s, e, x[0]).Real, (s, e) => TAMath.Sqrt(s, e, x[0]).Real,
+            (s, e) => TAMath.Mom(s, e, x[0], 5).Real, (s, e) => TAMath.MedPrice(s, e, x[0], x[1]).Real,
+            (s, e) => TAMath.TypPrice(s, e, x[0], x[1], x[2]).Real, (s, e) => TAMath.WclPrice(s, e, x[0], x[1], x[2]).Real,
+            (s, e) => TAMath.AvgPrice(s, e, x[0], x[1], x[2], x[3]).Real
+        ];
+
+        foreach (Func<int, int, double[]> function in functions)
+        {
+            double[] together = function(6, 100);
+            for (int bar = 6; bar <= 100; bar++)
+            {
+                double alone = function(bar, bar)[0];
+                (double.IsNaN(alone) ? double.IsNaN(together[bar - 6]) : BitConverter.DoubleToInt64Bits(together[bar - 6]) == BitConverter.DoubleToInt64Bits(alone))
+                    .ShouldBeTrue($"bar {bar}: {together[bar - 6]:R} instead of {alone:R}");
+            }
+        }
+    }
 }
