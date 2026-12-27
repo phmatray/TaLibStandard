@@ -2,7 +2,8 @@
 
     pip install TA-Lib numpy && python generate.py
 
-Each function runs with its TA-Lib defaults and with one other set of options, on three markets: a random
+Each function runs with its TA-Lib defaults and with one other set of options (and, where it takes a type of
+moving average, with each of them), on three markets: a random
 walk; a coarse price grid full of ties, halted for a while, where tie-breaking shows; and a price near
 0.000000002 that does not move at first, where divisions by zero and absolute thresholds show. The candlestick
 patterns also run on "patterns": for each of them, bars where TA-Lib recognises it.
@@ -109,6 +110,14 @@ def other_options(defaults):
     return options
 
 
+def each_average(defaults):
+    """The defaults, with each type of moving average: some start before the window of a period does."""
+    if any("matype" in name for name in defaults):
+        for average in (*range(10), *range(12, 17)):
+            yield {name: average if "matype" in name else 40 if name == "timeperiod" else value
+                   for name, value in defaults.items()}
+
+
 def main():
     markets = {"walk": market(7, walk), "grid": market(5, grid), "micro": market(3, micro, 16),
                "patterns": patterns()}
@@ -116,9 +125,12 @@ def main():
     for name in talib.get_functions():
         function = abstract.Function(name)
         defaults = dict(function.info["parameters"])
-        for options in [defaults] + ([other_options(defaults)] if defaults else []):
+        usual = [defaults] + ([other_options(defaults)] if defaults else [])
+        for options in usual + [average for average in each_average(defaults) if average not in usual]:
             for key, data in markets.items():
                 names = inputs(function)
+                if options not in usual and key != "walk":
+                    continue
                 if key == "patterns" and not name.startswith("CDL"):
                     continue
                 result = getattr(talib, name)(*[data[n] for n in names], **options)

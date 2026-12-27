@@ -68,6 +68,27 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "Trima",
             "Wma",
             "ZigZag",  # TaLibStandard extension, no TA-Lib C equivalent
+            "AccBands",
+            "Alligator",
+            "Alma",
+            "Ce",
+            "Cksp",
+            "Cpr",
+            "Donchian",
+            "Frama",
+            "Hma",
+            "Ichimoku",
+            "Kc",
+            "MaEnv",
+            "Mcgd",
+            "Rma",
+            "Ssf",
+            "Supertrend",
+            "SwakButter",
+            "SwakGauss",
+            "Vidya",
+            "Vwma",
+            "Zlema",
         ],
     ),
     (
@@ -104,6 +125,42 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "Trix",
             "UltOsc",
             "WillR",
+            "Ac",
+            "Ao",
+            "Asi",
+            "Cg",
+            "Chop",
+            "ChopTr",
+            "Cmou",
+            "Coppock",
+            "Crsi",
+            "Cti",
+            "Dosc",
+            "Dpo",
+            "Er",
+            "Eri",
+            "Fisher",
+            "Fosc",
+            "Fractal",
+            "Gator",
+            "Ibs",
+            "Imi",
+            "Kdj",
+            "Kst",
+            "KstExt",
+            "Macdv",
+            "Pso",
+            "Psy",
+            "QStick",
+            "Si",
+            "Smi",
+            "SqzMom",
+            "Stc",
+            "Tsi",
+            "Vhf",
+            "Vortex",
+            "Wad",
+            "WaveTrend",
         ],
     ),
     (
@@ -113,6 +170,17 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "Ad",  # TA-Lib AD (Chaikin A/D Line)
             "AdOsc",  # TA-Lib ADOSC (Chaikin A/D Oscillator)
             "Obv",
+            "Cmf",
+            "Efi",
+            "Emv",
+            "Kvo",
+            "MarketFi",
+            "Nvi",
+            "Pvi",
+            "Pvo",
+            "Pvt",
+            "Rvol",
+            "Vwap",
         ],
     ),
     (
@@ -122,6 +190,16 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "Atr",
             "Natr",
             "TrueRange",  # TA-Lib TRANGE
+            "Adr",
+            "Bbw",
+            "Cvi",
+            "Massi",
+            "PercentB",
+            "RogersSatchell",
+            "Rvi",
+            "Rvir",
+            "Ulcer",
+            "UlcerRoll",
         ],
     ),
     (
@@ -132,6 +210,8 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "MedPrice",
             "TypPrice",
             "WclPrice",
+            "AvgDev",
+            "Ha",
         ],
     ),
     (
@@ -143,6 +223,9 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "HtPhasor",  # TA-Lib HT_PHASOR
             "HtSine",  # TA-Lib HT_SINE
             "HtTrendMode",  # TA-Lib HT_TRENDMODE
+            "Swak2Php",
+            "SwakBp",
+            "SwakHp",
         ],
     ),
     (
@@ -163,6 +246,13 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "StdDev",
             "Tsf",
             "Variance",  # TA-Lib VAR
+            "Kurtosis",
+            "Median",
+            "PercentRank",
+            "Percentile",
+            "Sharpe",
+            "Skew",
+            "Sortino",
         ],
     ),
     (
@@ -201,6 +291,7 @@ CATEGORIES: list[tuple[str, str, list[str]]] = [
             "Mult",
             "Sub",
             "Sum",
+            "CumSum",
         ],
     ),
 ]
@@ -508,7 +599,26 @@ def discover_functions(repo_root: str) -> list[EntryPoint]:
         if os.path.isfile(result_path):
             entry.outputs = parse_outputs(result_path)
         entry_points.append(entry)
-    return entry_points
+    by_name = {entry.name: entry for entry in entry_points}
+    for overload in parse_overloads(os.path.join(container, "TAMath.WholeSeries.cs")):
+        by_name[overload.name].overloads.append(overload)
+    return entry_points + discover_imported(os.path.join(container, "TaLib"))
+
+
+def discover_imported(folder: str) -> list[EntryPoint]:
+    """The functions that import.py takes from TA-Lib: all in one file, and their results in another."""
+    results = read_source(os.path.join(folder, "TaLibResults.cs"))
+    outputs = {
+        record.split(" ", 1)[0]: AUTO_PROPERTY_RE.findall(record)
+        for record in results.split("public record ")[1:]
+    }
+    entries: dict[str, EntryPoint] = {}
+    for overload in parse_overloads(os.path.join(folder, "TAMath.TaLib.cs")):
+        overload.summary = re.split(r"(?<=[^.A-Z][.])\s+(?=[A-Z])", overload.summary)[0]
+        entry = entries.setdefault(overload.name, EntryPoint(name=overload.name, holder="TAMath", source_folder="TaLib"))
+        entry.overloads.append(overload)
+        entry.outputs = outputs[overload.return_type]
+    return list(entries.values())
 
 
 def discover_candles(repo_root: str) -> list[EntryPoint]:

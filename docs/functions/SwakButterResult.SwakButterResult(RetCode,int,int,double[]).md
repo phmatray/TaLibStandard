@@ -1,0 +1,35 @@
+#### [TechnicalAnalysis\.Functions](Atypical.TechnicalAnalysis.Functions.md 'Atypical\.TechnicalAnalysis\.Functions')
+### [TechnicalAnalysis\.Functions](Atypical.TechnicalAnalysis.Functions.md#TechnicalAnalysis.Functions 'TechnicalAnalysis\.Functions').[SwakButterResult](SwakButterResult.md 'TechnicalAnalysis\.Functions\.SwakButterResult')
+
+## SwakButterResult\(RetCode, int, int, double\[\]\) Constructor
+
+Creates the result\.
+
+```csharp
+public SwakButterResult(TechnicalAnalysis.Common.RetCode retCode, int begIdx, int nbElement, double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.SwakButterResult.SwakButterResult(TechnicalAnalysis.Common.RetCode,int,int,double[]).retCode'></a>
+
+`retCode` [TechnicalAnalysis\.Common\.RetCode](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.retcode 'TechnicalAnalysis\.Common\.RetCode')
+
+Whether the calculation succeeded\.
+
+<a name='TechnicalAnalysis.Functions.SwakButterResult.SwakButterResult(TechnicalAnalysis.Common.RetCode,int,int,double[]).begIdx'></a>
+
+`begIdx` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The bar of the first value\.
+
+<a name='TechnicalAnalysis.Functions.SwakButterResult.SwakButterResult(TechnicalAnalysis.Common.RetCode,int,int,double[]).nbElement'></a>
+
+`nbElement` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of values\.
+
+<a name='TechnicalAnalysis.Functions.SwakButterResult.SwakButterResult(TechnicalAnalysis.Common.RetCode,int,int,double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The filtered line, on the same scale as the input\.

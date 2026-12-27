@@ -193,3 +193,12 @@ generated_code = true
 # ---------------------------------------------------------------------------
 [**/*{Tests,Test,Specs}/**.cs]
 dotnet_diagnostic.IDE0058.severity = none    # expression value never used (Assert/builder calls)
+
+# Written by TaLib/import.py
+[src/TechnicalAnalysis.Functions/TaLib/TaLib{Core,Results}.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
+
+[src/TechnicalAnalysis.Functions/TaLib/TAMath.TaLib.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
