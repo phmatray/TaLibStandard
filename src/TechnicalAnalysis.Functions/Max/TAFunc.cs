@@ -4,8 +4,6 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
-using TechnicalAnalysis.Proved;
-
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -54,12 +52,7 @@ public static partial class TAFunc
             return Success;
         }
 
-        int highest = -1;
-        for (int today = startIdx; today <= endIdx; today++)
-        {
-            highest = Extreme.Highest(inReal, today - optInTimePeriod + 1, today, highest);
-            outReal[today - startIdx] = inReal[highest];
-        }
+        WindowExtremes.Highest(inReal, startIdx, endIdx, optInTimePeriod, outReal);
 
         outBegIdx = startIdx;
         outNBElement = endIdx - startIdx + 1;

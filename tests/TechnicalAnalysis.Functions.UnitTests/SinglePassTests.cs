@@ -79,4 +79,24 @@ public class SinglePassTests
             together.Select(results => results[bar - period + 1]).ShouldBe(alone);
         }
     }
+
+    [Theory]
+    [InlineData(2, false)]
+    [InlineData(14, false)]
+    [InlineData(14, true)]
+    [InlineData(299, false)]
+    public void Extremes_MatchTheProvedSearch(int period, bool withNaN)
+    {
+        Random random = new(1);
+        double[] values = [.. Enumerable.Range(0, 300).Select(_ => withNaN && random.Next(20) == 0 ? double.NaN : random.Next(-9, 10))];
+
+        // MaxIndex and MinIndex go through the search that Probatum proves.
+        double[] highest = [.. TAMath.MaxIndex(values, period).Integers.Take(301 - period).Select(bar => values[bar])];
+        double[] lowest = [.. TAMath.MinIndex(values, period).Integers.Take(301 - period).Select(bar => values[bar])];
+
+        TAMath.Max(values, period).Real.Take(highest.Length).ShouldBe(highest);
+        TAMath.Min(values, period).Real.Take(lowest.Length).ShouldBe(lowest);
+        TAMath.MinMax(values, period).Max.Take(highest.Length).ShouldBe(highest);
+        TAMath.MinMax(values, period).Min.Take(lowest.Length).ShouldBe(lowest);
+    }
 }
