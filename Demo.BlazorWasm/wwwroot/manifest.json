@@ -1,11 +1,11 @@
 {
-  "name": "TaLibStandard Technical Analysis Demo",
-  "short_name": "TaLib Demo",
-  "description": "A Blazor WebAssembly demo application for technical analysis using TaLibStandard library",
+  "name": "TaLibStandard reference",
+  "short_name": "TaLibStandard",
+  "description": "Interactive reference for the TaLibStandard technical analysis functions.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#1e1e2e",
-  "theme_color": "#7e57c2",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "prefer_related_applications": false,
   "icons": [
     {

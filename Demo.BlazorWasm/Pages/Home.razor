@@ -1,118 +1,86 @@
 @page "/"
-@using Demo.BlazorWasm.Components
-@inject IJSRuntime Js
+@page "/indicators"
+@page "/candlesticks"
+@implements IDisposable
 
-<PageTitle>TaLibStandard — technical analysis for .NET</PageTitle>
+<PageTitle>TaLibStandard: technical analysis functions for .NET</PageTitle>
 
-<section class="hero">
-        <div>
-            <p class="eyebrow">Technical analysis for .NET</p>
+<div class="page">
+    <h1 tabindex="-1">Technical analysis functions for .NET</h1>
+    <p class="lede">
+        TaLibStandard is a C# port of TA-Lib with no native dependency: @Catalog.All.Count(f => !f.IsPattern) indicators over
+        <code>double</code> and <code>float</code>, and @Catalog.All.Count(f => f.IsPattern) candlestick patterns over any
+        floating-point type. Every page computes its function live, so you can tune it and copy the call.
+    </p>
 
-            <h1>Every indicator, and the <em>exact bar</em> it starts on.</h1>
-
-            <p class="lede">
-                A C# port of TA-Lib with 159 entry points, generic math across
-                <span class="mono">double</span>, <span class="mono">float</span> and
-                <span class="mono">decimal</span>, and an output contract precise enough to line
-                up against your price series without guesswork.
-            </p>
-
-            <div class="install">
-                <code><span class="dim">$</span> dotnet add package Atypical.TechnicalAnalysis</code>
-                <button type="button" class="copy-btn" @onclick="Copy">@_copyLabel</button>
-            </div>
-
-            <div class="hero-links">
-                <a href="indicators">Try an indicator</a>
-                <a href="https://github.com/phmatray/TaLibStandard/blob/dev/docs/guides/getting-started.md">Getting started</a>
-                <a href="https://github.com/phmatray/TaLibStandard">Source</a>
-            </div>
-        </div>
-
-        <LookbackFigure />
-    </section>
-
-    <section class="section">
-        <div class="section-head">
-            <h2>What it covers</h2>
-            <span class="count">159 entry points</span>
-        </div>
-
-        <div class="grid">
-            <div class="cell">
-                <span class="n">98</span>
-                <h3>Indicator functions</h3>
-                <p>
-                    Moving averages, oscillators, volatility, volume, cycle and statistics — the
-                    full TA-Lib function set, ported and covered by tests.
-                </p>
-            </div>
-            <div class="cell">
-                <span class="n">61</span>
-                <h3>Candlestick patterns</h3>
-                <p>
-                    Doji through Three Line Strike, each returning a signed score per bar so you
-                    can act on direction rather than a boolean.
-                </p>
-            </div>
-            <div class="cell">
-                <span class="n">3</span>
-                <h3>Numeric types</h3>
-                <p>
-                    Generic math runs the same pattern code over <span class="mono">double</span>,
-                    <span class="mono">float</span> or <span class="mono">decimal</span> without a cast.
-                </p>
-            </div>
-            <div class="cell">
-                <span class="n">0</span>
-                <h3>Native dependencies</h3>
-                <p>
-                    Managed end to end, so it runs anywhere .NET runs — including in this page,
-                    compiled to WebAssembly.
-                </p>
-            </div>
+    <section>
+        <h2>Install</h2>
+        <p class="requirement">Requires .NET 10 or later.</p>
+        <div class="pair">
+            <Code Label="Indicators" Text="dotnet add package Atypical.TechnicalAnalysis.Functions" />
+            <Code Label="Candlestick patterns" Text="dotnet add package Atypical.TechnicalAnalysis.Candles" />
         </div>
     </section>
 
-    <section class="section">
-        <div class="section-head">
-            <h2>Explore</h2>
-        </div>
-
-        <div class="grid">
-            <a class="cell" href="indicators">
-                <span class="k">Indicators</span>
-                <h3>Compute and plot</h3>
-                <p>Pick an indicator and a period, then see the result over a price series.</p>
-            </a>
-            <a class="cell" href="candlesticks">
-                <span class="k">Patterns</span>
-                <h3>Detect candlesticks</h3>
-                <p>Run pattern recognition across a series and mark every hit on the chart.</p>
-            </a>
-            <a class="cell" href="analysis">
-                <span class="k">Analysis</span>
-                <h3>Combine signals</h3>
-                <p>Layer several indicators over one instrument and read them together.</p>
-            </a>
-            <a class="cell" href="math">
-                <span class="k">Math</span>
-                <h3>Transform series</h3>
-                <p>The arithmetic and trigonometric helpers the indicators are built from.</p>
-            </a>
+    <section>
+        <h2>Read a result</h2>
+        <div class="pair">
+            <div class="copy">
+                <p>
+                    Most functions need a few bars before they can answer. The result tells you where its values start:
+                    element <code>k</code> of an output belongs to bar <code>BegIdx + k</code>, and only the first
+                    <code>NBElement</code> elements are results.
+                </p>
+                <p>
+                    The rest of the array is zero padding, so <code>result.Real[^1]</code> is not the latest value.
+                    Use <code>result.Real[result.NBElement - 1]</code>, and check that <code>NBElement</code> is not zero.
+                </p>
+                <PriceChart Function="Rsi" Run="Run" Bars="Bars" Source="ARC" ThemeName="@Theme.Theme" Height="330"
+                            Label="@($"Relative Strength Index on {Bars.Count} bars. Its first value is at bar {Run.BegIdx}.")" />
+                <p class="chart-note">The first value is at bar @Run.BegIdx. Prices are synthetic. <a href="functions/Rsi">Tune this function</a></p>
+            </div>
+            <Code Text="@Rsi.Example(a => a.Default, "Real")" />
         </div>
     </section>
+
+    <section>
+        <h2>All functions</h2>
+        @foreach (IGrouping<string, LibraryFunction> group in Catalog.All.GroupBy(f => f.Category))
+        {
+            <h3>@group.Key</h3>
+            <ul class="index">
+                @foreach (LibraryFunction function in group)
+                {
+                    <li><a href="functions/@function.Name"><code>@function.Name</code> @function.Title</a></li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="copy">
+        <h2>Same values as TA-Lib</h2>
+        <p>
+            The tests compare every function with TA-Lib 0.8.4, except <a href="functions/ZigZag">ZigZag</a>, which
+            follows another algorithm.
+        </p>
+        <p>
+            TaLibStandard is free software under the
+            <a href="https://github.com/phmatray/TaLibStandard/blob/dev/LICENSE">GPL-3.0 licence</a>. Report a problem
+            on <a href="https://github.com/phmatray/TaLibStandard/issues">GitHub</a>.
+        </p>
+    </section>
+</div>
 
 @code {
-    private string _copyLabel = "Copy";
+    private static readonly LibraryFunction Rsi = Catalog.Find("Rsi")!;
+    private static readonly List<Bar> Bars = Market.Generate(Market.Instruments[0], 60);
+    private static readonly Run Run = Rsi.Compute(Bars, Bars, arg => arg.Default);
 
-    private async Task Copy()
-    {
-        bool copied = await Js.InvokeAsync<bool>("taLib.copy", "dotnet add package Atypical.TechnicalAnalysis");
-        _copyLabel = copied ? "Copied" : "Press ⌘C";
-        StateHasChanged();
+    [CascadingParameter] public ThemeProvider Theme { get; set; } = null!;
 
-        await Task.Delay(1600);
-        _copyLabel = "Copy";
-    }
+    protected override void OnInitialized() => Theme.ThemeChanged += Refresh;
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Theme.ThemeChanged -= Refresh;
 }

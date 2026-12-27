@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T01:53:48Z",
+  "title": "Design System: TaLibStandard reference site",
+  "extensions": {
+    "colorMeta": {
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.072 263)",
+          "oklch(26% 0.126 263)",
+          "oklch(38% 0.181 263)",
+          "oklch(49% 0.215 263)",
+          "oklch(61% 0.215 263)",
+          "oklch(72% 0.171 263)",
+          "oklch(84% 0.101 263)",
+          "oklch(95% 0.031 263)"
+        ]
+      },
+      "on-signal-blue": {
+        "role": "neutral",
+        "displayName": "On Signal Blue",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "oklch(15% 0.001 265)",
+          "oklch(26% 0.002 265)",
+          "oklch(38% 0.002 265)",
+          "oklch(49% 0.003 265)",
+          "oklch(61% 0.003 265)",
+          "oklch(72% 0.002 265)",
+          "oklch(84% 0.001 265)",
+          "oklch(95% 0.000 265)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe3e8",
+        "tonalRamp": [
+          "oklch(15% 0.003 254)",
+          "oklch(26% 0.005 254)",
+          "oklch(38% 0.007 254)",
+          "oklch(49% 0.008 254)",
+          "oklch(61% 0.008 254)",
+          "oklch(72% 0.006 254)",
+          "oklch(84% 0.004 254)",
+          "oklch(95% 0.001 254)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1f29",
+        "tonalRamp": [
+          "oklch(15% 0.007 264)",
+          "oklch(26% 0.012 264)",
+          "oklch(38% 0.017 264)",
+          "oklch(49% 0.021 264)",
+          "oklch(61% 0.021 264)",
+          "oklch(72% 0.016 264)",
+          "oklch(84% 0.010 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#596273",
+        "tonalRamp": [
+          "oklch(15% 0.010 263)",
+          "oklch(26% 0.017 263)",
+          "oklch(38% 0.025 263)",
+          "oklch(49% 0.029 263)",
+          "oklch(61% 0.029 263)",
+          "oklch(72% 0.023 263)",
+          "oklch(84% 0.014 263)",
+          "oklch(95% 0.004 263)"
+        ]
+      },
+      "warning": {
+        "role": "warning",
+        "displayName": "Warning",
+        "canonical": "#8a5300",
+        "tonalRamp": [
+          "oklch(15% 0.036 67)",
+          "oklch(26% 0.064 67)",
+          "oklch(38% 0.092 67)",
+          "oklch(49% 0.109 67)",
+          "oklch(61% 0.109 67)",
+          "oklch(72% 0.087 67)",
+          "oklch(84% 0.051 67)",
+          "oklch(95% 0.016 67)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#c4202f",
+        "tonalRamp": [
+          "oklch(15% 0.065 23)",
+          "oklch(26% 0.115 23)",
+          "oklch(38% 0.165 23)",
+          "oklch(49% 0.196 23)",
+          "oklch(61% 0.196 23)",
+          "oklch(72% 0.156 23)",
+          "oklch(84% 0.092 23)",
+          "oklch(95% 0.028 23)"
+        ]
+      },
+      "signal-blue-dark": {
+        "role": "primary",
+        "displayName": "Signal Blue Dark",
+        "canonical": "#7aa7ff",
+        "tonalRamp": [
+          "oklch(15% 0.046 263)",
+          "oklch(26% 0.081 263)",
+          "oklch(38% 0.116 263)",
+          "oklch(49% 0.137 263)",
+          "oklch(61% 0.137 263)",
+          "oklch(72% 0.109 263)",
+          "oklch(84% 0.064 263)",
+          "oklch(95% 0.020 263)"
+        ]
+      },
+      "on-signal-blue-dark": {
+        "role": "neutral",
+        "displayName": "On Signal Blue Dark",
+        "canonical": "#0b1220",
+        "tonalRamp": [
+          "oklch(15% 0.010 263)",
+          "oklch(26% 0.018 263)",
+          "oklch(38% 0.026 263)",
+          "oklch(49% 0.031 263)",
+          "oklch(61% 0.031 263)",
+          "oklch(72% 0.025 263)",
+          "oklch(84% 0.015 263)",
+          "oklch(95% 0.004 263)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Ground Dark",
+        "canonical": "#0f1115",
+        "tonalRamp": [
+          "oklch(15% 0.003 264)",
+          "oklch(26% 0.005 264)",
+          "oklch(38% 0.007 264)",
+          "oklch(49% 0.009 264)",
+          "oklch(61% 0.009 264)",
+          "oklch(72% 0.007 264)",
+          "oklch(84% 0.004 264)",
+          "oklch(95% 0.001 264)"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Panel Dark",
+        "canonical": "#171a20",
+        "tonalRamp": [
+          "oklch(15% 0.004 264)",
+          "oklch(26% 0.007 264)",
+          "oklch(38% 0.011 264)",
+          "oklch(49% 0.013 264)",
+          "oklch(61% 0.013 264)",
+          "oklch(72% 0.010 264)",
+          "oklch(84% 0.006 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Dark",
+        "canonical": "#2b303a",
+        "tonalRamp": [
+          "oklch(15% 0.006 264)",
+          "oklch(26% 0.011 264)",
+          "oklch(38% 0.016 264)",
+          "oklch(49% 0.019 264)",
+          "oklch(61% 0.019 264)",
+          "oklch(72% 0.015 264)",
+          "oklch(84% 0.009 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink Dark",
+        "canonical": "#e6e8ec",
+        "tonalRamp": [
+          "oklch(15% 0.002 265)",
+          "oklch(26% 0.003 265)",
+          "oklch(38% 0.005 265)",
+          "oklch(49% 0.006 265)",
+          "oklch(61% 0.006 265)",
+          "oklch(72% 0.005 265)",
+          "oklch(84% 0.003 265)",
+          "oklch(95% 0.001 265)"
+        ]
+      },
+      "slate-dark": {
+        "role": "neutral",
+        "displayName": "Slate Dark",
+        "canonical": "#a0a8b6",
+        "tonalRamp": [
+          "oklch(15% 0.007 262)",
+          "oklch(26% 0.013 262)",
+          "oklch(38% 0.019 262)",
+          "oklch(49% 0.022 262)",
+          "oklch(61% 0.022 262)",
+          "oklch(72% 0.018 262)",
+          "oklch(84% 0.010 262)",
+          "oklch(95% 0.003 262)"
+        ]
+      },
+      "warning-dark": {
+        "role": "warning",
+        "displayName": "Warning Dark",
+        "canonical": "#f0b45a",
+        "tonalRamp": [
+          "oklch(15% 0.042 75)",
+          "oklch(26% 0.075 75)",
+          "oklch(38% 0.107 75)",
+          "oklch(49% 0.127 75)",
+          "oklch(61% 0.127 75)",
+          "oklch(72% 0.101 75)",
+          "oklch(84% 0.060 75)",
+          "oklch(95% 0.018 75)"
+        ]
+      },
+      "error-dark": {
+        "role": "error",
+        "displayName": "Error Dark",
+        "canonical": "#ff7a85",
+        "tonalRamp": [
+          "oklch(15% 0.054 17)",
+          "oklch(26% 0.095 17)",
+          "oklch(38% 0.136 17)",
+          "oklch(49% 0.162 17)",
+          "oklch(61% 0.162 17)",
+          "oklch(72% 0.129 17)",
+          "oklch(84% 0.076 17)",
+          "oklch(95% 0.023 17)"
+        ]
+      },
+      "code-ground": {
+        "role": "code",
+        "displayName": "Code Ground",
+        "canonical": "#12161f",
+        "tonalRamp": [
+          "oklch(15% 0.006 266)",
+          "oklch(26% 0.011 266)",
+          "oklch(38% 0.016 266)",
+          "oklch(49% 0.019 266)",
+          "oklch(61% 0.019 266)",
+          "oklch(72% 0.015 266)",
+          "oklch(84% 0.009 266)",
+          "oklch(95% 0.003 266)"
+        ]
+      },
+      "code-line": {
+        "role": "code",
+        "displayName": "Code Line",
+        "canonical": "#272d3a",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(26% 0.015 265)",
+          "oklch(38% 0.021 265)",
+          "oklch(49% 0.025 265)",
+          "oklch(61% 0.025 265)",
+          "oklch(72% 0.020 265)",
+          "oklch(84% 0.012 265)",
+          "oklch(95% 0.004 265)"
+        ]
+      },
+      "code-ground-dark": {
+        "role": "code",
+        "displayName": "Code Ground Dark",
+        "canonical": "#171a20",
+        "tonalRamp": [
+          "oklch(15% 0.004 264)",
+          "oklch(26% 0.007 264)",
+          "oklch(38% 0.011 264)",
+          "oklch(49% 0.013 264)",
+          "oklch(61% 0.013 264)",
+          "oklch(72% 0.010 264)",
+          "oklch(84% 0.006 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "code-line-dark": {
+        "role": "code",
+        "displayName": "Code Line Dark",
+        "canonical": "#2b303a",
+        "tonalRamp": [
+          "oklch(15% 0.006 264)",
+          "oklch(26% 0.011 264)",
+          "oklch(38% 0.016 264)",
+          "oklch(49% 0.019 264)",
+          "oklch(61% 0.019 264)",
+          "oklch(72% 0.015 264)",
+          "oklch(84% 0.009 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "code-text": {
+        "role": "code",
+        "displayName": "Code Text",
+        "canonical": "#dfe4ee",
+        "tonalRamp": [
+          "oklch(15% 0.005 264)",
+          "oklch(26% 0.009 264)",
+          "oklch(38% 0.012 264)",
+          "oklch(49% 0.015 264)",
+          "oklch(61% 0.015 264)",
+          "oklch(72% 0.012 264)",
+          "oklch(84% 0.007 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "code-label": {
+        "role": "code",
+        "displayName": "Code Label",
+        "canonical": "#a7b0c0",
+        "tonalRamp": [
+          "oklch(15% 0.008 262)",
+          "oklch(26% 0.015 262)",
+          "oklch(38% 0.021 262)",
+          "oklch(49% 0.025 262)",
+          "oklch(61% 0.025 262)",
+          "oklch(72% 0.020 262)",
+          "oklch(84% 0.012 262)",
+          "oklch(95% 0.004 262)"
+        ]
+      },
+      "code-comment": {
+        "role": "code",
+        "displayName": "Code Comment",
+        "canonical": "#97a1b3",
+        "tonalRamp": [
+          "oklch(15% 0.010 262)",
+          "oklch(26% 0.017 262)",
+          "oklch(38% 0.024 262)",
+          "oklch(49% 0.029 262)",
+          "oklch(61% 0.029 262)",
+          "oklch(72% 0.023 262)",
+          "oklch(84% 0.013 262)",
+          "oklch(95% 0.004 262)"
+        ]
+      },
+      "code-keyword": {
+        "role": "code",
+        "displayName": "Code Keyword",
+        "canonical": "#c4a7ff",
+        "tonalRamp": [
+          "oklch(15% 0.042 299)",
+          "oklch(26% 0.074 299)",
+          "oklch(38% 0.106 299)",
+          "oklch(49% 0.126 299)",
+          "oklch(61% 0.126 299)",
+          "oklch(72% 0.100 299)",
+          "oklch(84% 0.059 299)",
+          "oklch(95% 0.018 299)"
+        ]
+      },
+      "code-string": {
+        "role": "code",
+        "displayName": "Code String",
+        "canonical": "#8fd6a8",
+        "tonalRamp": [
+          "oklch(15% 0.032 155)",
+          "oklch(26% 0.057 155)",
+          "oklch(38% 0.081 155)",
+          "oklch(49% 0.097 155)",
+          "oklch(61% 0.097 155)",
+          "oklch(72% 0.077 155)",
+          "oklch(84% 0.045 155)",
+          "oklch(95% 0.014 155)"
+        ]
+      },
+      "code-number": {
+        "role": "code",
+        "displayName": "Code Number",
+        "canonical": "#ffb981",
+        "tonalRamp": [
+          "oklch(15% 0.036 59)",
+          "oklch(26% 0.064 59)",
+          "oklch(38% 0.091 59)",
+          "oklch(49% 0.108 59)",
+          "oklch(61% 0.108 59)",
+          "oklch(72% 0.086 59)",
+          "oklch(84% 0.051 59)",
+          "oklch(95% 0.015 59)"
+        ]
+      },
+      "code-argument": {
+        "role": "code",
+        "displayName": "Code Argument",
+        "canonical": "#8db4ff",
+        "tonalRamp": [
+          "oklch(15% 0.039 263)",
+          "oklch(26% 0.068 263)",
+          "oklch(38% 0.098 263)",
+          "oklch(49% 0.116 263)",
+          "oklch(61% 0.116 263)",
+          "oklch(72% 0.093 263)",
+          "oklch(84% 0.055 263)",
+          "oklch(95% 0.017 263)"
+        ]
+      },
+      "chart-up": {
+        "role": "chart",
+        "displayName": "Chart Up",
+        "canonical": "#089981",
+        "tonalRamp": [
+          "oklch(15% 0.038 176)",
+          "oklch(26% 0.066 176)",
+          "oklch(38% 0.095 176)",
+          "oklch(49% 0.113 176)",
+          "oklch(61% 0.113 176)",
+          "oklch(72% 0.090 176)",
+          "oklch(84% 0.053 176)",
+          "oklch(95% 0.016 176)"
+        ]
+      },
+      "chart-down": {
+        "role": "chart",
+        "displayName": "Chart Down",
+        "canonical": "#e5394a",
+        "tonalRamp": [
+          "oklch(15% 0.069 21)",
+          "oklch(26% 0.122 21)",
+          "oklch(38% 0.174 21)",
+          "oklch(49% 0.207 21)",
+          "oklch(61% 0.207 21)",
+          "oklch(72% 0.165 21)",
+          "oklch(84% 0.097 21)",
+          "oklch(95% 0.030 21)"
+        ]
+      },
+      "chart-grid": {
+        "role": "chart",
+        "displayName": "Chart Grid",
+        "canonical": "#f0f2f5",
+        "tonalRamp": [
+          "oklch(15% 0.002 258)",
+          "oklch(26% 0.003 258)",
+          "oklch(38% 0.004 258)",
+          "oklch(49% 0.005 258)",
+          "oklch(61% 0.005 258)",
+          "oklch(72% 0.004 258)",
+          "oklch(84% 0.002 258)",
+          "oklch(95% 0.001 258)"
+        ]
+      },
+      "chart-1": {
+        "role": "chart",
+        "displayName": "Chart 1",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.072 263)",
+          "oklch(26% 0.126 263)",
+          "oklch(38% 0.181 263)",
+          "oklch(49% 0.215 263)",
+          "oklch(61% 0.215 263)",
+          "oklch(72% 0.171 263)",
+          "oklch(84% 0.101 263)",
+          "oklch(95% 0.031 263)"
+        ]
+      },
+      "chart-2": {
+        "role": "chart",
+        "displayName": "Chart 2",
+        "canonical": "#c2570c",
+        "tonalRamp": [
+          "oklch(15% 0.052 47)",
+          "oklch(26% 0.092 47)",
+          "oklch(38% 0.131 47)",
+          "oklch(49% 0.156 47)",
+          "oklch(61% 0.156 47)",
+          "oklch(72% 0.124 47)",
+          "oklch(84% 0.073 47)",
+          "oklch(95% 0.022 47)"
+        ]
+      },
+      "chart-3": {
+        "role": "chart",
+        "displayName": "Chart 3",
+        "canonical": "#7c3aed",
+        "tonalRamp": [
+          "oklch(15% 0.082 293)",
+          "oklch(26% 0.145 293)",
+          "oklch(38% 0.207 293)",
+          "oklch(49% 0.247 293)",
+          "oklch(61% 0.247 293)",
+          "oklch(72% 0.196 293)",
+          "oklch(84% 0.116 293)",
+          "oklch(95% 0.035 293)"
+        ]
+      },
+      "chart-up-dark": {
+        "role": "chart",
+        "displayName": "Chart Up Dark",
+        "canonical": "#26b59d",
+        "tonalRamp": [
+          "oklch(15% 0.040 178)",
+          "oklch(26% 0.071 178)",
+          "oklch(38% 0.101 178)",
+          "oklch(49% 0.120 178)",
+          "oklch(61% 0.120 178)",
+          "oklch(72% 0.096 178)",
+          "oklch(84% 0.056 178)",
+          "oklch(95% 0.017 178)"
+        ]
+      },
+      "chart-down-dark": {
+        "role": "chart",
+        "displayName": "Chart Down Dark",
+        "canonical": "#f2616e",
+        "tonalRamp": [
+          "oklch(15% 0.059 18)",
+          "oklch(26% 0.105 18)",
+          "oklch(38% 0.150 18)",
+          "oklch(49% 0.178 18)",
+          "oklch(61% 0.178 18)",
+          "oklch(72% 0.142 18)",
+          "oklch(84% 0.084 18)",
+          "oklch(95% 0.025 18)"
+        ]
+      },
+      "chart-grid-dark": {
+        "role": "chart",
+        "displayName": "Chart Grid Dark",
+        "canonical": "#1b1f26",
+        "tonalRamp": [
+          "oklch(15% 0.005 262)",
+          "oklch(26% 0.009 262)",
+          "oklch(38% 0.012 262)",
+          "oklch(49% 0.015 262)",
+          "oklch(61% 0.015 262)",
+          "oklch(72% 0.012 262)",
+          "oklch(84% 0.007 262)",
+          "oklch(95% 0.002 262)"
+        ]
+      },
+      "chart-1-dark": {
+        "role": "chart",
+        "displayName": "Chart 1 Dark",
+        "canonical": "#7aa7ff",
+        "tonalRamp": [
+          "oklch(15% 0.046 263)",
+          "oklch(26% 0.081 263)",
+          "oklch(38% 0.116 263)",
+          "oklch(49% 0.137 263)",
+          "oklch(61% 0.137 263)",
+          "oklch(72% 0.109 263)",
+          "oklch(84% 0.064 263)",
+          "oklch(95% 0.020 263)"
+        ]
+      },
+      "chart-2-dark": {
+        "role": "chart",
+        "displayName": "Chart 2 Dark",
+        "canonical": "#f59e5b",
+        "tonalRamp": [
+          "oklch(15% 0.044 57)",
+          "oklch(26% 0.078 57)",
+          "oklch(38% 0.112 57)",
+          "oklch(49% 0.133 57)",
+          "oklch(61% 0.133 57)",
+          "oklch(72% 0.106 57)",
+          "oklch(84% 0.062 57)",
+          "oklch(95% 0.019 57)"
+        ]
+      },
+      "chart-3-dark": {
+        "role": "chart",
+        "displayName": "Chart 3 Dark",
+        "canonical": "#b794f6",
+        "tonalRamp": [
+          "oklch(15% 0.047 299)",
+          "oklch(26% 0.083 299)",
+          "oklch(38% 0.119 299)",
+          "oklch(49% 0.142 299)",
+          "oklch(61% 0.142 299)",
+          "oklch(72% 0.113 299)",
+          "oklch(84% 0.067 299)",
+          "oklch(95% 0.020 299)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "one page title, with balanced wrapping."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "page sections."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "groups inside a section."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "the sentence under the page title, in slate."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "prose, limited to 70ch."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "parameter fields, menu entries and notices."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "field labels, chart notes, types and code captions, in sentence case."
+      },
+      "chart": {
+        "displayName": "Chart",
+        "purpose": "legend and axes; legend values are weight 500 in ink."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "code panels. The result list uses the same face and size."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-state",
+        "value": "0.2s cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "Component library button transitions; 0.01ms under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-bar",
+        "value": "30rem"
+      },
+      {
+        "name": "menu-permanent",
+        "value": "64rem"
+      },
+      {
+        "name": "code-column",
+        "value": "80rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Reset and icon actions.",
+      "html": "<button class=\"ds-ghost\">Reset</button>",
+      "css": ".ds-ghost{height:2rem;padding:0 .75rem;border:1px solid transparent;border-radius:.375rem;background:transparent;color:var(--color-base-content);font-family:var(--font-sans);font-size:.75rem;font-weight:600;cursor:pointer;transition:background-color .2s cubic-bezier(0,0,.2,1)}.ds-ghost:hover{background:color-mix(in oklab,var(--color-base-200),#000 7%)}.ds-ghost:active{background:color-mix(in oklab,var(--color-base-200),#000 5%)}.ds-ghost:focus-visible{outline:2px solid var(--color-base-content);outline-offset:2px}"
+    },
+    {
+      "name": "Parameter Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "One argument of the call, with its C# name as label.",
+      "html": "<label class=\"ds-field\"><span>fastKPeriod</span><input type=\"number\" value=\"5\"></label>",
+      "css": ".ds-field{display:grid;gap:.25rem;width:6.25rem;font-family:var(--font-sans);font-size:.8125rem;color:var(--muted)}.ds-field input{box-sizing:border-box;width:100%;height:2rem;padding:0 .75rem;border:1px solid color-mix(in oklab,var(--color-base-content) 20%,transparent);border-radius:.375rem;background:var(--color-base-100);color:var(--color-base-content);font-family:var(--font-sans);font-size:.875rem;font-variant-numeric:tabular-nums}.ds-field input:focus{outline:2px solid var(--color-base-content);outline-offset:2px}"
+    },
+    {
+      "name": "Function Menu",
+      "kind": "nav",
+      "refersTo": "menu-link",
+      "description": "Menu entries at rest and for the current page.",
+      "html": "<nav class=\"ds-menu\"><a href=\"#\">Rsi</a><a href=\"#\" aria-current=\"page\">Stoch</a><a href=\"#\">StochF</a></nav>",
+      "css": ".ds-menu{width:15rem;padding:1rem .75rem;background:var(--color-base-200);border-right:1px solid var(--color-base-300);font-family:var(--font-sans);font-size:.875rem}.ds-menu a{display:block;padding:.3125rem .5rem;border-radius:.375rem;color:var(--muted);text-decoration:none}.ds-menu a:hover{background:color-mix(in srgb,var(--color-base-content) 6%,transparent);color:var(--color-base-content)}.ds-menu a[aria-current]{background:color-mix(in srgb,var(--color-primary) 12%,transparent);color:color-mix(in srgb,var(--color-primary) 75%,var(--color-base-content));font-weight:500}.ds-menu a:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}"
+    },
+    {
+      "name": "Code Panel",
+      "kind": "custom",
+      "refersTo": "code-panel",
+      "description": "A copyable call or command.",
+      "html": "<figure class=\"ds-code\"><figcaption><span>C#</span><button>Copy</button></figcaption><pre><code><span class=\"ds-k\">var</span> result = TAMath.Rsi(\n    <span class=\"ds-a\">startIdx</span>: <span class=\"ds-n\">0</span>,\n    <span class=\"ds-a\">endIdx</span>: close.Length - <span class=\"ds-n\">1</span>,\n    <span class=\"ds-a\">real</span>: close);</code></pre></figure>",
+      "css": ".ds-code{margin:0;background:var(--code-bg);color:#dfe4ee;border:1px solid var(--code-line);border-radius:.5rem;overflow:hidden}.ds-code figcaption{display:flex;align-items:center;justify-content:space-between;padding:.375rem .375rem .375rem 1rem;border-bottom:1px solid var(--code-line);color:#a7b0c0;font-family:var(--font-sans);font-size:.8125rem}.ds-code button{padding:.25rem .625rem;border:0;border-radius:.375rem;background:transparent;color:#dfe4ee;font:inherit;cursor:pointer}.ds-code button:hover{background:#ffffff1a}.ds-code button:active{background:#ffffff2e}.ds-code button:focus-visible{outline:2px solid #8db4ff;outline-offset:-2px}.ds-code pre{margin:0;padding:.875rem 1rem;overflow-x:auto;font-family:var(--font-mono);font-size:.8125rem;line-height:1.65}.ds-code code{font:inherit}.ds-k{color:#c4a7ff}.ds-a{color:#8db4ff}.ds-n{color:#ffb981}"
+    },
+    {
+      "name": "Result List",
+      "kind": "custom",
+      "refersTo": "result-list",
+      "description": "The values this call returned.",
+      "html": "<dl class=\"ds-result\"><dt>RetCode</dt><dd>Success</dd><dt>BegIdx</dt><dd>8</dd><dt>NBElement</dt><dd>242</dd></dl>",
+      "css": ".ds-result{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;margin:0;padding:.75rem 1rem;border:1px solid var(--color-base-300);border-radius:.5rem;font-family:var(--font-mono);font-size:.8125rem;font-variant-numeric:tabular-nums;color:var(--color-base-content)}.ds-result dt{color:var(--muted)}.ds-result dd{margin:0;text-align:right}"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "description": "States a known difference where the reader meets it.",
+      "html": "<div class=\"ds-notice\"><strong>Differs from TA-Lib.</strong> The current bar is left out of the regression, so every value is wrong.</div>",
+      "css": ".ds-notice{padding:.75rem 1rem;border:1px solid var(--color-warning);border-radius:.5rem;color:var(--color-warning);font-family:var(--font-sans);font-size:.875rem;line-height:1.25rem}"
+    },
+    {
+      "name": "Chart Legend",
+      "kind": "custom",
+      "description": "Colour key, name and value for each output.",
+      "html": "<div class=\"ds-legend\"><span><i style=\"background:var(--chart-1)\"></i>SlowD <b>86.05</b></span><span><i style=\"background:var(--chart-2)\"></i>SlowK <b>88.97</b></span></div>",
+      "css": ".ds-legend{display:flex;flex-wrap:wrap;gap:0 .75rem;font-family:var(--font-sans);font-size:.75rem;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}.ds-legend b{font-weight:500;color:var(--color-base-content)}.ds-legend i{display:inline-block;width:.625rem;height:.125rem;margin-right:.375rem;vertical-align:middle}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Linked Instrument",
+    "overview": "A documentation page that behaves like a measuring instrument. The chart, the parameter row, the result values and the C# call all describe the same computation; everything else on the page is quiet enough not to compete with them.\n\nThe look is the documentation standard carried out plainly: flat surfaces, cool hairlines, one blue, compact type. The light and dark themes share one structure. Dark follows the system preference, and the top bar can override it.",
+    "keyCharacteristics": [
+      "Flat surfaces separated by 1px hairlines, with no shadows",
+      "One accent, blue, outside charts and code",
+      "Geist for reading and controls, Geist Mono for code and returned values",
+      "A dark code panel in both themes",
+      "Compact controls that grow to 44px for touch"
+    ],
+    "rules": [
+      {
+        "name": "The Chart Red Rule",
+        "body": "Rising green and falling red mean price direction or sign, and appear only inside a chart. Interface status uses the status colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Theme Rule",
+        "body": "A colour that changes with the theme is a token defined in both. The chart reads its colours from those tokens and is redrawn when the theme changes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Program Voice Rule",
+        "body": "Mono is for code, identifiers inside prose, keyboard keys and the result list. Menu names, parameter fields and chart labels stay in Geist.",
+        "section": "typography"
+      },
+      {
+        "name": "The Steady Digits Rule",
+        "body": "Numbers that update or line up use tabular figures: fields, counts, legends and results.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separate with a 1px line or a tone, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** compute the chart, result list and C# example from the same call.",
+      "**Do** name each series and show its value in the legend; colour alone does not identify it.",
+      "**Do** define a new theme-dependent colour in both themes.",
+      "**Do** keep prose within 70ch, and let the chart use the full column.",
+      "**Do** give touch targets at least 2.75rem of height."
+    ],
+    "donts": [
+      "**Don't** use the chart's green and red for interface status.",
+      "**Don't** add shadows; use a hairline or a tone.",
+      "**Don't** add a second accent outside charts and code.",
+      "**Don't** set menu names, labels or prose in mono.",
+      "**Don't** let the chart capture the mouse wheel."
+    ]
+  }
+}

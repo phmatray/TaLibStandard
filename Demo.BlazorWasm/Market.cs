@@ -1,21 +1,13 @@
-using Demo.BlazorWasm.Models;
+namespace Demo.BlazorWasm;
 
-namespace Demo.BlazorWasm.Services;
+/// <summary>One bar of a price series.</summary>
+public sealed record Bar(DateTime Date, double Open, double High, double Low, double Close, double Volume);
 
 /// <summary>
-/// Supplies the demo's price history from a deterministic generator that runs entirely in the browser.
+/// Deterministic, openly fictional price series, generated in the browser: no network, and the same numbers on
+/// every visit, so the values shown on a page can be quoted.
 /// </summary>
-/// <remarks>
-/// The previous implementation fetched Yahoo Finance through a third-party CORS proxy, so the demo
-/// showed nothing whenever that proxy was rate-limited, blocked or offline - which is most of the time.
-/// This library computes indicators; it does not need a live market to demonstrate that, and a page that
-/// renders reliably is worth more than one that occasionally renders real quotes.
-///
-/// The instruments are openly fictional and named so, because presenting generated numbers under a real
-/// ticker would be a lie the reader has no way to detect. Each series is seeded, so a given instrument
-/// looks identical on every visit and in every browser, which also makes the indicator values quotable.
-/// </remarks>
-public sealed class SyntheticMarketDataService : IMarketDataService
+public static class Market
 {
     private static readonly Instrument[] Catalogue =
     [
@@ -29,25 +21,6 @@ public sealed class SyntheticMarketDataService : IMarketDataService
     /// Gets the instruments the demo can chart, in display order.
     /// </summary>
     public static IReadOnlyList<Instrument> Instruments => Catalogue;
-
-    /// <inheritdoc />
-    public Task<List<StockData>> GetHistoricalDataAsync(string symbol, int days = 100)
-    {
-        Instrument instrument = Resolve(symbol);
-        return Task.FromResult(Generate(instrument, days));
-    }
-
-    /// <inheritdoc />
-    public Task<List<string>> SearchSymbolsAsync(string query)
-    {
-        IEnumerable<Instrument> matches = string.IsNullOrWhiteSpace(query)
-            ? Catalogue
-            : Catalogue.Where(i =>
-                i.Symbol.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                i.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
-
-        return Task.FromResult(matches.Select(i => i.Symbol).ToList());
-    }
 
     /// <summary>
     /// Finds an instrument by symbol, falling back to the first one for an unknown symbol.
@@ -69,11 +42,11 @@ public sealed class SyntheticMarketDataService : IMarketDataService
     /// high and low extend beyond the body by independent exponential draws. Bars land on weekdays only,
     /// counting back from a fixed date so the axis never shifts under the reader.
     /// </remarks>
-    private static List<StockData> Generate(Instrument instrument, int days)
+    public static List<Bar> Generate(Instrument instrument, int days)
     {
-        int count = Math.Clamp(days, 30, 750);
+        const int count = 750;
         DeterministicRandom random = new(instrument.Seed);
-        List<StockData> bars = new(count);
+        List<Bar> bars = new(count);
 
         const double tradingDaysPerYear = 252.0;
         double dt = 1.0 / tradingDaysPerYear;
@@ -100,25 +73,24 @@ public sealed class SyntheticMarketDataService : IMarketDataService
             double intensity = 1.0 + (12.0 * (body / Math.Max(previousClose, 1e-9)));
             long volume = (long)(random.NextLogNormal(14.2, 0.45) * intensity);
 
-            bars.Add(new StockData
-            {
-                Date = date,
-                Open = Round(open),
-                High = Round(Math.Max(high, Math.Max(open, close))),
-                Low = Round(Math.Min(low, Math.Min(open, close))),
-                Close = Round(close),
-                Volume = volume,
-            });
+            bars.Add(new Bar(
+                date,
+                Round(open),
+                Round(Math.Max(high, Math.Max(open, close))),
+                Round(Math.Min(low, Math.Min(open, close))),
+                Round(close),
+                volume));
 
             date = NextWeekday(date);
         }
 
-        return bars;
+        // The whole history is always drawn, so a date keeps its price however many bars are shown.
+        return bars[^Math.Clamp(days, 30, count)..];
     }
 
-    private static decimal Round(double value)
+    private static double Round(double value)
     {
-        return Math.Round((decimal)value, 2, MidpointRounding.AwayFromZero);
+        return Math.Round(value, 2, MidpointRounding.AwayFromZero);
     }
 
     private static DateTime NextWeekday(DateTime date)

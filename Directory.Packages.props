@@ -26,7 +26,8 @@
     <!-- Blazor Demo Dependencies -->
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" />
-    <PackageVersion Include="MudBlazor" Version="9.17.0" />
+    <PackageVersion Include="DaisyBlazor.Components" Version="0.13.0" />
+    <PackageVersion Include="Ducky.Blazor" Version="2.0.0-rc.7" />
     <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="PublishSPAforGitHubPages.Build" Version="3.0.3" />
     <!-- Benchmarks -->

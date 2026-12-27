@@ -1,0 +1,74 @@
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+
+@* The drawing itself is TradingView's Lightweight Charts; wwwroot/chart.js feeds it. *@
+<div class="chart" style="height:@(Height ?? (Function.IsOverlay || Function.IsPattern ? 400 : 520))px" role="img" aria-label="@Label" @ref="_host"></div>
+
+@code {
+    private ElementReference _host;
+    private IJSObjectReference? _module;
+
+    [Parameter, EditorRequired] public LibraryFunction Function { get; set; } = null!;
+    [Parameter, EditorRequired] public Run Run { get; set; } = null!;
+    [Parameter, EditorRequired] public IReadOnlyList<Bar> Bars { get; set; } = null!;
+    [Parameter, EditorRequired] public string Source { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public int? Height { get; set; }
+    [Parameter] public string ThemeName { get; set; } = "";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            _module ??= await Js.InvokeAsync<IJSObjectReference>("import", "./chart.js");
+            await _module.InvokeVoidAsync("render", _host, new
+            {
+                Key = $"{Function.Name}|{Source}|{Bars.Count}|{ThemeName}",
+                Source,
+                Overlay = Function.IsOverlay,
+                Pattern = Function.IsPattern,
+                Guides = Guides(Function.Name),
+                Bars = Bars.Select(b => new { Time = b.Date.ToString("yyyy-MM-dd"), b.Open, b.High, b.Low, b.Close }),
+                Run.BegIdx,
+                // These integer states do not share the scale of the line they come with; the page lists their value.
+                Series = Run.Outputs.Where(o => o.Name is not ("Trend" or "Squeeze")).Select(o => new
+                {
+                    o.Name,
+                    Histogram = o.Name.EndsWith("Hist", StringComparison.Ordinal) || Function.Name is "Ac" or "Ao" or "Gator" or "Fractal" or "SqzMom",
+                    Dots = Function.Name is "Sar" or "SarExt",
+                    // ZigZag writes 0 on every bar that is not a pivot.
+                    Values = o.Values.Select(v => double.IsFinite(v) && (Function.Name != "ZigZag" || v != 0) ? v : (double?)null),
+                }),
+            });
+        }
+        catch (JSDisconnectedException)
+        {
+            // The page is closing.
+        }
+    }
+
+    private static double[] Guides(string name) => name switch
+    {
+        "Rsi" or "UltOsc" or "Imi" => [30, 70],
+        "Stoch" or "StochF" or "StochRsi" or "Mfi" or "Kdj" => [20, 80],
+        "WillR" => [-80, -20],
+        "Cci" => [-100, 100],
+        "Cmo" or "Cmou" => [-50, 50],
+        "Smi" => [-40, 40],
+        "Crsi" => [10, 90],
+        "Stc" => [25, 75],
+        "Chop" => [38.2, 61.8],
+        "Ibs" => [0.2, 0.8],
+        "PercentB" => [0, 1],
+        _ => [],
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is not null)
+        {
+            await _module.InvokeVoidAsync("dispose", _host);
+            await _module.DisposeAsync();
+        }
+    }
+}

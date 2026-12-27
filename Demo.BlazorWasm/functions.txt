@@ -1,0 +1,250 @@
+Overlap studies|AccBands|Acceleration Bands
+Overlap studies|Alligator|Alligator
+Overlap studies|Alma|Arnaud Legoux Moving Average
+Overlap studies|BollingerBands|Bollinger Bands
+Overlap studies|Ce|Chandelier Exit
+Overlap studies|Cksp|Chande Kroll Stop
+Overlap studies|Cpr|Central Pivot Range
+Overlap studies|Dema|Double Exponential Moving Average
+Overlap studies|Donchian|Donchian Channels
+Overlap studies|Ema|Exponential Moving Average
+Overlap studies|Frama|Fractal Adaptive Moving Average
+Overlap studies|Hma|Hull Moving Average
+Overlap studies|HtTrendline|Hilbert Transform Instantaneous Trendline
+Overlap studies|Ichimoku|Ichimoku Kinko Hyo
+Overlap studies|Kama|Kaufman Adaptive Moving Average
+Overlap studies|Kc|Keltner Channels
+Overlap studies|MaEnv|Moving Average Envelope
+Overlap studies|Mama|MESA Adaptive Moving Average
+Overlap studies|Mcgd|McGinley Dynamic
+Overlap studies|MidPoint|Midpoint over Period
+Overlap studies|MidPrice|Midpoint Price over Period
+Overlap studies|MovingAverage|Moving Average
+Overlap studies|MovingAverageVariablePeriod|Moving Average with Variable Period
+Overlap studies|Rma|Wilder's Moving Average
+Overlap studies|Sar|Parabolic SAR
+Overlap studies|SarExt|Parabolic SAR Extended
+Overlap studies|Sma|Simple Moving Average
+Overlap studies|Ssf|SuperSmoother Filter
+Overlap studies|Supertrend|Supertrend
+Overlap studies|SwakButter|Swiss Army Knife: Butterworth
+Overlap studies|SwakGauss|Swiss Army Knife: Gaussian
+Overlap studies|T3|T3 Moving Average
+Overlap studies|Tema|Triple Exponential Moving Average
+Overlap studies|Trima|Triangular Moving Average
+Overlap studies|Vidya|Variable Index Dynamic Average
+Overlap studies|Vwma|Volume Weighted Moving Average
+Overlap studies|Wma|Weighted Moving Average
+Overlap studies|ZigZag|ZigZag
+Overlap studies|Zlema|Zero-Lag Exponential Moving Average
+Momentum|Ac|Accelerator/Decelerator Oscillator
+Momentum|Adx|Average Directional Index
+Momentum|Adxr|Average Directional Index Rating
+Momentum|Ao|Awesome Oscillator
+Momentum|Apo|Absolute Price Oscillator
+Momentum|Aroon|Aroon
+Momentum|AroonOsc|Aroon Oscillator
+Momentum|Asi|Accumulative Swing Index
+Momentum|Bop|Balance of Power
+Momentum|Cci|Commodity Channel Index
+Momentum|Cg|Center of Gravity
+Momentum|Chop|Choppiness Index
+Momentum|ChopTr|Choppiness Index, True Range Box
+Momentum|Cmo|Chande Momentum Oscillator
+Momentum|Cmou|Chande Momentum Oscillator, Unsmoothed
+Momentum|Coppock|Coppock Curve
+Momentum|Crsi|Connors RSI
+Momentum|Cti|Correlation Trend Indicator
+Momentum|Dosc|Derivative Oscillator
+Momentum|Dpo|Detrended Price Oscillator
+Momentum|Dx|Directional Movement Index
+Momentum|Er|Kaufman Efficiency Ratio
+Momentum|Eri|Elder Ray Index
+Momentum|Fisher|Fisher Transform
+Momentum|Fosc|Forecast Oscillator
+Momentum|Fractal|Williams Fractal
+Momentum|Gator|Gator Oscillator
+Momentum|Ibs|Internal Bar Strength
+Momentum|Imi|Intraday Momentum Index
+Momentum|Kdj|KDJ Stochastic
+Momentum|Kst|Know Sure Thing
+Momentum|KstExt|Know Sure Thing with Controllable Averages
+Momentum|Macd|Moving Average Convergence Divergence
+Momentum|MacdExt|MACD with Controllable Averages
+Momentum|MacdFix|MACD Fixed 12/26
+Momentum|Macdv|MACD-V, Volatility Normalised
+Momentum|Mfi|Money Flow Index
+Momentum|MinusDI|Minus Directional Indicator
+Momentum|MinusDM|Minus Directional Movement
+Momentum|Mom|Momentum
+Momentum|PlusDI|Plus Directional Indicator
+Momentum|PlusDM|Plus Directional Movement
+Momentum|Ppo|Percentage Price Oscillator
+Momentum|Pso|Premier Stochastic Oscillator
+Momentum|Psy|Psychological Line
+Momentum|QStick|Qstick
+Momentum|Roc|Rate of Change
+Momentum|RocP|Rate of Change Percentage
+Momentum|RocR|Rate of Change Ratio
+Momentum|RocR100|Rate of Change Ratio, 100 Scale
+Momentum|Rsi|Relative Strength Index
+Momentum|Si|Swing Index
+Momentum|Smi|Stochastic Momentum Index
+Momentum|SqzMom|TTM Squeeze Momentum
+Momentum|Stc|Schaff Trend Cycle
+Momentum|Stoch|Stochastic Oscillator
+Momentum|StochF|Stochastic Fast
+Momentum|StochRsi|Stochastic RSI
+Momentum|Trix|TRIX
+Momentum|Tsi|True Strength Index
+Momentum|UltOsc|Ultimate Oscillator
+Momentum|Vhf|Vertical Horizontal Filter
+Momentum|Vortex|Vortex Indicator
+Momentum|Wad|Williams Accumulation/Distribution
+Momentum|WaveTrend|WaveTrend Oscillator
+Momentum|WillR|Williams %R
+Volume|Ad|Accumulation/Distribution Line
+Volume|AdOsc|Chaikin A/D Oscillator
+Volume|Cmf|Chaikin Money Flow
+Volume|Efi|Elder's Force Index
+Volume|Emv|Ease of Movement
+Volume|Kvo|Klinger Volume Oscillator
+Volume|MarketFi|Market Facilitation Index
+Volume|Nvi|Negative Volume Index
+Volume|Obv|On Balance Volume
+Volume|Pvi|Positive Volume Index
+Volume|Pvo|Percentage Volume Oscillator
+Volume|Pvt|Price Volume Trend
+Volume|Rvol|Relative Volume
+Volume|Vwap|Volume Weighted Average Price
+Volatility|Adr|Average Day Range
+Volatility|Atr|Average True Range
+Volatility|Bbw|Bollinger BandWidth
+Volatility|Cvi|Chaikin's Volatility
+Volatility|Massi|Mass Index
+Volatility|Natr|Normalized Average True Range
+Volatility|PercentB|Bollinger %B
+Volatility|RogersSatchell|Rogers-Satchell Volatility
+Volatility|Rvi|Relative Volatility Index
+Volatility|Rvir|Relative Volatility Index, Refined
+Volatility|TrueRange|True Range
+Volatility|Ulcer|Ulcer Index
+Volatility|UlcerRoll|Ulcer Index over a Rolling High
+Price transform|AvgPrice|Average Price
+Price transform|Ha|Heikin-Ashi Candles
+Price transform|MedPrice|Median Price
+Price transform|TypPrice|Typical Price
+Price transform|WclPrice|Weighted Close Price
+Cycle|HtDcPeriod|Dominant Cycle Period
+Cycle|HtDcPhase|Dominant Cycle Phase
+Cycle|HtPhasor|Phasor Components
+Cycle|HtSine|Hilbert Transform SineWave
+Cycle|HtTrendMode|Trend vs Cycle Mode
+Cycle|Swak2Php|Swiss Army Knife: Two-Pole High-Pass
+Cycle|SwakBp|Swiss Army Knife: Band-Pass
+Cycle|SwakHp|Swiss Army Knife: High-Pass
+Statistics|AvgDev|Average Deviation
+Statistics|Beta|Beta
+Statistics|Correl|Pearson Correlation
+Statistics|Kurtosis|Kurtosis
+Statistics|LinearReg|Linear Regression
+Statistics|LinearRegAngle|Linear Regression Angle
+Statistics|LinearRegIntercept|Linear Regression Intercept
+Statistics|LinearRegSlope|Linear Regression Slope
+Statistics|Median|Median
+Statistics|Percentile|Percentile
+Statistics|PercentRank|Percent Rank
+Statistics|Sharpe|Sharpe Ratio
+Statistics|Skew|Skewness
+Statistics|Sortino|Sortino Ratio
+Statistics|StdDev|Standard Deviation
+Statistics|Tsf|Time Series Forecast
+Statistics|Variance|Variance
+Math transform|Acos|Arc Cosine
+Math transform|Asin|Arc Sine
+Math transform|Atan|Arc Tangent
+Math transform|Ceil|Ceiling
+Math transform|Cos|Cosine
+Math transform|Cosh|Hyperbolic Cosine
+Math transform|Exp|Exponential
+Math transform|Floor|Floor
+Math transform|Ln|Natural Logarithm
+Math transform|Log10|Base-10 Logarithm
+Math transform|Sin|Sine
+Math transform|Sinh|Hyperbolic Sine
+Math transform|Sqrt|Square Root
+Math transform|Tan|Tangent
+Math transform|Tanh|Hyperbolic Tangent
+Math operators|Add|Addition
+Math operators|CumSum|Cumulative Sum
+Math operators|Div|Division
+Math operators|Max|Highest Value
+Math operators|MaxIndex|Index of Highest Value
+Math operators|Min|Lowest Value
+Math operators|MinIndex|Index of Lowest Value
+Math operators|MinMax|Lowest and Highest Values
+Math operators|MinMaxIndex|Indexes of Lowest and Highest Values
+Math operators|Mult|Multiplication
+Math operators|Sub|Subtraction
+Math operators|Sum|Summation
+Candlestick patterns|Cdl2Crows|Two Crows
+Candlestick patterns|Cdl3BlackCrows|Three Black Crows
+Candlestick patterns|Cdl3Inside|Three Inside Up/Down
+Candlestick patterns|Cdl3LineStrike|Three-Line Strike
+Candlestick patterns|Cdl3Outside|Three Outside Up/Down
+Candlestick patterns|Cdl3StarsInSouth|Three Stars In The South
+Candlestick patterns|Cdl3WhiteSoldiers|Three Advancing White Soldiers
+Candlestick patterns|CdlAbandonedBaby|Abandoned Baby
+Candlestick patterns|CdlAdvanceBlock|Advance Block
+Candlestick patterns|CdlBeltHold|Belt Hold
+Candlestick patterns|CdlBreakaway|Breakaway
+Candlestick patterns|CdlClosingMarubozu|Closing Marubozu
+Candlestick patterns|CdlConcealBabySwallow|Concealing Baby Swallow
+Candlestick patterns|CdlCounterAttack|Counterattack
+Candlestick patterns|CdlDarkCloudCover|Dark Cloud Cover
+Candlestick patterns|CdlDoji|Doji
+Candlestick patterns|CdlDojiStar|Doji Star
+Candlestick patterns|CdlDragonflyDoji|Dragonfly Doji
+Candlestick patterns|CdlEngulfing|Engulfing
+Candlestick patterns|CdlEveningDojiStar|Evening Doji Star
+Candlestick patterns|CdlEveningStar|Evening Star
+Candlestick patterns|CdlGapSideSideWhite|Side-by-Side White Lines
+Candlestick patterns|CdlGravestoneDoji|Gravestone Doji
+Candlestick patterns|CdlHammer|Hammer
+Candlestick patterns|CdlHangingMan|Hanging Man
+Candlestick patterns|CdlHarami|Harami
+Candlestick patterns|CdlHaramiCross|Harami Cross
+Candlestick patterns|CdlHighWave|High-Wave Candle
+Candlestick patterns|CdlHikkake|Hikkake
+Candlestick patterns|CdlHikkakeMod|Modified Hikkake
+Candlestick patterns|CdlHomingPigeon|Homing Pigeon
+Candlestick patterns|CdlIdentical3Crows|Identical Three Crows
+Candlestick patterns|CdlInNeck|In-Neck
+Candlestick patterns|CdlInvertedHammer|Inverted Hammer
+Candlestick patterns|CdlKicking|Kicking
+Candlestick patterns|CdlKickingByLength|Kicking by Length
+Candlestick patterns|CdlLadderBottom|Ladder Bottom
+Candlestick patterns|CdlLongLeggedDoji|Long Legged Doji
+Candlestick patterns|CdlLongLine|Long Line Candle
+Candlestick patterns|CdlMarubozu|Marubozu
+Candlestick patterns|CdlMatHold|Mat Hold
+Candlestick patterns|CdlMatchingLow|Matching Low
+Candlestick patterns|CdlMorningDojiStar|Morning Doji Star
+Candlestick patterns|CdlMorningStar|Morning Star
+Candlestick patterns|CdlOnNeck|On-Neck
+Candlestick patterns|CdlPiercing|Piercing
+Candlestick patterns|CdlRickshawMan|Rickshaw Man
+Candlestick patterns|CdlRiseFall3Methods|Rising/Falling Three Methods
+Candlestick patterns|CdlSeparatingLines|Separating Lines
+Candlestick patterns|CdlShootingStar|Shooting Star
+Candlestick patterns|CdlShortLine|Short Line Candle
+Candlestick patterns|CdlSpinningTop|Spinning Top
+Candlestick patterns|CdlStalledPattern|Stalled
+Candlestick patterns|CdlStickSandwich|Stick Sandwich
+Candlestick patterns|CdlTakuri|Takuri
+Candlestick patterns|CdlTasukiGap|Tasuki Gap
+Candlestick patterns|CdlThrusting|Thrusting
+Candlestick patterns|CdlTristar|Tristar
+Candlestick patterns|CdlUnique3River|Unique 3 River
+Candlestick patterns|CdlUpsideGap2Crows|Upside Gap Two Crows
+Candlestick patterns|CdlXSideGap3Methods|Upside/Downside Gap Three Methods
