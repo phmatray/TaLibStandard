@@ -4,6 +4,9 @@
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
     <RootNamespace>TechnicalAnalysis.Samples.RealTime.Client</RootNamespace>
+    <!-- Enables IDE0005 (unnecessary usings) in the build; this is an app, so undocumented members are fine. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

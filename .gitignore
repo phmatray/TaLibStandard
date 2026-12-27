@@ -296,3 +296,6 @@ __pycache__/
 .worktrees/
 .security-key
 logs/security/
+
+# local-ci (act): local secrets, never committed
+.secrets

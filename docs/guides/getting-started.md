@@ -1,6 +1,6 @@
 # Getting started with TaLibStandard
 
-TaLibStandard is a C# 14 / .NET 10 port of TA-Lib. It ships 98 technical indicators and 61
+TaLibStandard is a C# 14 / .NET 10 and 11 port of TA-Lib. It ships 98 technical indicators and 61
 candlestick patterns as pure, allocation-light static methods with no native dependency.
 
 This guide covers installation, the one concept you must understand before you trust a single
@@ -58,7 +58,7 @@ using TechnicalAnalysis.Functions;  // TAMath, TAFunc, SmaResult, ...
 
 ### Target framework
 
-The packages target `net10.0` only. `LangVersion` is 14, nullable reference types are enabled, and
+The packages target `net10.0` and `net11.0`. `LangVersion` is 14, nullable reference types are enabled, and
 the candlestick API uses generic math (`System.Numerics.IFloatingPoint<T>`), which requires .NET 7
 or later at minimum.
 

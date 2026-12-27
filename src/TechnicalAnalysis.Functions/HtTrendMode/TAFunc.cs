@@ -72,8 +72,8 @@ public static partial class TAFunc
         const double B = HilbertTransformConstants.B;
         double[] detrender_Odd = new double[3];
         double[] detrender_Even = new double[3];
-        double[] Q1_Odd = new double[3];
-        double[] Q1_Even = new double[3];
+        double[] q1Odd = new double[3];
+        double[] q1Even = new double[3];
         double[] jI_Odd = new double[3];
         double[] jI_Even = new double[3];
         double[] jQ_Odd = new double[3];
@@ -88,7 +88,7 @@ public static partial class TAFunc
             return validation;
         }
 
-        if (inReal == null! || outInteger == null!)
+        if (inReal == null || outInteger == null)
         {
             return BadParam;
         }
@@ -99,8 +99,8 @@ public static partial class TAFunc
         double iTrend2 = iTrend3;
         double iTrend1 = iTrend2;
         int daysInTrend = 0;
-        double DCPhase = 0.0;
-        double prevDCPhase = DCPhase;
+        double dcPhase = 0.0;
+        double prevDCPhase = dcPhase;
         double sine = 0.0;
         double prevSine = sine;
         double leadSine = 0.0;
@@ -166,12 +166,12 @@ public static partial class TAFunc
         double prev_detrender_Even = 0.0;
         double prev_detrender_input_Odd = 0.0;
         double prev_detrender_input_Even = 0.0;
-        Q1_Odd[0] = 0.0;
-        Q1_Odd[1] = 0.0;
-        Q1_Odd[2] = 0.0;
-        Q1_Even[0] = 0.0;
-        Q1_Even[1] = 0.0;
-        Q1_Even[2] = 0.0;
+        q1Odd[0] = 0.0;
+        q1Odd[1] = 0.0;
+        q1Odd[2] = 0.0;
+        q1Even[0] = 0.0;
+        q1Even[1] = 0.0;
+        q1Even[2] = 0.0;
         double prevQ1Odd = 0.0;
         double prev_Q1_Even = 0.0;
         double prev_Q1_input_Odd = 0.0;
@@ -202,12 +202,12 @@ public static partial class TAFunc
         int outIdx = 0;
         double prevQ2 = 0.0;
         double prevI2 = prevQ2;
-        double Im = 0.0;
-        double Re = Im;
-        double I1ForEvenPrev3 = 0.0;
-        double I1ForOddPrev3 = I1ForEvenPrev3;
-        double I1ForEvenPrev2 = 0.0;
-        double I1ForOddPrev2 = I1ForEvenPrev2;
+        double im = 0.0;
+        double re = im;
+        double i1ForEvenPrev3 = 0.0;
+        double i1ForOddPrev3 = i1ForEvenPrev3;
+        double i1ForEvenPrev2 = 0.0;
+        double i1ForOddPrev2 = i1ForEvenPrev2;
         double smoothPeriod = 0.0;
         i = 0;
         while (i < 50)
@@ -216,12 +216,12 @@ public static partial class TAFunc
             i++;
         }
 
-        DCPhase = 0.0;
+        dcPhase = 0.0;
         while (true)
         {
             double hilbertTempReal;
-            double I2;
-            double Q2;
+            double i2;
+            double q2;
             if (today > endIdx)
             {
                 outNBElement = outIdx;
@@ -238,7 +238,7 @@ public static partial class TAFunc
             smoothedValue = periodWMASum * 0.1;
             periodWMASum -= periodWMASub;
             smoothPrice[smoothPrice_Idx] = smoothedValue;
-            double Q1 = 0.0;
+            double q1 = 0.0;
             if (today % 2 == 0)
             {
                 hilbertTempReal = A * smoothedValue;
@@ -251,31 +251,31 @@ public static partial class TAFunc
                 prev_detrender_input_Even = smoothedValue;
                 detrender *= adjustedPrevPeriod;
                 hilbertTempReal = A * detrender;
-                Q1 = -Q1_Even[hilbertIdx];
-                Q1_Even[hilbertIdx] = hilbertTempReal;
-                Q1 += hilbertTempReal;
-                Q1 -= prev_Q1_Even;
+                q1 = -q1Even[hilbertIdx];
+                q1Even[hilbertIdx] = hilbertTempReal;
+                q1 += hilbertTempReal;
+                q1 -= prev_Q1_Even;
                 prev_Q1_Even = B * prev_Q1_input_Even;
-                Q1 += prev_Q1_Even;
+                q1 += prev_Q1_Even;
                 prev_Q1_input_Even = detrender;
-                Q1 *= adjustedPrevPeriod;
-                hilbertTempReal = A * I1ForEvenPrev3;
+                q1 *= adjustedPrevPeriod;
+                hilbertTempReal = A * i1ForEvenPrev3;
                 jI = -jI_Even[hilbertIdx];
                 jI_Even[hilbertIdx] = hilbertTempReal;
                 jI += hilbertTempReal;
                 jI -= prev_jI_Even;
                 prev_jI_Even = B * prev_jI_input_Even;
                 jI += prev_jI_Even;
-                prev_jI_input_Even = I1ForEvenPrev3;
+                prev_jI_input_Even = i1ForEvenPrev3;
                 jI *= adjustedPrevPeriod;
-                hilbertTempReal = A * Q1;
+                hilbertTempReal = A * q1;
                 jQ = -jQ_Even[hilbertIdx];
                 jQ_Even[hilbertIdx] = hilbertTempReal;
                 jQ += hilbertTempReal;
                 jQ -= prev_jQ_Even;
                 prev_jQ_Even = B * prev_jQ_input_Even;
                 jQ += prev_jQ_Even;
-                prev_jQ_input_Even = Q1;
+                prev_jQ_input_Even = q1;
                 jQ *= adjustedPrevPeriod;
                 hilbertIdx++;
                 if (hilbertIdx == 3)
@@ -283,10 +283,10 @@ public static partial class TAFunc
                     hilbertIdx = 0;
                 }
 
-                Q2 = (0.2 * (Q1 + jI)) + (0.8 * prevQ2);
-                I2 = (0.2 * (I1ForEvenPrev3 - jQ)) + (0.8 * prevI2);
-                I1ForOddPrev3 = I1ForOddPrev2;
-                I1ForOddPrev2 = detrender;
+                q2 = (0.2 * (q1 + jI)) + (0.8 * prevQ2);
+                i2 = (0.2 * (i1ForEvenPrev3 - jQ)) + (0.8 * prevI2);
+                i1ForOddPrev3 = i1ForOddPrev2;
+                i1ForOddPrev2 = detrender;
             }
             else
             {
@@ -300,46 +300,46 @@ public static partial class TAFunc
                 prev_detrender_input_Odd = smoothedValue;
                 detrender *= adjustedPrevPeriod;
                 hilbertTempReal = A * detrender;
-                Q1 = -Q1_Odd[hilbertIdx];
-                Q1_Odd[hilbertIdx] = hilbertTempReal;
-                Q1 += hilbertTempReal;
-                Q1 -= prevQ1Odd;
+                q1 = -q1Odd[hilbertIdx];
+                q1Odd[hilbertIdx] = hilbertTempReal;
+                q1 += hilbertTempReal;
+                q1 -= prevQ1Odd;
                 prevQ1Odd = B * prev_Q1_input_Odd;
-                Q1 += prevQ1Odd;
+                q1 += prevQ1Odd;
                 prev_Q1_input_Odd = detrender;
-                Q1 *= adjustedPrevPeriod;
-                hilbertTempReal = A * I1ForOddPrev3;
+                q1 *= adjustedPrevPeriod;
+                hilbertTempReal = A * i1ForOddPrev3;
                 jI = -jI_Odd[hilbertIdx];
                 jI_Odd[hilbertIdx] = hilbertTempReal;
                 jI += hilbertTempReal;
                 jI -= prev_jI_Odd;
                 prev_jI_Odd = B * prev_jI_input_Odd;
                 jI += prev_jI_Odd;
-                prev_jI_input_Odd = I1ForOddPrev3;
+                prev_jI_input_Odd = i1ForOddPrev3;
                 jI *= adjustedPrevPeriod;
-                hilbertTempReal = A * Q1;
+                hilbertTempReal = A * q1;
                 jQ = -jQ_Odd[hilbertIdx];
                 jQ_Odd[hilbertIdx] = hilbertTempReal;
                 jQ += hilbertTempReal;
                 jQ -= prev_jQ_Odd;
                 prev_jQ_Odd = B * prev_jQ_input_Odd;
                 jQ += prev_jQ_Odd;
-                prev_jQ_input_Odd = Q1;
+                prev_jQ_input_Odd = q1;
                 jQ *= adjustedPrevPeriod;
-                Q2 = (0.2 * (Q1 + jI)) + (0.8 * prevQ2);
-                I2 = (0.2 * (I1ForOddPrev3 - jQ)) + (0.8 * prevI2);
-                I1ForEvenPrev3 = I1ForEvenPrev2;
-                I1ForEvenPrev2 = detrender;
+                q2 = (0.2 * (q1 + jI)) + (0.8 * prevQ2);
+                i2 = (0.2 * (i1ForOddPrev3 - jQ)) + (0.8 * prevI2);
+                i1ForEvenPrev3 = i1ForEvenPrev2;
+                i1ForEvenPrev2 = detrender;
             }
 
-            Re = (0.2 * ((I2 * prevI2) + (Q2 * prevQ2))) + (0.8 * Re);
-            Im = (0.2 * ((I2 * prevQ2) - (Q2 * prevI2))) + (0.8 * Im);
-            prevQ2 = Q2;
-            prevI2 = I2;
+            re = (0.2 * ((i2 * prevI2) + (q2 * prevQ2))) + (0.8 * re);
+            im = (0.2 * ((i2 * prevQ2) - (q2 * prevI2))) + (0.8 * im);
+            prevQ2 = q2;
+            prevI2 = i2;
             tempReal = period;
-            if (Im != 0.0 && Re != 0.0)
+            if (im != 0.0 && re != 0.0)
             {
-                period = 360.0 / (Math.Atan(Im / Re) * rad2Deg);
+                period = 360.0 / (Math.Atan(im / re) * rad2Deg);
             }
 
             double tempReal2 = 1.5 * tempReal;
@@ -363,16 +363,16 @@ public static partial class TAFunc
 
             period = (0.2 * period) + (0.8 * tempReal);
             smoothPeriod = (0.33 * period) + (0.67 * smoothPeriod);
-            prevDCPhase = DCPhase;
-            double DCPeriod = smoothPeriod + 0.5;
-            int DCPeriodInt = (int)DCPeriod;
+            prevDCPhase = dcPhase;
+            double dcPeriod = smoothPeriod + 0.5;
+            int dcPeriodInt = (int)dcPeriod;
             double realPart = 0.0;
             double imagPart = 0.0;
             int idx = smoothPrice_Idx;
             i = 0;
-            while (i < DCPeriodInt)
+            while (i < dcPeriodInt)
             {
-                tempReal = i * constDeg2RadBy360 / DCPeriodInt;
+                tempReal = i * constDeg2RadBy360 / dcPeriodInt;
                 tempReal2 = smoothPrice[idx];
                 realPart += Math.Sin(tempReal) * tempReal2;
                 imagPart += Math.Cos(tempReal) * tempReal2;
@@ -391,49 +391,49 @@ public static partial class TAFunc
             tempReal = Math.Abs(imagPart);
             if (tempReal > 0.0)
             {
-                DCPhase = Math.Atan(realPart / imagPart) * rad2Deg;
+                dcPhase = Math.Atan(realPart / imagPart) * rad2Deg;
             }
             else if (tempReal <= 0.01)
             {
                 if (realPart < 0.0)
                 {
-                    DCPhase -= 90.0;
+                    dcPhase -= 90.0;
                 }
                 else if (realPart > 0.0)
                 {
-                    DCPhase += 90.0;
+                    dcPhase += 90.0;
                 }
             }
 
-            DCPhase += 90.0;
-            DCPhase += 360.0 / smoothPeriod;
+            dcPhase += 90.0;
+            dcPhase += 360.0 / smoothPeriod;
             if (imagPart < 0.0)
             {
-                DCPhase += 180.0;
+                dcPhase += 180.0;
             }
 
-            if (DCPhase > 315.0)
+            if (dcPhase > 315.0)
             {
-                DCPhase -= 360.0;
+                dcPhase -= 360.0;
             }
 
             prevSine = sine;
             prevLeadSine = leadSine;
-            sine = Math.Sin(DCPhase * deg2Rad);
-            leadSine = Math.Sin((DCPhase + 45.0) * deg2Rad);
-            DCPeriod = smoothPeriod + 0.5;
-            DCPeriodInt = (int)DCPeriod;
+            sine = Math.Sin(dcPhase * deg2Rad);
+            leadSine = Math.Sin((dcPhase + 45.0) * deg2Rad);
+            dcPeriod = smoothPeriod + 0.5;
+            dcPeriodInt = (int)dcPeriod;
             idx = today;
             tempReal = 0.0;
-            for (i = 0; i < DCPeriodInt; i++)
+            for (i = 0; i < dcPeriodInt; i++)
             {
                 tempReal += inReal[idx];
                 idx--;
             }
 
-            if (DCPeriodInt > 0)
+            if (dcPeriodInt > 0)
             {
-                tempReal /= DCPeriodInt;
+                tempReal /= dcPeriodInt;
             }
 
             double trendline = ((4.0 * tempReal) + (3.0 * iTrend1) + (2.0 * iTrend2) + iTrend3) / 10.0;
@@ -441,8 +441,8 @@ public static partial class TAFunc
             iTrend2 = iTrend1;
             iTrend1 = tempReal;
             int trend = 1;
-            if (sine > leadSine && prevSine <= prevLeadSine
-                || sine < leadSine && prevSine >= prevLeadSine)
+            if ((sine > leadSine && prevSine <= prevLeadSine)
+                || (sine < leadSine && prevSine >= prevLeadSine))
             {
                 daysInTrend = 0;
                 trend = 0;
@@ -454,7 +454,7 @@ public static partial class TAFunc
                 trend = 0;
             }
 
-            tempReal = DCPhase - prevDCPhase;
+            tempReal = dcPhase - prevDCPhase;
             if (smoothPeriod != 0.0 && tempReal > 241.20000000000002 / smoothPeriod
                                     && tempReal < 540.0 / smoothPeriod)
             {

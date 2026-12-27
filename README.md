@@ -19,7 +19,6 @@ A modern and robust C# Technical Analysis library based on the original open-sou
 [![GitHub last commit](https://img.shields.io/github/last-commit/phmatray/TaLibStandard)](https://github.com/phmatray/TaLibStandard/commits/master)
 [![CI/CD](https://github.com/phmatray/TaLibStandard/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/phmatray/TaLibStandard/actions/workflows/ci-cd.yml)
 [![codecov](https://codecov.io/gh/phmatray/TaLibStandard/branch/main/graph/badge.svg?token=041C4QKW6O)](https://app.codecov.io/gh/phmatray/TaLibStandard/tree/main)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/84e2475f22a04bc1bed551f081029e82)](https://app.codacy.com/gh/phmatray/TaLibStandard/dashboard)
 
 ---
 
@@ -121,13 +120,13 @@ Hand-written guides live in [`docs/guides`](./docs/guides), and every public ent
 
 ### 📋 Prerequisites
 
-- .NET 10.0 (supported versions: 10.x)
+- .NET 10 or .NET 11 to use the packages; the .NET 11 SDK to build this repository
 - A C# IDE (Visual Studio, JetBrains Rider, etc.)
 - A C# compiler (dotnet CLI, etc.)
 
 ### 🚀 We use the latest C# features
 
-This library targets .NET 10.0 and uses the latest C# features. It is written in C# 14.0 and uses the new `init`
+This library targets .NET 10 and .NET 11 and uses the latest C# features. It is written in C# 14.0 and uses the new `init`
 properties, `record` types, `switch` expressions, `using` declarations and more.
 
 I invite you to read the [C# 14.0 documentation](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) to
@@ -145,7 +144,7 @@ This table is automatically updated regularly the latest developments and releas
 
 ### 🧪 Tests Specifications
 
-  * Target framework : .NET 10
+  * Target framework : .NET 11
   * Language version : C# 14
   * xUnit and Shouldly 
 
@@ -266,9 +265,7 @@ methodology caveats.
 
 ## 📊 Code Quality
 
-We strive for the highest code quality in TaLibStandard, leveraging Codacy—an automated code analysis/quality tool. Codacy provides static analysis, cyclomatic complexity measures, duplication identification, and code unit test coverage changes for every commit and pull request.
-
-View our Codacy metrics [here](https://app.codacy.com/gh/phmatray/TaLibStandard).
+Every pull request builds with the .NET analyzers on and warnings as errors, runs the unit tests on Linux, Windows and macOS, and compares the packages with the last release for API breaks.
 
 ## ❓ Issues and Feature Requests
 
@@ -278,7 +275,7 @@ For reporting bugs or suggesting new features, kindly submit these as an issue t
 
 ## Tech Stack
 
-- **.NET 10**
+- **.NET 10** and **.NET 11**
 - Microsoft.AspNetCore.Components.WebAssembly
 - Microsoft.AspNetCore.Components.WebAssembly.DevServer
 - Microsoft.DotNet.HotReload.WebAssembly.Browser
@@ -302,42 +299,7 @@ You can contact us by opening an issue on this repository.
 
 ## 📝 Release notes
 
-### v3.0.0 (January 2026) - .NET 10 LTS Release 🎉
-
-**Breaking Changes:**
-- **Upgraded to .NET 10 LTS** - Framework support extended until November 2028
-- **C# 14 Language Features** - Utilizing the latest C# capabilities
-- **Updated Dependencies** - All major packages updated to .NET 10 compatible versions
-- **Minimum .NET Version:** Now requires .NET 10.0 SDK
-
-**Major Improvements:**
-- **Code Quality:** Extensive refactoring eliminated ~1,200 lines of duplicated code
-- **Validation Consolidation:** Unified validation patterns across 99 indicators
-- **Result Classes:** Consolidated result types with inheritance hierarchy
-- **Mathematical Functions:** Template-based approach for 60+ math indicators
-- **Lookback Validation:** Standardized lookback calculations for 87 indicators
-- **Code Cleanup:** Removed unused code and consolidated common patterns
-
-**Performance:**
-- All 898 tests passing
-- No performance degradation
-- Maintained backward compatibility in algorithms
-
-**Documentation:**
-- Auto-generated API documentation updated
-- All function and candle pattern docs regenerated
-
-For migration guide from v2.x to v3.0, see [Migration from v2 to v3](#migration-from-v2-to-v3).
-
-### Previous Releases
-
-- v2.0.0 (June 2025) - Major release with .NET Exception handling
-- v1.0.0 (June 2025) - First stable release
-- v0.4.0 (June 2025) - Generic Math support
-- v0.3.1 (June 2025) - Bug fixes and improvements
-- v0.3.0 (June 2025) - Enhanced functionality
-- v0.2.0 (June 2025) - Additional indicators
-- v0.1.0 (November 2023) - Initial release
+See [CHANGELOG.md](CHANGELOG.md). To upgrade from v2.x, see [Migration from v2 to v3](#migration-from-v2-to-v3).
 
 ## Migration from v2 to v3
 

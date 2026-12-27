@@ -27,5 +27,4 @@ public record SinResult : SingleOutputResult
         : base(retCode, begIdx, nbElement, real)
     {
     }
-
 }

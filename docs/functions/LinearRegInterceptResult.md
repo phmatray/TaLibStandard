@@ -15,6 +15,11 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 Implements [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')[LinearRegInterceptResult](LinearRegInterceptResult.md 'TechnicalAnalysis\.Functions\.LinearRegInterceptResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')
 
+### Remarks
+The [TechnicalAnalysis\.Common\.SingleOutputResult\.Real](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.singleoutputresult.real 'TechnicalAnalysis\.Common\.SingleOutputResult\.Real') array holds the linear regression intercept values\.
+Each value represents the y\-intercept of the regression line calculated over the lookback period,
+useful for projecting the regression line and understanding price levels\.
+
 | Constructors | |
 | :--- | :--- |
 | [LinearRegInterceptResult\(RetCode, int, int, double\[\]\)](LinearRegInterceptResult.LinearRegInterceptResult(RetCode,int,int,double[]).md 'TechnicalAnalysis\.Functions\.LinearRegInterceptResult\.LinearRegInterceptResult\(TechnicalAnalysis\.Common\.RetCode, int, int, double\[\]\)') | Initializes a new instance of the [LinearRegInterceptResult](LinearRegInterceptResult.md 'TechnicalAnalysis\.Functions\.LinearRegInterceptResult') class\. |

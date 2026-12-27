@@ -15,6 +15,11 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 Implements [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')[HtTrendlineResult](HtTrendlineResult.md 'TechnicalAnalysis\.Functions\.HtTrendlineResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')
 
+### Remarks
+The [TechnicalAnalysis\.Common\.SingleOutputResult\.Real](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.singleoutputresult.real 'TechnicalAnalysis\.Common\.SingleOutputResult\.Real') array holds the instantaneous trendline values\.
+These values represent a smoothed version of the price with dominant cycles filtered out,
+providing a clear view of the underlying trend direction and strength\.
+
 | Constructors | |
 | :--- | :--- |
 | [HtTrendlineResult\(RetCode, int, int, double\[\]\)](HtTrendlineResult.HtTrendlineResult(RetCode,int,int,double[]).md 'TechnicalAnalysis\.Functions\.HtTrendlineResult\.HtTrendlineResult\(TechnicalAnalysis\.Common\.RetCode, int, int, double\[\]\)') | Initializes a new instance of the [HtTrendlineResult](HtTrendlineResult.md 'TechnicalAnalysis\.Functions\.HtTrendlineResult') class\. |

@@ -242,3 +242,6 @@ dotnet_diagnostic.IDE0130.severity = suggestion
 # IDE0161: Convert to file-scoped namespace
 dotnet_diagnostic.IDE0161.severity = warning
 csharp_style_namespace_declarations = file_scoped:error
+
+# CA1707: test names read Method_Condition_Result
+dotnet_diagnostic.CA1707.severity = none

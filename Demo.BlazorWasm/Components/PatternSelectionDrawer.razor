@@ -1,5 +1,6 @@
 <MudDrawer
-    @bind-Open="IsOpen" 
+    Open="IsOpen"
+    OpenChanged="IsOpenChanged" 
     Anchor="Anchor.End" 
     Elevation="2" 
     Variant="@DrawerVariant.Temporary"
@@ -110,22 +111,7 @@
 </MudDrawer>
 
 @code {
-    private bool _isOpen;
-    
-    [Parameter] 
-    public bool IsOpen 
-    { 
-        get => _isOpen;
-        set
-        {
-            if (_isOpen != value)
-            {
-                _isOpen = value;
-                IsOpenChanged.InvokeAsync(value);
-            }
-        }
-    }
-    
+    [Parameter] public bool IsOpen { get; set; }
     [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
     [Parameter] public Dictionary<string, List<PatternInfo>> PatternGroups { get; set; } = new();
     [Parameter] public HashSet<string> EnabledPatterns { get; set; } = new();
@@ -247,8 +233,5 @@
         await EnabledPatternsChanged.InvokeAsync(EnabledPatterns);
     }
     
-    private void CloseDrawer()
-    {
-        IsOpen = false;
-    }
+    private Task CloseDrawer() => IsOpenChanged.InvokeAsync(false);
 }

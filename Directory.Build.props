@@ -3,12 +3,16 @@
   
   <!-- Common Project Settings -->
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- The published libraries declare net10.0;net11.0 in their csproj (docs/adr/0001). -->
+    <TargetFramework>net11.0</TargetFramework>
     <LangVersion>14</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <NullableReferenceTypes>true</NullableReferenceTypes>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- A newly published advisory (NuGet audit) stays a warning: it must not turn dev red with no commit. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <Deterministic>true</Deterministic>
     <Authors>Philippe Matray</Authors>
     <!-- MinVer Configuration for all projects -->
     <MinVerTagPrefix>v</MinVerTagPrefix>
@@ -42,17 +46,26 @@
       performing financial market analysis.
     </Description>
     <PackageProjectUrl>https://github.com/phmatray/TaLibStandard</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/phmatray/TaLibStandard</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!-- DotNet.ReproducibleBuilds embeds the PDB by default, which would leave the symbol package empty. -->
+    <DebugType>portable</DebugType>
+    <!-- CI only: a local build keeps its local paths for debugging. -->
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- docs/adr/0044: the release each package is compared with when packed. Renovate bumps it once a release
+         is on nuget.org; never bump it in the release PR, where that version does not exist yet. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>3.0.0</PackageValidationBaselineVersion>
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <PackageTags>Technical Analysis, TA-Lib, Finance, Trading, Stocks, Forex, Cryptocurrencies</PackageTags>
   </PropertyGroup>
   
-  <!-- Package validation for specific projects -->
-  <PropertyGroup Condition="'$(EnablePackageValidation)' == 'true'">
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-  </PropertyGroup>
-
   <!-- Test Project Settings -->
   <PropertyGroup Condition="'$(IsTestProject)' == 'true' or '$(MSBuildProjectDirectory.Contains(`tests`))' == 'true'">
     <IsPackable>false</IsPackable>

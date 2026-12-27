@@ -85,9 +85,11 @@ Array of input values \(usually closing prices\)\.
 
 `signalPeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+The signal line period\. Defaults to 9\.
+
 #### Returns
 [MacdFixResult](MacdFixResult.md 'TechnicalAnalysis\.Functions\.MacdFixResult')  
 A MacdFixResult containing the MACD line, signal line, and histogram values\.
 
 ### Remarks
-Uses fixed values: fastPeriod=12, slowPeriod=26, signalPeriod=9\.
+The fast and slow periods are fixed at 12 and 26; only the signal period is adjustable\.

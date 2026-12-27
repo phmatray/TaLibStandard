@@ -14,11 +14,11 @@ public class ValidationHelperTests
     public void ValidateIndexRange_ValidIndices_ReturnsSuccess()
     {
         // Arrange
-        const int startIdx = 0;
-        const int endIdx = 99;
+        const int StartIdx = 0;
+        const int EndIdx = 99;
 
         // Act
-        RetCode result = ValidationHelper.ValidateIndexRange(startIdx, endIdx);
+        RetCode result = ValidationHelper.ValidateIndexRange(StartIdx, EndIdx);
 
         // Assert
         result.ShouldBe(RetCode.Success);
@@ -28,11 +28,11 @@ public class ValidationHelperTests
     public void ValidateIndexRange_NegativeStartIdx_ReturnsOutOfRangeStartIndex()
     {
         // Arrange
-        const int startIdx = -1;
-        const int endIdx = 99;
+        const int StartIdx = -1;
+        const int EndIdx = 99;
 
         // Act
-        RetCode result = ValidationHelper.ValidateIndexRange(startIdx, endIdx);
+        RetCode result = ValidationHelper.ValidateIndexRange(StartIdx, EndIdx);
 
         // Assert
         result.ShouldBe(RetCode.OutOfRangeStartIndex);
@@ -42,11 +42,11 @@ public class ValidationHelperTests
     public void ValidateIndexRange_NegativeEndIdx_ReturnsOutOfRangeEndIndex()
     {
         // Arrange
-        const int startIdx = 0;
-        const int endIdx = -1;
+        const int StartIdx = 0;
+        const int EndIdx = -1;
 
         // Act
-        RetCode result = ValidationHelper.ValidateIndexRange(startIdx, endIdx);
+        RetCode result = ValidationHelper.ValidateIndexRange(StartIdx, EndIdx);
 
         // Assert
         result.ShouldBe(RetCode.OutOfRangeEndIndex);
@@ -56,11 +56,11 @@ public class ValidationHelperTests
     public void ValidateIndexRange_EndIdxLessThanStartIdx_ReturnsOutOfRangeEndIndex()
     {
         // Arrange
-        const int startIdx = 50;
-        const int endIdx = 49;
+        const int StartIdx = 50;
+        const int EndIdx = 49;
 
         // Act
-        RetCode result = ValidationHelper.ValidateIndexRange(startIdx, endIdx);
+        RetCode result = ValidationHelper.ValidateIndexRange(StartIdx, EndIdx);
 
         // Assert
         result.ShouldBe(RetCode.OutOfRangeEndIndex);
@@ -74,10 +74,10 @@ public class ValidationHelperTests
     public void ValidatePeriodRange_ValidPeriod_ReturnsSuccess()
     {
         // Arrange
-        const int period = 14;
+        const int Period = 14;
 
         // Act
-        RetCode result = ValidationHelper.ValidatePeriodRange(period);
+        RetCode result = ValidationHelper.ValidatePeriodRange(Period);
 
         // Assert
         result.ShouldBe(RetCode.Success);
@@ -87,10 +87,10 @@ public class ValidationHelperTests
     public void ValidatePeriodRange_PeriodBelowMin_ReturnsBadParam()
     {
         // Arrange
-        const int period = 1;
+        const int Period = 1;
 
         // Act
-        RetCode result = ValidationHelper.ValidatePeriodRange(period);
+        RetCode result = ValidationHelper.ValidatePeriodRange(Period);
 
         // Assert
         result.ShouldBe(RetCode.BadParam);
@@ -100,10 +100,10 @@ public class ValidationHelperTests
     public void ValidatePeriodRange_PeriodAboveMax_ReturnsBadParam()
     {
         // Arrange
-        const int period = 100001;
+        const int Period = 100001;
 
         // Act
-        RetCode result = ValidationHelper.ValidatePeriodRange(period);
+        RetCode result = ValidationHelper.ValidatePeriodRange(Period);
 
         // Assert
         result.ShouldBe(RetCode.BadParam);
@@ -113,10 +113,10 @@ public class ValidationHelperTests
     public void ValidatePeriodRange_PeriodAtMinBoundary_ReturnsSuccess()
     {
         // Arrange
-        const int period = 2;
+        const int Period = 2;
 
         // Act
-        RetCode result = ValidationHelper.ValidatePeriodRange(period);
+        RetCode result = ValidationHelper.ValidatePeriodRange(Period);
 
         // Assert
         result.ShouldBe(RetCode.Success);
@@ -126,10 +126,10 @@ public class ValidationHelperTests
     public void ValidatePeriodRange_PeriodAtMaxBoundary_ReturnsSuccess()
     {
         // Arrange
-        const int period = 100000;
+        const int Period = 100000;
 
         // Act
-        RetCode result = ValidationHelper.ValidatePeriodRange(period);
+        RetCode result = ValidationHelper.ValidatePeriodRange(Period);
 
         // Assert
         result.ShouldBe(RetCode.Success);
@@ -139,12 +139,12 @@ public class ValidationHelperTests
     public void ValidatePeriodRange_CustomRange_ValidatesCorrectly()
     {
         // Arrange
-        const int period = 5;
-        const int minPeriod = 1;
-        const int maxPeriod = 50;
+        const int Period = 5;
+        const int MinPeriod = 1;
+        const int MaxPeriod = 50;
 
         // Act
-        RetCode result = ValidationHelper.ValidatePeriodRange(period, minPeriod, maxPeriod);
+        RetCode result = ValidationHelper.ValidatePeriodRange(Period, MinPeriod, MaxPeriod);
 
         // Assert
         result.ShouldBe(RetCode.Success);
@@ -317,15 +317,15 @@ public class ValidationHelperTests
     {
         // Arrange
         Fixture fixture = new();
-        const int startIdx = 0;
-        const int endIdx = 99;
+        const int StartIdx = 0;
+        const int EndIdx = 99;
         double[] inReal = [.. fixture.CreateMany<double>(100)];
         double[] outReal = new double[100];
-        const int optInTimePeriod = 14;
+        const int OptInTimePeriod = 14;
 
         // Act
         RetCode result = ValidationHelper.ValidateSingleInputIndicator(
-            startIdx, endIdx, inReal, outReal, optInTimePeriod);
+            StartIdx, EndIdx, inReal, outReal, OptInTimePeriod);
 
         // Assert
         result.ShouldBe(RetCode.Success);
@@ -336,14 +336,14 @@ public class ValidationHelperTests
     {
         // Arrange
         Fixture fixture = new();
-        const int startIdx = -1;
-        const int endIdx = 99;
+        const int StartIdx = -1;
+        const int EndIdx = 99;
         double[] inReal = [.. fixture.CreateMany<double>(100)];
         double[] outReal = new double[100];
 
         // Act
         RetCode result = ValidationHelper.ValidateSingleInputIndicator(
-            startIdx, endIdx, inReal, outReal);
+            StartIdx, EndIdx, inReal, outReal);
 
         // Assert
         result.ShouldBe(RetCode.OutOfRangeStartIndex);
@@ -353,14 +353,14 @@ public class ValidationHelperTests
     public void ValidateSingleInputIndicator_NullInReal_ReturnsBadParam()
     {
         // Arrange
-        const int startIdx = 0;
-        const int endIdx = 99;
+        const int StartIdx = 0;
+        const int EndIdx = 99;
         double[]? inReal = null;
         double[] outReal = new double[100];
 
         // Act
         RetCode result = ValidationHelper.ValidateSingleInputIndicator(
-            startIdx, endIdx, inReal, outReal);
+            StartIdx, EndIdx, inReal, outReal);
 
         // Assert
         result.ShouldBe(RetCode.BadParam);
@@ -371,15 +371,15 @@ public class ValidationHelperTests
     {
         // Arrange
         Fixture fixture = new();
-        const int startIdx = 0;
-        const int endIdx = 99;
+        const int StartIdx = 0;
+        const int EndIdx = 99;
         double[] inReal = [.. fixture.CreateMany<double>(100)];
         double[] outReal = new double[100];
-        const int optInTimePeriod = 1;
+        const int OptInTimePeriod = 1;
 
         // Act
         RetCode result = ValidationHelper.ValidateSingleInputIndicator(
-            startIdx, endIdx, inReal, outReal, optInTimePeriod);
+            StartIdx, EndIdx, inReal, outReal, OptInTimePeriod);
 
         // Assert
         result.ShouldBe(RetCode.BadParam);
@@ -393,15 +393,15 @@ public class ValidationHelperTests
     public void PrepareCalculationRange_ValidRange_ReturnsTrue()
     {
         // Arrange
-        const int lookbackTotal = 10;
+        const int LookbackTotal = 10;
         int startIdx = 20;
-        const int endIdx = 99;
+        const int EndIdx = 99;
         int outBegIdx = 0;
         int outNBElement = 0;
 
         // Act
         bool result = ValidationHelper.PrepareCalculationRange(
-            lookbackTotal, ref startIdx, endIdx, ref outBegIdx, ref outNBElement);
+            LookbackTotal, ref startIdx, EndIdx, ref outBegIdx, ref outNBElement);
 
         // Assert
         result.ShouldBeTrue();
@@ -412,15 +412,15 @@ public class ValidationHelperTests
     public void PrepareCalculationRange_StartIdxLessThanLookback_AdjustsStartIdx()
     {
         // Arrange
-        const int lookbackTotal = 20;
+        const int LookbackTotal = 20;
         int startIdx = 10;
-        const int endIdx = 99;
+        const int EndIdx = 99;
         int outBegIdx = 0;
         int outNBElement = 0;
 
         // Act
         bool result = ValidationHelper.PrepareCalculationRange(
-            lookbackTotal, ref startIdx, endIdx, ref outBegIdx, ref outNBElement);
+            LookbackTotal, ref startIdx, EndIdx, ref outBegIdx, ref outNBElement);
 
         // Assert
         result.ShouldBeTrue();
@@ -431,15 +431,15 @@ public class ValidationHelperTests
     public void PrepareCalculationRange_StartIdxGreaterThanEndIdx_ReturnsFalse()
     {
         // Arrange
-        const int lookbackTotal = 10;
+        const int LookbackTotal = 10;
         int startIdx = 100;
-        const int endIdx = 99;
+        const int EndIdx = 99;
         int outBegIdx = 0;
         int outNBElement = 0;
 
         // Act
         bool result = ValidationHelper.PrepareCalculationRange(
-            lookbackTotal, ref startIdx, endIdx, ref outBegIdx, ref outNBElement);
+            LookbackTotal, ref startIdx, EndIdx, ref outBegIdx, ref outNBElement);
 
         // Assert
         result.ShouldBeFalse();
@@ -455,10 +455,10 @@ public class ValidationHelperTests
     public void ValidateLookbackPeriod_ValidPeriod_ReturnsPeriod()
     {
         // Arrange
-        const int period = 14;
+        const int Period = 14;
 
         // Act
-        int result = ValidationHelper.ValidateLookback(period);
+        int result = ValidationHelper.ValidateLookback(Period);
 
         // Assert
         result.ShouldBe(14);
@@ -468,10 +468,10 @@ public class ValidationHelperTests
     public void ValidateLookbackPeriod_PeriodBelowMin_ReturnsNegativeOne()
     {
         // Arrange
-        const int period = 1;
+        const int Period = 1;
 
         // Act
-        int result = ValidationHelper.ValidateLookback(period);
+        int result = ValidationHelper.ValidateLookback(Period);
 
         // Assert
         result.ShouldBe(-1);
@@ -481,10 +481,10 @@ public class ValidationHelperTests
     public void ValidateLookbackPeriod_PeriodAboveMax_ReturnsNegativeOne()
     {
         // Arrange
-        const int period = 100001;
+        const int Period = 100001;
 
         // Act
-        int result = ValidationHelper.ValidateLookback(period);
+        int result = ValidationHelper.ValidateLookback(Period);
 
         // Assert
         result.ShouldBe(-1);
@@ -494,12 +494,12 @@ public class ValidationHelperTests
     public void ValidateLookbackPeriod_CustomRange_ValidatesCorrectly()
     {
         // Arrange
-        const int period = 5;
-        const int minPeriod = 1;
-        const int maxPeriod = 50;
+        const int Period = 5;
+        const int MinPeriod = 1;
+        const int MaxPeriod = 50;
 
         // Act
-        int result = ValidationHelper.ValidateLookback(period, minPeriod: minPeriod, maxPeriod: maxPeriod);
+        int result = ValidationHelper.ValidateLookback(Period, minPeriod: MinPeriod, maxPeriod: MaxPeriod);
 
         // Assert
         result.ShouldBe(5);

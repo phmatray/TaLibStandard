@@ -273,15 +273,12 @@ public static partial class TAFunc
     /// </remarks>
     private static RetCode TA_INT_PO(int startIdx, int endIdx, double[] inReal0, int optInFastPeriod0, int optInSlowPeriod1, MAType optInMethod2, ref int outBegIdx, ref int outNbElement, double[] outReal0, double[] tempBuffer, int doPercentageOutput)
     {
-        int tempInteger = 0;
         int outBegIdx2 = 0;
         int outNbElement2 = 0;
             
         if (optInSlowPeriod1 < optInFastPeriod0)
         {
-            tempInteger = optInSlowPeriod1;
-            optInSlowPeriod1 = optInFastPeriod0;
-            optInFastPeriod0 = tempInteger;
+            (optInSlowPeriod1, optInFastPeriod0) = (optInFastPeriod0, optInSlowPeriod1);
         }
             
         RetCode retCode = MovingAverage(startIdx, endIdx, inReal0, optInFastPeriod0, optInMethod2, ref outBegIdx2, ref outNbElement2, ref tempBuffer);
@@ -296,7 +293,7 @@ public static partial class TAFunc
             {
                 int i;
                 int j;
-                tempInteger = outBegIdx1 - outBegIdx2;
+                int tempInteger = outBegIdx1 - outBegIdx2;
                     
                 if (doPercentageOutput == 0)
                 {
@@ -556,7 +553,7 @@ public static partial class TAFunc
         int[]? outIntegerLocal = outInteger;
         RetCode validation = ValidationHelper.ValidateAll(
             () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => inRealLocal == null! || outIntegerLocal == null! ? BadParam : Success,
+            () => inRealLocal == null || outIntegerLocal == null ? BadParam : Success,
             () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
         );
         if (validation != Success)

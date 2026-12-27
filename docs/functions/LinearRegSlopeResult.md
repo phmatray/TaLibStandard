@@ -15,6 +15,11 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 Implements [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')[LinearRegSlopeResult](LinearRegSlopeResult.md 'TechnicalAnalysis\.Functions\.LinearRegSlopeResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')
 
+### Remarks
+The [TechnicalAnalysis\.Common\.SingleOutputResult\.Real](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.singleoutputresult.real 'TechnicalAnalysis\.Common\.SingleOutputResult\.Real') array holds the linear regression slope values\.
+Each value represents the slope \(rate of change per bar\) of the regression line\.
+Positive values indicate rising prices, negative values indicate falling prices\.
+
 | Constructors | |
 | :--- | :--- |
 | [LinearRegSlopeResult\(RetCode, int, int, double\[\]\)](LinearRegSlopeResult.LinearRegSlopeResult(RetCode,int,int,double[]).md 'TechnicalAnalysis\.Functions\.LinearRegSlopeResult\.LinearRegSlopeResult\(TechnicalAnalysis\.Common\.RetCode, int, int, double\[\]\)') | Initializes a new instance of the [LinearRegSlopeResult](LinearRegSlopeResult.md 'TechnicalAnalysis\.Functions\.LinearRegSlopeResult') class\. |

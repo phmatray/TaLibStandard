@@ -195,9 +195,10 @@ public static partial class TAFunc
                         ref outBegIdx,
                         ref outNBElement,
                         ref outReal);
-            }
 
-            return BadParam;
+                default:
+                    return BadParam;
+            }
         }
 
         int nbElement = endIdx - startIdx + 1;

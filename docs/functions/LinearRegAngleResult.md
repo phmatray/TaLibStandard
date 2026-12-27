@@ -15,6 +15,11 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 
 Implements [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')[LinearRegAngleResult](LinearRegAngleResult.md 'TechnicalAnalysis\.Functions\.LinearRegAngleResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')
 
+### Remarks
+Gets the array of linear regression angle values in degrees\.
+Positive angles indicate an upward trend, negative angles indicate a downward trend\.
+The magnitude of the angle reflects the steepness of the trend\.
+
 | Constructors | |
 | :--- | :--- |
 | [LinearRegAngleResult\(RetCode, int, int, double\[\]\)](LinearRegAngleResult.LinearRegAngleResult(RetCode,int,int,double[]).md 'TechnicalAnalysis\.Functions\.LinearRegAngleResult\.LinearRegAngleResult\(TechnicalAnalysis\.Common\.RetCode, int, int, double\[\]\)') | Initializes a new instance of the [LinearRegAngleResult](LinearRegAngleResult.md 'TechnicalAnalysis\.Functions\.LinearRegAngleResult') class\. |

@@ -386,8 +386,12 @@ public static partial class TAFunc
                         case > 0.0:
                             dcPhase += 90.0;
                             break;
+                        default:
+                            break;
                     }
 
+                    break;
+                default:
                     break;
             }
 

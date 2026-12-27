@@ -196,14 +196,14 @@
                                 <MudTh>Price at Pattern</MudTh>
                             </HeaderContent>
                             <RowTemplate>
-                                <MudTd DataLabel="Date">@_stockData[context.Index].Date.ToShortDateString()</MudTd>
+                                <MudTd DataLabel="Date">@(_stockData![context.Index].Date.ToShortDateString())</MudTd>
                                 <MudTd DataLabel="Pattern">@context.PatternName</MudTd>
                                 <MudTd DataLabel="Signal">
                                     <MudChip T="string" Size="Size.Small" Color="@(context.Value > 0 ? Color.Success : context.Value < 0 ? Color.Error : Color.Default)">
                                         @context.Signal
                                     </MudChip>
                                 </MudTd>
-                                <MudTd DataLabel="Price">@_stockData[context.Index].Close.ToString("C")</MudTd>
+                                <MudTd DataLabel="Price">@(_stockData![context.Index].Close.ToString("C"))</MudTd>
                             </RowTemplate>
                         </MudTable>
                     }
@@ -227,7 +227,7 @@
         </MudItem>
         
         <MudItem xs="12">
-            <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-6">
+            <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-6">
                 <MudTabPanel Text="Price & Moving Averages">
                     @if (_stockData != null && _sma20 != null && _sma50 != null && _ema20 != null)
                     {
