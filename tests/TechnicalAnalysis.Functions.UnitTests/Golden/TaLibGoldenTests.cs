@@ -72,6 +72,32 @@ public class TaLibGoldenTests
         }
     }
 
+    /// <summary>No look-ahead: a value does not change when later bars arrive.</summary>
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void DoesNotDependOnLaterBars(int index, string name)
+    {
+        JsonElement test = s_golden.GetProperty("cases")[index];
+        JsonElement market = s_golden.GetProperty("markets").GetProperty(test.GetProperty("market").GetString()!);
+        double[][] inputs = [.. test.GetProperty("inputs").EnumerateArray()
+            .Select(input => market.GetProperty(input.GetString()!).Deserialize<double[]>()!)];
+        double[] options = test.GetProperty("options").Deserialize<double[]>()!;
+        string function = test.GetProperty("function").GetString()!;
+        object full = Call(function, inputs, options);
+
+        for (int bars = 1; bars < inputs[0].Length; bars += 37)
+        {
+            object past = Call(function, [.. inputs.Select(input => input[..bars])], options);
+            IndicatorResult head = (IndicatorResult)past;
+
+            foreach ((string output, double[] values) in Outputs(past))
+            {
+                values[..head.NBElement].ShouldBe(
+                    Outputs(full)[output][..head.NBElement], $"{name}, {output}, after {bars} bars");
+            }
+        }
+    }
+
     [Fact]
     public void EveryFunctionHasReferenceValues()
     {
