@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.3.0](https://github.com/phmatray/TaLibStandard/compare/v3.2.0...v3.3.0) (2026-12-27)
+
+
+### Added
+
+* TaLibStandard is now under the MIT license ([#140](https://github.com/phmatray/TaLibStandard/issues/140)) ([988090e](https://github.com/phmatray/TaLibStandard/commit/988090ee220705ae3a7d0f935efed0cbdb89faaf))
+
+
+### Performance
+
+* the elementary functions several bars at a time ([#139](https://github.com/phmatray/TaLibStandard/issues/139)) ([6003887](https://github.com/phmatray/TaLibStandard/commit/60038872b34bc49ce4e519c08c975e112cb41b12))
+
 ## [3.2.0](https://github.com/phmatray/TaLibStandard/compare/v3.1.1...v3.2.0) (2026-12-27)
 
 
