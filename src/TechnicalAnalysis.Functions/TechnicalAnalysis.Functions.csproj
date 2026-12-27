@@ -23,7 +23,8 @@
   </PropertyGroup>
   <Target Name="PackProvedAssembly" DependsOnTargets="ResolveReferences">
     <ItemGroup>
-      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' == 'TechnicalAnalysis.Proved' and '%(Extension)' == '.dll'" />
+      <ProvedAssembly Include="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' == 'TechnicalAnalysis.Proved' and '%(Extension)' == '.dll'" />
+      <BuildOutputInPackage Include="@(ProvedAssembly);@(ProvedAssembly->'%(RootDir)%(Directory)%(Filename).xml')" />
     </ItemGroup>
   </Target>
 

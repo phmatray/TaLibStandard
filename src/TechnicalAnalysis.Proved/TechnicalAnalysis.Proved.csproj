@@ -10,6 +10,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Its symbols travel inside the assembly: the package of Functions takes the assembly, not its .pdb. -->
+    <DebugType>embedded</DebugType>
     <VerifyContracts>true</VerifyContracts>
     <!-- The default folder on macOS has a space (https://github.com/Atypical-Consulting/Probatum/issues/58). -->
     <ProbatumSolverDirectory>$([System.Environment]::GetFolderPath(SpecialFolder.UserProfile))/.probatum/z3/</ProbatumSolverDirectory>
