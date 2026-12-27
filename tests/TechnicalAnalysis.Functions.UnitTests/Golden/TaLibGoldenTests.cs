@@ -29,6 +29,10 @@ public class TaLibGoldenTests
     // Ours follows another algorithm than TA_ZIGZAG.
     private static readonly string[] s_ownAlgorithm = ["ZigZag"];
 
+    // Their phase is the arctangent of two sums over a cycle. Once the price has stood still for a cycle, both sums are
+    // zero plus rounding noise, so the phase depends on the last bit of the platform's sine, in TA-Lib as well.
+    private static readonly string[] s_needsMovingPrice = ["HtDcPhase", "HtSine", "HtTrendMode"];
+
     public static TheoryData<int, string> Cases()
     {
         TheoryData<int, string> data = [];
@@ -56,8 +60,10 @@ public class TaLibGoldenTests
         double[][] inputs = [.. test.GetProperty("inputs").EnumerateArray()
             .Select(input => market.GetProperty(input.GetString()!).Deserialize<double[]>()!)];
         double[] options = test.GetProperty("options").Deserialize<double[]>()!;
+        string function = test.GetProperty("function").GetString()!;
+        bool needsMovingPrice = s_needsMovingPrice.Contains(function, StringComparer.OrdinalIgnoreCase);
 
-        object result = Call(test.GetProperty("function").GetString()!, inputs, options);
+        object result = Call(function, inputs, options);
 
         IndicatorResult head = result.ShouldBeAssignableTo<IndicatorResult>()!;
         head.RetCode.ShouldBe(RetCode.Success, name);
@@ -68,7 +74,13 @@ public class TaLibGoldenTests
         foreach (JsonProperty output in expected)
         {
             double[] values = expected.Length == 1 ? actual.Values.Single() : actual[output.Name];
-            Compare(output.Value, values, head, inputs[0].Length, $"{name}, {output.Name}");
+            Compare(
+                output.Value,
+                values,
+                head,
+                inputs[0].Length,
+                bar => needsMovingPrice && StoodStill(inputs[0], bar),
+                $"{name}, {output.Name}");
         }
     }
 
@@ -140,7 +152,11 @@ public class TaLibGoldenTests
                     _ => []
                 });
 
-    private static void Compare(JsonElement expected, double[] actual, IndicatorResult result, int bars, string name)
+    private static bool StoodStill(double[] price, int bar)
+        => bar >= 19 && price.AsSpan(bar - 19, 20).IndexOfAnyExcept(price[bar]) < 0;
+
+    private static void Compare(
+        JsonElement expected, double[] actual, IndicatorResult result, int bars, Func<int, bool> undefined, string name)
     {
         bool sparse = expected.EnumerateObject().All(pair => !pair.Value.GetRawText().Contains('.'));
         Dictionary<int, double> values = expected.EnumerateObject()
@@ -155,6 +171,11 @@ public class TaLibGoldenTests
 
         for (int bar = result.BegIdx; bar < bars; bar++)
         {
+            if (undefined(bar))
+            {
+                continue;
+            }
+
             double value = actual[bar - result.BegIdx];
             if (values.TryGetValue(bar, out double reference))
             {
