@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.1](https://github.com/phmatray/TaLibStandard/compare/v3.1.0...v3.1.1) (2026-12-27)
+
+
+### Fixed
+
+* ship the documentation and the symbols of the proved assembly ([#134](https://github.com/phmatray/TaLibStandard/issues/134)) ([4303500](https://github.com/phmatray/TaLibStandard/commit/430350083b9eb9b4ced6cf9a1c3d87f2f8c9a6d2))
+
 ## [3.1.0](https://github.com/phmatray/TaLibStandard/compare/v3.0.0...v3.1.0) (2026-12-27)
 
 
