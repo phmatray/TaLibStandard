@@ -7,19 +7,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  packages: write
-  pull-requests: write
-  pages: write
-  id-token: write
+  contents: read
 
 jobs:
+  # build.cs holds the build (docs/adr/0039). Packing on every pull request keeps package validation
+  # (docs/adr/0044) ahead of the release.
   build-and-test:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        dotnet-version: ['10.0.x']
 
     steps:
     - uses: actions/checkout@v6.1.0
@@ -29,17 +26,14 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: ${{ matrix.dotnet-version }}
-        
-    - name: Restore dependencies
-      run: dotnet restore
-      
-    - name: Build
-      run: dotnet build --no-restore --configuration Release
-      
-    - name: Test
-      run: dotnet test --no-build --verbosity normal --configuration Release --logger "trx;LogFileName=test-results.trx"
-      
+        # SDK 11 builds everything; DefaultDocumentation's tool runs on .NET 10.
+        dotnet-version: |
+          10.0.x
+          11.0.x
+
+    - name: Build, test and pack
+      run: dotnet run build.cs -- test pack
+
     - name: Upload test results
       uses: actions/upload-artifact@v7
       if: always()
@@ -47,175 +41,95 @@ jobs:
         name: test-results-${{ matrix.os }}
         path: "**/test-results.trx"
 
-  release:
-    runs-on: ubuntu-latest
+  # Keeps one release pull request up to date from the Conventional Commits on dev (docs/adr/0003).
+  # Merging it writes CHANGELOG.md, tags vX.Y.Z and creates the GitHub Release; `release_created` then
+  # starts the publish job below. It must be the same run (a tag created with GITHUB_TOKEN triggers no
+  # workflow), and the same file: the nuget.org Trusted Publishing policy names ci-cd.yml.
+  release-please:
     needs: build-and-test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write  # creates the `autorelease: pending` label, the only way a merged release PR is recognised
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+    - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+      id: release
+      with:
+        target-branch: dev
+        config-file: release-please-config.json
+        manifest-file: .release-please-manifest.json
+
+  # The tag and the GitHub Release exist before this job starts. If it fails, use "Re-run failed jobs":
+  # "Re-run all jobs" would find the release already made and skip it.
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write  # release assets and the gh-pages branch
+      id-token: write  # OIDC token for NuGet Trusted Publishing
     steps:
     - name: Checkout
       uses: actions/checkout@v6.1.0
       with:
-        fetch-depth: 0
-        token: ${{ secrets.GITHUB_TOKEN }}
-    
-    - name: Check for existing tags
-      id: check_tags
-      run: |
-        if git describe --tags --abbrev=0 2>/dev/null; then
-          echo "has_tags=true" >> $GITHUB_OUTPUT
-          echo "Found existing tags"
-        else
-          echo "has_tags=false" >> $GITHUB_OUTPUT
-          echo "No tags found - will create initial release"
-        fi
-    
-    - name: Get next version
-      id: get_version
-      uses: mathieudutour/github-tag-action@v6.2
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        release_branches: main
-        pre_release_branches: dev
-        dry_run: true
-        default_bump: ${{ steps.check_tags.outputs.has_tags == 'false' && 'major' || 'false' }}
-        custom_release_rules: |
-          breaking:major,
-          feat!:major,
-          feat:minor,
-          fix!:major,
-          fix:patch,
-          perf:patch,
-          revert:patch,
-          docs:patch:README,
-          refactor:patch,
-          test:false,
-          style:false,
-          chore:false,
-          ci:false
-    
-    - name: Check if should release
-      id: should_release
-      run: |
-        if [[ "${{ steps.get_version.outputs.new_version }}" != "" ]]; then
-          echo "new_release=true" >> $GITHUB_OUTPUT
-          echo "New version will be: ${{ steps.get_version.outputs.new_version }}"
-        else
-          echo "new_release=false" >> $GITHUB_OUTPUT
-          echo "No new version to release"
-        fi
-    
+        ref: ${{ needs.release-please.outputs.tag_name }}
+        fetch-depth: 0  # MinVer reads the version from the tag
+
     - name: Setup .NET
-      if: steps.should_release.outputs.new_release == 'true'
       uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: '10.0.x'
-    
-    - name: Update version in csproj files
-      if: steps.should_release.outputs.new_release == 'true'
-      run: |
-        VERSION=${{ steps.get_version.outputs.new_version }}
-        find . -name "*.csproj" -type f | while read -r file; do
-          if grep -q "<Version>" "$file"; then
-            sed -i "s|<Version>.*</Version>|<Version>${VERSION}</Version>|g" "$file"
-          fi
-        done
+        dotnet-version: |
+          10.0.x
+          11.0.x
 
-    - name: Create tag
-      if: steps.should_release.outputs.new_release == 'true'
-      uses: mathieudutour/github-tag-action@v6.2
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        custom_tag: ${{ steps.get_version.outputs.new_version }}
+    - name: Build, test, pack and publish the demo
+      run: dotnet run build.cs -- test pack publish-demo
 
-    - name: Restore dependencies
-      if: steps.should_release.outputs.new_release == 'true'
-      run: dotnet restore
-    
-    - name: Build
-      if: steps.should_release.outputs.new_release == 'true'
-      run: |
-        VERSION=${{ steps.get_version.outputs.new_version }}
-        dotnet build --configuration Release --no-restore -p:Version=$VERSION
-    
-    - name: Test
-      if: steps.should_release.outputs.new_release == 'true'
-      run: dotnet test --configuration Release --no-build --verbosity normal
-    
-    - name: Pack NuGet packages
-      if: steps.should_release.outputs.new_release == 'true'
-      run: |
-        VERSION=${{ steps.get_version.outputs.new_version }}
-        dotnet pack src/TechnicalAnalysis.Common/TechnicalAnalysis.Common.csproj --configuration Release --no-build --output ./artifacts -p:Version=$VERSION
-        dotnet pack src/TechnicalAnalysis.Functions/TechnicalAnalysis.Functions.csproj --configuration Release --no-build --output ./artifacts -p:Version=$VERSION
-        dotnet pack src/TechnicalAnalysis.Candles/TechnicalAnalysis.Candles.csproj --configuration Release --no-build --output ./artifacts -p:Version=$VERSION
-    
-    - name: Install NuGet validator
-      if: steps.should_release.outputs.new_release == 'true'
-      run: dotnet tool update Meziantou.Framework.NuGetPackageValidation.Tool --global
-    
     - name: Validate NuGet packages
-      if: steps.should_release.outputs.new_release == 'true'
       run: |
-        for file in ./artifacts/*.nupkg; do
+        dotnet tool update Meziantou.Framework.NuGetPackageValidation.Tool --global
+        for file in ./artifacts/pkg/*.nupkg; do
           echo "Validating $file"
           meziantou.validate-nuget-package "$file"
         done
-    
-    - name: Build Blazor Demo
-      if: steps.should_release.outputs.new_release == 'true'
-      run: |
-        dotnet build Demo.BlazorWasm/Demo.BlazorWasm.csproj --configuration Release
-        dotnet publish Demo.BlazorWasm/Demo.BlazorWasm.csproj --configuration Release --output ./dist -p:GHPages=true
-    
-    - name: Generate changelog
-      if: steps.should_release.outputs.new_release == 'true'
-      id: changelog
-      uses: TriPSs/conventional-changelog-action@v6
-      with:
-        github-token: ${{ secrets.GITHUB_TOKEN }}
-        skip-commit: true
-        output-file: false
 
-    # Trusted Publishing: no long-lived API key. The login step exchanges this workflow's OIDC
-    # token (permissions.id-token: write, declared at workflow level and inherited by this job) for
+    # Trusted Publishing: no long-lived API key. The login step exchanges this workflow's OIDC token for
     # a NuGet key valid ~1 hour, so it must stay adjacent to the push below. Requires a Trusted
-    # Publishing policy on nuget.org covering all four Atypical.TechnicalAnalysis* ids, naming this
+    # Publishing policy on nuget.org covering the Atypical.TechnicalAnalysis.* ids, naming this
     # repository and ci-cd.yml, plus the NUGET_USER secret (the nuget.org profile name).
     - name: NuGet login (OIDC -> short-lived key)
       id: nuget-login
-      if: steps.should_release.outputs.new_release == 'true'
       uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
       with:
         user: ${{ secrets.NUGET_USER }}
 
+    # Also sends the .snupkg that sits beside each package (docs/adr/0045).
     - name: Push to NuGet
-      if: steps.should_release.outputs.new_release == 'true'
       run: |
-        dotnet nuget push "./artifacts/*.nupkg" \
+        dotnet nuget push "./artifacts/pkg/*.nupkg" \
           --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
           --source "https://api.nuget.org/v3/index.json" \
           --skip-duplicate
-    
-    - name: Create GitHub Release
-      if: steps.should_release.outputs.new_release == 'true'
-      uses: softprops/action-gh-release@v2
-      with:
-        tag_name: v${{ steps.get_version.outputs.new_version }}
-        name: Release v${{ steps.get_version.outputs.new_version }}
-        body: ${{ steps.changelog.outputs.clean_changelog }}
-        files: |
-          ./artifacts/*.nupkg
-          ./artifacts/*.snupkg
-        draft: false
-        prerelease: false
+
+    - name: Attach the packages to the GitHub Release
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ needs.release-please.outputs.tag_name }}
+      run: gh release upload "$TAG" ./artifacts/pkg/*.nupkg ./artifacts/pkg/*.snupkg --clobber
+
     - name: Deploy Demo to GitHub Pages
-      if: steps.should_release.outputs.new_release == 'true'
       uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./dist/wwwroot
+        publish_dir: ./artifacts/demo/wwwroot
         force_orphan: true
