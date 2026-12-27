@@ -8,7 +8,7 @@ A modern and robust C# Technical Analysis library based on the original open-sou
 ---
 
 [![phmatray - TaLibStandard](https://img.shields.io/static/v1?label=phmatray&message=TaLibStandard&color=blue&logo=github)](https://github.com/phmatray/TaLibStandard "Go to GitHub repo")
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPLv3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![stars - TaLibStandard](https://img.shields.io/github/stars/phmatray/TaLibStandard?style=social)](https://github.com/phmatray/TaLibStandard)
 [![forks - TaLibStandard](https://img.shields.io/github/forks/phmatray/TaLibStandard?style=social)](https://github.com/phmatray/TaLibStandard)
 
@@ -353,5 +353,5 @@ var rsiResult = TAFunc.Rsi(0, closePrices.Length - 1, closePrices, 14,
 
 ## 📜 License
 
-GNU General Public License v3.0 or later. Parts come from TA-Lib, under the BSD license: see
-[THIRD-PARTY-NOTICES.txt](./THIRD-PARTY-NOTICES.txt).
+[MIT](./LICENSE), from version 3.3.0 on. Earlier versions stay under GPL-3.0-or-later. Parts come from TA-Lib, under the
+BSD license: see [THIRD-PARTY-NOTICES.txt](./THIRD-PARTY-NOTICES.txt).

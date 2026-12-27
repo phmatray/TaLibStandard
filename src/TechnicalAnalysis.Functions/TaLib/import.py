@@ -26,7 +26,7 @@ SWAK_2PHP:Swak2Php SWAK_BP:SwakBp SWAK_BUTTER:SwakButter SWAK_GAUSS:SwakGauss SW
 VWMA:Vwma WAD:Wad WAVETREND:WaveTrend ZLEMA:Zlema""".split())
 HEADER = """// Copyright (c) 2023 Philippe Matray. All rights reserved.
 // This file is part of TaLibStandard.
-// TaLibStandard is licensed under the GNU General Public License v3.0.
+// TaLibStandard is licensed under the MIT License.
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 """

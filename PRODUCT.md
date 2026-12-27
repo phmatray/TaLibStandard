@@ -24,7 +24,7 @@ Developers read it next to an editor. They compare results with TA-Lib, TradingV
 ## Capabilities and Constraints
 - 189 indicator entry points (`TAMath`) and 61 candlestick patterns (`TACandle`), 250 in total; source of truth is the code, catalogued in `docs/indicators/README.md`.
 - `TAMath` takes `double[]` or `float[]` and computes in `double`. Only `TACandle` is generic (`IFloatingPoint<T>`), so `decimal` works for patterns, not for indicators.
-- .NET 10 and .NET 11. No native dependency. GPL-3.0-or-later.
+- .NET 10 and .NET 11. No native dependency. MIT.
 - NuGet packages: `Atypical.TechnicalAnalysis.Functions`, `.Candles`, `.Common`. `Atypical.TechnicalAnalysis` was not found on NuGet and must not be advertised.
 - All market data on the site is synthetic, deterministic and labelled as such; no network data.
 - Links must stay inside the `/TaLibStandard/` base path. The version online on 2026-12-27 dates from January and breaks this rule.
