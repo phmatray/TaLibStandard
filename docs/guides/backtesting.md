@@ -635,8 +635,7 @@ Three things in there are worth copying rather than the rules themselves:
   exception and not a guessed value.
 * **The trailing stop ratchets and is re-armed on entry**, and it lives in a field that `Initialize`
   resets. Per-run state in a constructor is a bug waiting for the second series.
-* **`double.IsFinite(atr)` is checked.** Given the ATR defect noted below, an unguarded stop at
-  `close - 2.5 × ∞` is silently inert. Guarding non-finite indicator values is good practice regardless.
+* **`double.IsFinite(atr)` is checked.** Guarding non-finite indicator values is good practice regardless.
 
 ### Registering it
 
@@ -816,22 +815,9 @@ This is a teaching engine. Everything below is true of the implementation as it 
 
 **Library defects that affect results**
 
-* **`TAFunc.Atr` never divides its running average**
-  (`src/TechnicalAnalysis.Functions/Atr/TAFunc.cs`), so ATR grows by a factor of `period - 1` on every
-  bar after the second output. Measured on a series whose true range is exactly `2.0` every bar,
-  `Atr(…, 14)` returns `2, 2, 26.142857, 340, 4420.1429, 57462, 747006.14, 9711080, …` — each value
-  exactly 13× (`period - 1`) the previous one; only the first two are correct. On the sample's own
-  1 500-bar synthetic series, `Atr(…, 14)` is `2.32` at bar 14, `2.30` at bar 15, `29.97` at bar 16,
-  `4.40e+110` at bar 114 and `+∞` from bar 300 onwards. Consequence here: `MacdTrendStrategy`'s ATR
-  trailing stop is correctly implemented but **effectively inert** beyond the first handful of bars,
-  because the stop sits at `close - 3 × ∞`. Every MACD exit in the table above is therefore a
-  signal-line crossing, not a stop, and **when the defect is fixed the MACD column will change.** The
-  sample deliberately does not clamp the value or pin a test to the buggy behaviour, because either
-  would encode a library defect into a sample.
-* **`TA_INT_EMA` seeds itself low** (sums `period - 1` values, divides by `period`), which affects Ema,
-  Macd, MacdExt, MacdFix, Dema, Tema, T3, Apo, Ppo and Trix. The error decays with the smoothing factor,
-  so it distorts the bars just after warm-up rather than the steady state.
-* **`TAFunc.Rsi` returns `NaN` on a perfectly flat series** (no zero guard on `prevGain + prevLoss`).
+* The MACD results above were measured with version 3.0.0, whose ATR diverges: the trailing stop of
+  `MacdTrendStrategy` had no effect. Run the sample again for the current numbers. See
+  [Known library defects](getting-started.md#10-known-library-defects).
 
 ---
 

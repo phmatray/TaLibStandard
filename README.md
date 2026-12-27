@@ -34,6 +34,7 @@ A modern and robust C# Technical Analysis library based on the original open-sou
     * [Roadmap (next features)](#roadmap-next-features)
   * [📄 Documentation](#-documentation)
   * [📖 Guides](#-guides)
+  * [🔬 Proved and checked](#-proved-and-checked)
   * [📥 Installation](#-installation)
     * [📋 Prerequisites](#-prerequisites)
     * [🚀 We use the latest C# features](#-we-use-the-latest-c-features)
@@ -109,12 +110,26 @@ Hand-written guides live in [`docs/guides`](./docs/guides), and every public ent
 | [📈 TradingView integration](./docs/guides/tradingview-integration.md) | Pine Script `ta.*` → `TAMath` mapping, parity caveats, UDF datafeed and Lightweight Charts wiring, alert-webhook security. |
 | [⚡ Benchmarks](./docs/guides/benchmarks.md) | What the benchmark suite measures, how to run it, how to read BenchmarkDotNet output, and the measured results. |
 
-> ⚠️ **Three indicators currently return wrong numbers**, quietly and with `RetCode.Success`: `Atr`
-> diverges to `+∞`, the EMA family (`Ema`, `Macd`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix`, …) seeds
-> itself low, and `Rsi` returns `NaN` for a perfectly flat series. See
-> [Known library defects](./docs/guides/getting-started.md#10-known-library-defects) before building on
-> any of them; the [indicator catalog](./docs/indicators/README.md#known-defects) marks every affected
-> entry point.
+## 🔬 Proved and checked
+
+A wrong indicator looks like a right one, so the numbers are guarded in three ways, at every build:
+
+| Guard | What it establishes | Where it applies |
+|---|---|---|
+| **Proof** | For every input, not only the tested ones: no index out of range, the loops end, and the result is the one the contract defines, from the bars of its window only | The core of `Max`, `Min`, `MinMax`, `MaxIndex`, `MinIndex`, `MinMaxIndex`, `LinearReg`, `LinearRegSlope`, `LinearRegAngle`, `LinearRegIntercept` and `Tsf` |
+| **Reference** | The values of TA-Lib 0.8.4, on four markets chosen for the hard cases (flat, tiny and gridded prices, rare patterns) | Every function that TA-Lib also has |
+| **No look-ahead** | A value does not change when later bars arrive | The same functions, on the same markets |
+
+The proofs are made by [Probatum](https://atypical-consulting.github.io/Probatum/), a C# compiler with contracts, from
+[`src/TechnicalAnalysis.Proved`](./src/TechnicalAnalysis.Proved): the build fails when one does not hold. Probatum is
+experimental, and a proof is as good as its contract: read them, they are short. They do not cover the code that calls
+the core, which validates the arguments and fills the output. You need nothing to use the packages.
+
+Version 3.0.0 and earlier return wrong numbers, with `RetCode.Success`, for `Atr`, the EMA family (`Ema`,
+`Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix`), `Rsi` on a flat series, the linear
+regressions, `Tsf`, `Kama` and seven candlestick patterns. The next version fixes them: upgrade.
+Every ported function is now compared with TA-Lib 0.8.4 in the tests
+([`Golden`](./tests/TechnicalAnalysis.Functions.UnitTests/Golden)).
 
 ## 📥 Installation
 
@@ -170,13 +185,10 @@ using TechnicalAnalysis.Functions;
 
 double[] closingPrices = [.. /* your OHLCV data */];
 
-// RsiResult exposes RetCode, BegIdx, NBElement and the Real[] output array
-RsiResult rsi = TAMath.Rsi(0, closingPrices.Length - 1, closingPrices, timePeriod: 14);
+RsiResult result = TAMath.Rsi(closingPrices, timePeriod: 14);
 
-if (rsi.RetCode == RetCode.Success)
-{
-    double latestRsi = rsi.Real[^1]; // most recent RSI value
-}
+double[] rsi = result.Align(result.Real); // rsi[i] belongs to closingPrices[i], NaN during the warm-up
+double latestRsi = rsi[^1];
 ```
 
 ### Low-level API (`TAFunc`) — original TA-Lib signature
@@ -216,7 +228,7 @@ inputs. See the [full function list](./docs/functions.md) for every available in
 candlestick pattern, and the [Demo.BlazorWasm](./Demo.BlazorWasm) project for a working end-to-end
 example that charts these indicators.
 
-> **One rule to internalise before anything else.** `TAMath` fills its output array from index `0`, not
+> **Without `Align`, one rule matters before anything else.** `TAMath` fills its output array from index `0`, not
 > from the input index it corresponds to. Output element `k` describes **input index `BegIdx + k`**, for
 > `k` in `[0, NBElement)`; everything from `NBElement` onwards is a meaningless zero. Getting this wrong
 > shifts every signal in time, silently. The [getting started guide](./docs/guides/getting-started.md)

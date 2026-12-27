@@ -5,8 +5,59 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Aroon\(double\[\], double\[\], int\)](TAMath.Aroon.md#TechnicalAnalysis.Functions.TAMath.Aroon(double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Aroon\(double\[\], double\[\], int\)') | Calculates the Aroon indicator \(Aroon Up and Aroon Down\)\. |
 | [Aroon\(int, int, double\[\], double\[\], int\)](TAMath.Aroon.md#TechnicalAnalysis.Functions.TAMath.Aroon(int,int,double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Aroon\(int, int, double\[\], double\[\], int\)') | Calculates the Aroon indicator \(Aroon Up and Aroon Down\)\. |
 | [Aroon\(int, int, float\[\], float\[\], int\)](TAMath.Aroon.md#TechnicalAnalysis.Functions.TAMath.Aroon(int,int,float[],float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Aroon\(int, int, float\[\], float\[\], int\)') | Calculates the Aroon indicator using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Aroon(double[],double[],int)'></a>
+
+## TAMath\.Aroon\(double\[\], double\[\], int\) Method
+
+Calculates the Aroon indicator \(Aroon Up and Aroon Down\)\.
+
+```csharp
+public static TechnicalAnalysis.Functions.AroonResult Aroon(double[] high, double[] low, int timePeriod=14);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Aroon(double[],double[],int).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Aroon(double[],double[],int).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Aroon(double[],double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The lookback period for the calculation \(default: 14\)\.
+
+#### Returns
+[AroonResult](AroonResult.md 'TechnicalAnalysis\.Functions\.AroonResult')  
+An AroonResult object containing both Aroon Down and Aroon Up values\.
+
+### Remarks
+The Aroon indicator, developed by Tushar Chande in 1995, is used to identify trend changes and the 
+strength of a trend\. It consists of two lines: Aroon Up and Aroon Down\.
+
+Aroon Up = \(\(Period \- Days Since Period High\) / Period\) × 100
+Aroon Down = \(\(Period \- Days Since Period Low\) / Period\) × 100
+
+The indicator oscillates between 0 and 100:
+\- Aroon Up near 100 indicates a strong upward trend
+\- Aroon Down near 100 indicates a strong downward trend
+\- Both lines near 50 indicate a consolidating market
+
+Trading signals:
+\- When Aroon Up crosses above Aroon Down, it may signal a new uptrend
+\- When Aroon Down crosses above Aroon Up, it may signal a new downtrend
+\- When both lines are below 50, it indicates a weak or absent trend
 
 <a name='TechnicalAnalysis.Functions.TAMath.Aroon(int,int,double[],double[],int)'></a>
 

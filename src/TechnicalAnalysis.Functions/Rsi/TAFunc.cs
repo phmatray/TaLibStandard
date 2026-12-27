@@ -107,6 +107,7 @@ public static partial class TAFunc
                 prevValue = savePrevValue;
             }
 
+            double invPeriod = 1.0 / optInTimePeriod;
             prevGain = 0.0;
             prevLoss = 0.0;
             today++;
@@ -126,8 +127,8 @@ public static partial class TAFunc
                 }
             }
 
-            prevLoss /= optInTimePeriod;
-            prevGain /= optInTimePeriod;
+            prevLoss *= invPeriod;
+            prevGain *= invPeriod;
             if (today > startIdx)
             {
                 tempValue1 = prevGain + prevLoss;
@@ -152,8 +153,8 @@ public static partial class TAFunc
                         prevGain += tempValue2;
                     }
 
-                    prevLoss /= optInTimePeriod;
-                    prevGain /= optInTimePeriod;
+                    prevLoss *= invPeriod;
+                    prevGain *= invPeriod;
                     today++;
                 }
             }
@@ -175,8 +176,8 @@ public static partial class TAFunc
                     prevGain += tempValue2;
                 }
 
-                prevLoss /= optInTimePeriod;
-                prevGain /= optInTimePeriod;
+                prevLoss *= invPeriod;
+                prevGain *= invPeriod;
                 tempValue1 = prevGain + prevLoss;
                 outReal[outIdx] = RsiFromGainAndLoss(prevGain, tempValue1);
                 outIdx++;
@@ -189,24 +190,27 @@ public static partial class TAFunc
         return Success;
     }
 
+    private const double SmallestNormal = 2.2250738585072014e-308;
+
     /// <summary>
     /// Converts a smoothed average gain and the sum of the smoothed average gain and loss into an RSI reading.
     /// </summary>
     /// <param name="averageGain">The smoothed average gain over the period.</param>
     /// <param name="gainPlusLoss">The sum of the smoothed average gain and the smoothed average loss.</param>
     /// <returns>
-    /// <c>100 * averageGain / gainPlusLoss</c>, or <c>0</c> when the window contains no price movement at all.
+    /// <c>100 * averageGain / gainPlusLoss</c>, or the neutral <c>50</c> when the window contains no price movement at all.
     /// </returns>
     /// <remarks>
     /// A window in which every close is identical produces an average gain and an average loss of exactly zero,
     /// so the unguarded ratio is <c>0 / 0</c> — <see cref="double.NaN"/>, returned alongside
     /// <see cref="RetCode.Success"/> and a non-zero element count, which is indistinguishable from a real
     /// reading until it poisons whatever consumes it. A halted instrument or any flat window reaches this.
-    /// TA-Lib C guards the same division and yields zero, so this matches upstream behaviour.
+    /// In a long flat run the averages decay below the smallest normal number, where their ratio is only rounding.
+    /// TA-Lib C guards the same division and yields 50, no gain against no loss (it yielded 0 before 0.8).
     /// </remarks>
     private static double RsiFromGainAndLoss(double averageGain, double gainPlusLoss)
     {
-        return gainPlusLoss > 0.0 ? 100.0 * (averageGain / gainPlusLoss) : 0.0;
+        return gainPlusLoss >= SmallestNormal ? 100.0 * (averageGain / gainPlusLoss) : 50.0;
     }
 
     /// <summary>

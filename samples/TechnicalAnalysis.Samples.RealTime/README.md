@@ -88,7 +88,7 @@ running server, wrapped for width and with the always-null sibling properties el
  "signal":"Bearish","barsInWindow":256,"barsRequired":34,"isWarmedUp":true}}
 ```
 
-That `atr` is not a typo — see [Known library defects](#known-library-defects-that-show-up-here).
+This output comes from version 3.0.0, whose `atr` is wrong: see [Known library defects](#known-library-defects-that-show-up-here).
 
 An unknown symbol gets an `error` frame followed by a `PolicyViolation` close.
 
@@ -184,27 +184,8 @@ from a virtual clock if you need bars reproducible to the cent.
 
 ## Known library defects that show up here
 
-Two bugs in `src/TechnicalAnalysis.Functions` are visible in this sample's output. They are library
-issues, not sample issues, and the sample deliberately calls the library the recommended way rather than
-working around them. The same list, with the full blast radius, is in
+None is known today. The outputs of this page come from version 3.0.0: see
 [Known library defects](../../docs/guides/getting-started.md#10-known-library-defects).
-
-1. **`ATR` diverges.** `Atr/TAFunc.cs` multiplies the running average by `period - 1` and adds the new
-   true range, but only divides the *stored* value by `period` — the accumulator itself is never
-   normalised, so it grows by a factor of `period - 1` every bar. On a constant series with true range
-   2.0 and `period` 14, ATR reads `2, 2, 26.14, 340, 4420, …` and reaches 1e27 within 40 bars. Only the
-   first two output elements are correct. Until it is fixed, ignore the ATR column.
-
-2. **`EMA` seeds itself low.** `TAFunc.cs`'s `TA_INT_EMA` seed loop sums `period - 1` values and then
-   divides by `period`, so the seed is the true average scaled by `(period - 1) / period`. On a constant
-   series of 100, EMA(20) starts at 95.48 instead of 100. The error decays with the smoothing factor, so
-   a long window hides it in steady state — but it distorts every value for the first few dozen bars, and
-   it propagates to MACD, DEMA, TEMA, T3, APO, PPO and TRIX. MACD over a constant series returns 0.53
-   where it should return 0.
-
-A third, milder one: `Rsi/TAFunc.cs` divides by `prevGain + prevLoss` without the zero guard TA-Lib has,
-so a perfectly flat series yields `NaN` rather than `0`. The engine's `double.IsFinite` check converts
-that to `null`, which is why the dashboard shows a dash rather than `NaN`.
 
 ## Files
 

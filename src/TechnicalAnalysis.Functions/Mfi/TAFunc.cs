@@ -51,8 +51,6 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        int moneyFlowIdx = 0;
-        int maxIdxMoneyFlow = 49;
         double[] inCloseLocal = inClose;
         double[] inHighLocal = inHigh;
         double[] inLowLocal = inLow;
@@ -69,156 +67,56 @@ public static partial class TAFunc
             return validation;
         }
 
-        MoneyFlow[] moneyFlow = new MoneyFlow[optInTimePeriod];
-        for (int moneyFlowIndex = 0; moneyFlowIndex < moneyFlow.Length; moneyFlowIndex++)
+        int lookbackTotal = MfiLookback(optInTimePeriod);
+        startIdx = Math.Max(startIdx, lookbackTotal);
+        if (startIdx > endIdx)
         {
-            moneyFlow[moneyFlowIndex] = new MoneyFlow();
+            outBegIdx = 0;
+            outNBElement = 0;
+            return Success;
         }
 
-        maxIdxMoneyFlow = optInTimePeriod - 1;
-        outBegIdx = 0;
-        outNBElement = 0;
-        int lookbackTotal = optInTimePeriod + (int)TACore.Globals.UnstablePeriod[FuncUnstId.Mfi];
-        if (startIdx < lookbackTotal)
+        // The money flow of each bar of the window, negative when the typical price fell.
+        double[] flows = new double[optInTimePeriod];
+        double positive = 0.0;
+        double negative = 0.0;
+        int stillBars = 0;
+        int first = startIdx - lookbackTotal;
+        double previous = (inHigh[first] + inLow[first] + inClose[first]) / 3.0;
+
+        for (int today = first + 1; today <= endIdx; today++)
         {
-            startIdx = lookbackTotal;
+            int slot = today % optInTimePeriod;
+            positive -= Math.Max(flows[slot], 0.0);
+            negative -= Math.Max(-flows[slot], 0.0);
+
+            double typical = (inHigh[today] + inLow[today] + inClose[today]) / 3.0;
+            double move = typical - previous;
+            bool moved = Math.Abs(move) > ZeroEpsilon * (Math.Abs(typical) + Math.Abs(previous));
+            double flow = moved ? Math.CopySign(typical * inVolume[today], move) : 0.0;
+            previous = typical;
+
+            flows[slot] = flow;
+            positive += Math.Max(flow, 0.0);
+            negative += Math.Max(-flow, 0.0);
+
+            stillBars = flow == 0.0 ? stillBars + 1 : 0;
+            if (stillBars >= optInTimePeriod)
+            {
+                positive = negative = 0.0; // drop what rounding left in the sums
+            }
+
+            if (today >= startIdx)
+            {
+                double total = positive + negative;
+                outReal[today - startIdx] = total > 0.0
+                    ? 100.0 * (Math.Clamp(positive, 0.0, total) / total)
+                    : 0.0; // no money moved: 0 as in TA-Lib 0.8.4 (0.8.5 will answer 50)
+            }
         }
 
-        if (startIdx <= endIdx)
-        {
-            double tempValue1;
-            double tempValue2;
-            int outIdx = 0;
-            int today = startIdx - lookbackTotal;
-            double prevValue = (inHigh[today] + inLow[today] + inClose[today]) / 3.0;
-            double posSumMF = 0.0;
-            double negSumMF = 0.0;
-            today++;
-            for (int i = optInTimePeriod; i > 0; i--)
-            {
-                tempValue1 = (inHigh[today] + inLow[today] + inClose[today]) / 3.0;
-                tempValue2 = tempValue1 - prevValue;
-                prevValue = tempValue1;
-                tempValue1 *= inVolume[today];
-                today++;
-                switch (tempValue2)
-                {
-                    case < 0.0:
-                        moneyFlow[moneyFlowIdx].Negative = tempValue1;
-                        negSumMF += tempValue1;
-                        moneyFlow[moneyFlowIdx].Positive = 0.0;
-                        break;
-                    case > 0.0:
-                        moneyFlow[moneyFlowIdx].Positive = tempValue1;
-                        posSumMF += tempValue1;
-                        moneyFlow[moneyFlowIdx].Negative = 0.0;
-                        break;
-                    default:
-                        moneyFlow[moneyFlowIdx].Positive = 0.0;
-                        moneyFlow[moneyFlowIdx].Negative = 0.0;
-                        break;
-                }
-
-                moneyFlowIdx++;
-                if (moneyFlowIdx > maxIdxMoneyFlow)
-                {
-                    moneyFlowIdx = 0;
-                }
-            }
-
-            if (today > startIdx)
-            {
-                tempValue1 = posSumMF + negSumMF;
-                outReal[outIdx] = tempValue1 < 1.0 ? 0.0 : 100.0 * (posSumMF / tempValue1);
-                outIdx++;
-            }
-            else
-            {
-                while (today < startIdx)
-                {
-                    posSumMF -= moneyFlow[moneyFlowIdx].Positive;
-                    negSumMF -= moneyFlow[moneyFlowIdx].Negative;
-                    tempValue1 = (inHigh[today] + inLow[today] + inClose[today]) / 3.0;
-                    tempValue2 = tempValue1 - prevValue;
-                    prevValue = tempValue1;
-                    tempValue1 *= inVolume[today];
-                    today++;
-                    switch (tempValue2)
-                    {
-                        case < 0.0:
-                            moneyFlow[moneyFlowIdx].Negative = tempValue1;
-                            negSumMF += tempValue1;
-                            moneyFlow[moneyFlowIdx].Positive = 0.0;
-                            break;
-                        case > 0.0:
-                            moneyFlow[moneyFlowIdx].Positive = tempValue1;
-                            posSumMF += tempValue1;
-                            moneyFlow[moneyFlowIdx].Negative = 0.0;
-                            break;
-                        default:
-                            moneyFlow[moneyFlowIdx].Positive = 0.0;
-                            moneyFlow[moneyFlowIdx].Negative = 0.0;
-                            break;
-                    }
-
-                    moneyFlowIdx++;
-                    if (moneyFlowIdx > maxIdxMoneyFlow)
-                    {
-                        moneyFlowIdx = 0;
-                    }
-                }
-            }
-
-            while (today <= endIdx)
-            {
-                posSumMF -= moneyFlow[moneyFlowIdx].Positive;
-                negSumMF -= moneyFlow[moneyFlowIdx].Negative;
-                tempValue1 = (inHigh[today] + inLow[today] + inClose[today]) / 3.0;
-                tempValue2 = tempValue1 - prevValue;
-                prevValue = tempValue1;
-                tempValue1 *= inVolume[today];
-                today++;
-                if (tempValue2 < 0.0)
-                {
-                    moneyFlow[moneyFlowIdx].Negative = tempValue1;
-                    negSumMF += tempValue1;
-                    moneyFlow[moneyFlowIdx].Positive = 0.0;
-                }
-                else if (tempValue2 > 0.0)
-                {
-                    moneyFlow[moneyFlowIdx].Positive = tempValue1;
-                    posSumMF += tempValue1;
-                    moneyFlow[moneyFlowIdx].Negative = 0.0;
-                }
-                else
-                {
-                    moneyFlow[moneyFlowIdx].Positive = 0.0;
-                    moneyFlow[moneyFlowIdx].Negative = 0.0;
-                }
-
-                tempValue1 = posSumMF + negSumMF;
-                if (tempValue1 < 1.0)
-                {
-                    outReal[outIdx] = 0.0;
-                    outIdx++;
-                }
-                else
-                {
-                    outReal[outIdx] = 100.0 * (posSumMF / tempValue1);
-                    outIdx++;
-                }
-
-                moneyFlowIdx++;
-                if (moneyFlowIdx > maxIdxMoneyFlow)
-                {
-                    moneyFlowIdx = 0;
-                }
-            }
-
-            outBegIdx = startIdx;
-            outNBElement = outIdx;
-        }
-
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

@@ -34,6 +34,12 @@ public class Candle3StarsInSouth<T>(in T[] open, in T[] high, in T[] low, in T[]
         // Initialize output variables 
         (int outBegIdx, int outNBElement, int[] outInteger) = PrepareOutput(startIdx, endIdx);
 
+        // An instance can be computed more than once: start from a clean state.
+        Array.Clear(_shadowVeryShortPeriodTotal);
+        _bodyLongPeriodTotal = T.Zero;
+        _shadowLongPeriodTotal = T.Zero;
+        _bodyShortPeriodTotal = T.Zero;
+
         // Validations
         ValidateIndices(ref startIdx, ref endIdx);
         ValidatePriceArrays();
@@ -161,7 +167,7 @@ public class Candle3StarsInSouth<T>(in T[] open, in T[] high, in T[] low, in T[]
             // 2nd: smaller candle
             GetRealBody(i - 1) < GetRealBody(i - 2) &&
             // that opens higher but within 1st range
-            Open[i - 1] >= Close[i - 2] &&
+            Open[i - 1] > Close[i - 2] &&
             Open[i - 1] <= High[i - 2] &&
             // and trades lower than 1st close
             Low[i - 1] < Close[i - 2] &&

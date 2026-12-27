@@ -5,8 +5,42 @@
 
 | Overloads | |
 | :--- | :--- |
+| [LinearReg\(double\[\], int\)](TAMath.LinearReg.md#TechnicalAnalysis.Functions.TAMath.LinearReg(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.LinearReg\(double\[\], int\)') | Calculates the Linear Regression \(LINEARREG\) indicator\. |
 | [LinearReg\(int, int, double\[\], int\)](TAMath.LinearReg.md#TechnicalAnalysis.Functions.TAMath.LinearReg(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.LinearReg\(int, int, double\[\], int\)') | Calculates the Linear Regression \(LINEARREG\) indicator\. |
 | [LinearReg\(int, int, float\[\], int\)](TAMath.LinearReg.md#TechnicalAnalysis.Functions.TAMath.LinearReg(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.LinearReg\(int, int, float\[\], int\)') | Calculates the Linear Regression \(LINEARREG\) indicator using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.LinearReg(double[],int)'></a>
+
+## TAMath\.LinearReg\(double\[\], int\) Method
+
+Calculates the Linear Regression \(LINEARREG\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.LinearRegResult LinearReg(double[] real, int timePeriod=14);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.LinearReg(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of real values \(typically closing prices\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.LinearReg(double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for the linear regression \(default: 14\)\.
+
+#### Returns
+[LinearRegResult](LinearRegResult.md 'TechnicalAnalysis\.Functions\.LinearRegResult')  
+A LinearRegResult object containing the calculated values\.
+
+### Remarks
+Linear Regression uses the least squares method to fit a straight line through the price data
+over the specified period\. The indicator returns the endpoint value of the linear regression line\.
+This can be used to identify the underlying trend direction and strength\.
+The indicator is similar to a moving average but with less lag, as it projects the current trend forward\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.LinearReg(int,int,double[],int)'></a>
 

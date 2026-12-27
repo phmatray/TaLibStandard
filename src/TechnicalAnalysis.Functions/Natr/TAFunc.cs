@@ -134,8 +134,8 @@ public static partial class TAFunc
             }
 
             outIdx = 1;
-            double tempValue = inClose[today];
-            outReal[0] = prevATR / tempValue * 100.0;
+            double tempValue = inClose[startIdx];
+            outReal[0] = SafeDiv(prevATR, tempValue) * 100.0;
 
             int nbATR = endIdx - startIdx + 1;
             while (true)
@@ -150,8 +150,8 @@ public static partial class TAFunc
                 prevATR += tempBuffer[today];
                 today++;
                 prevATR /= optInTimePeriod;
-                tempValue = inClose[today];
-                outReal[outIdx] = prevATR / tempValue * 100.0;
+                tempValue = inClose[startIdx + outIdx];
+                outReal[outIdx] = SafeDiv(prevATR, tempValue) * 100.0;
 
                 outIdx++;
             }

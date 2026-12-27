@@ -5,8 +5,41 @@
 
 | Overloads | |
 | :--- | :--- |
+| [MacdFix\(double\[\], int\)](TAMath.MacdFix.md#TechnicalAnalysis.Functions.TAMath.MacdFix(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.MacdFix\(double\[\], int\)') | Calculates the Fixed MACD indicator using the standard 12/26 period configuration\. |
 | [MacdFix\(int, int, double\[\], int\)](TAMath.MacdFix.md#TechnicalAnalysis.Functions.TAMath.MacdFix(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.MacdFix\(int, int, double\[\], int\)') | Calculates the Fixed MACD indicator using the standard 12/26 period configuration\. |
 | [MacdFix\(int, int, float\[\], int\)](TAMath.MacdFix.md#TechnicalAnalysis.Functions.TAMath.MacdFix(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.MacdFix\(int, int, float\[\], int\)') | Calculates the Fixed MACD indicator using default signal period\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.MacdFix(double[],int)'></a>
+
+## TAMath\.MacdFix\(double\[\], int\) Method
+
+Calculates the Fixed MACD indicator using the standard 12/26 period configuration\.
+
+```csharp
+public static TechnicalAnalysis.Functions.MacdFixResult MacdFix(double[] real, int signalPeriod=9);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.MacdFix(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of input values \(usually closing prices\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.MacdFix(double[],int).signalPeriod'></a>
+
+`signalPeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for the signal line EMA \(default: 9\)\.
+
+#### Returns
+[MacdFixResult](MacdFixResult.md 'TechnicalAnalysis\.Functions\.MacdFixResult')  
+A MacdFixResult containing the MACD line, signal line, and histogram values\.
+
+### Remarks
+MACD Fix uses fixed fast period \(12\) and slow period \(26\) for the MACD calculation,
+only allowing customization of the signal line period\. This maintains the traditional
+MACD configuration while providing some flexibility for the signal line smoothing\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.MacdFix(int,int,double[],int)'></a>
 

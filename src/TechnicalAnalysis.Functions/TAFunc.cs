@@ -35,6 +35,17 @@ namespace TechnicalAnalysis.Functions;
 /// </remarks>
 public static partial class TAFunc
 {
+    // TA_EPSILON / TA_IS_ZERO of TA-Lib C.
+    private const double ZeroEpsilon = 1e-14;
+    private static bool IsZero(double v) => Math.Abs(v) < ZeroEpsilon;
+    private static double SafeDiv(double num, double den) => IsZero(den) ? 0.0 : num / den;
+
+    // As in TA-Lib: exactly 100 at the edge of the range, and a flat range is judged against its own prices.
+    private static double PercentOfRange(double distance, double lowest, double highest)
+        => Math.Abs(highest - lowest) <= ZeroEpsilon * (Math.Abs(highest) + Math.Abs(lowest))
+            ? 0.0
+            : distance / (highest - lowest) * 100.0;
+
     /// <summary>
     /// Internal implementation of Exponential Moving Average calculation.
     /// </summary>
@@ -394,56 +405,6 @@ public static partial class TAFunc
     }
         
     /// <summary>
-    /// Internal method to calculate standard deviation using pre-calculated moving average values.
-    /// </summary>
-    /// <param name="inReal">Input array of values.</param>
-    /// <param name="inMovAvg">Pre-calculated moving average values.</param>
-    /// <param name="inMovAvgBegIdx">Starting index of the moving average array.</param>
-    /// <param name="inMovAvgNbElement">Number of elements in the moving average array.</param>
-    /// <param name="timePeriod">Period used for the moving average calculation.</param>
-    /// <param name="output">Output array for the standard deviation values.</param>
-    /// <remarks>
-    /// This optimization calculates standard deviation more efficiently when the moving average
-    /// has already been computed, avoiding redundant calculations.
-    /// Uses the formula: StdDev = sqrt(E[X²] - E[X]²)
-    /// </remarks>
-    private static void TA_INT_stddev_using_precalc_ma(double[] inReal, double[] inMovAvg, int inMovAvgBegIdx, int inMovAvgNbElement, int timePeriod, double[] output)
-    {
-        double tempReal;
-        int outIdx;
-        int startSum = inMovAvgBegIdx + 1 - timePeriod;
-        int endSum = inMovAvgBegIdx;
-        double periodTotal2 = 0.0;
-            
-        for (outIdx = startSum; outIdx < endSum; outIdx++)
-        {
-            tempReal = inReal[outIdx];
-            tempReal *= tempReal;
-            periodTotal2 += tempReal;
-        }
-            
-        outIdx = 0;
-            
-        while (outIdx < inMovAvgNbElement)
-        {
-            tempReal = inReal[endSum];
-            tempReal *= tempReal;
-            periodTotal2 += tempReal;
-            double meanValue2 = periodTotal2 / timePeriod;
-            tempReal = inReal[startSum];
-            tempReal *= tempReal;
-            periodTotal2 -= tempReal;
-            tempReal = inMovAvg[outIdx];
-            tempReal *= tempReal;
-            meanValue2 -= tempReal;
-            output[outIdx] = meanValue2 >= 1E-08 ? Math.Sqrt(meanValue2) : 0.0;
-            outIdx++;
-            startSum++;
-            endSum++;
-        }
-    }
-        
-    /// <summary>
     /// Internal implementation of Variance calculation.
     /// </summary>
     /// <param name="startIdx">The starting index for the calculation.</param>
@@ -455,164 +416,28 @@ public static partial class TAFunc
     /// <param name="outReal0">Output array for the variance values.</param>
     /// <returns>A RetCode indicating the success or failure of the calculation.</returns>
     /// <remarks>
-    /// Calculates variance using the formula: Var = E[X²] - E[X]²
-    /// This method uses a sliding window approach for efficient computation,
-    /// maintaining running sums of values and squared values.
+    /// Calculates variance using the formula: Var = E[X²] - E[X]², on values measured from the window's
+    /// mean: see <see cref="RollingMoments"/>.
     /// </remarks>
     private static RetCode TA_INT_VAR(int startIdx, int endIdx, double[] inReal0, int optInTimePeriod0, ref int outBegIdx, ref int outNbElement, double[] outReal0)
     {
-        double tempReal;
-        int nbInitialElementNeeded = optInTimePeriod0 - 1;
-            
-        if (startIdx < nbInitialElementNeeded)
-        {
-            startIdx = nbInitialElementNeeded;
-        }
-            
+        startIdx = Math.Max(startIdx, optInTimePeriod0 - 1);
         if (startIdx > endIdx)
         {
             outBegIdx = 0;
             outNbElement = 0;
             return Success;
         }
-            
-        double periodTotal1 = 0.0;
-        double periodTotal2 = 0.0;
-        int trailingIdx = startIdx - nbInitialElementNeeded;
-        int i = trailingIdx;
-            
-        if (optInTimePeriod0 > 1)
+
+        RollingMoments window = new(inReal0, inReal0, optInTimePeriod0);
+        for (int today = startIdx; today <= endIdx; today++)
         {
-            while (i < startIdx)
-            {
-                tempReal = inReal0[i];
-                i++;
-                periodTotal1 += tempReal;
-                tempReal *= tempReal;
-                periodTotal2 += tempReal;
-            }
+            window.MoveTo(today);
+            outReal0[today - startIdx] = window.SquaresX / optInTimePeriod0;
         }
-            
-        int outIdx = 0;
-            
-        do
-        {
-            tempReal = inReal0[i];
-            i++;
-            periodTotal1 += tempReal;
-            tempReal *= tempReal;
-            periodTotal2 += tempReal;
-            double meanValue1 = periodTotal1 / optInTimePeriod0;
-            double meanValue2 = periodTotal2 / optInTimePeriod0;
-            tempReal = inReal0[trailingIdx];
-            trailingIdx++;
-            periodTotal1 -= tempReal;
-            tempReal *= tempReal;
-            periodTotal2 -= tempReal;
-            outReal0[outIdx] = meanValue2 - (meanValue1 * meanValue1);
-            outIdx++;
-        }
-        while (i <= endIdx);
-            
-        outNbElement = outIdx;
+
+        outNbElement = endIdx - startIdx + 1;
         outBegIdx = startIdx;
-        return Success;
-    }
-
-    /// <summary>
-    /// Internal implementation for finding the index of extreme values (min or max) over a rolling window.
-    /// </summary>
-    /// <param name="startIdx">The starting index for the calculation.</param>
-    /// <param name="endIdx">The ending index for the calculation.</param>
-    /// <param name="inReal">Input array of values.</param>
-    /// <param name="optInTimePeriod">The period for the rolling window.</param>
-    /// <param name="outBegIdx">The index of the first valid output value.</param>
-    /// <param name="outNBElement">The number of valid output elements.</param>
-    /// <param name="outInteger">Output array for the indices of extreme values.</param>
-    /// <param name="comparer">Comparison function: returns true if first value is more extreme than second.</param>
-    /// <param name="comparerOrEqual">Comparison function with equality: returns true if first value is more extreme or equal to second.</param>
-    /// <returns>A RetCode indicating the success or failure of the calculation.</returns>
-    /// <remarks>
-    /// This method implements an efficient trailing window algorithm to find the index
-    /// of extreme values (minimum or maximum) within a rolling period.
-    /// The comparer functions determine whether to find minimum or maximum values.
-    /// </remarks>
-    private static RetCode TA_INT_ExtremeIndex(
-        int startIdx,
-        int endIdx,
-        in double[] inReal,
-        in int optInTimePeriod,
-        ref int outBegIdx,
-        ref int outNBElement,
-        ref int[] outInteger,
-        Func<double, double, bool> comparer,
-        Func<double, double, bool> comparerOrEqual)
-    {
-        double[]? inRealLocal = inReal;
-        int optInTimePeriodLocal = optInTimePeriod;
-        int[]? outIntegerLocal = outInteger;
-        RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => inRealLocal == null || outIntegerLocal == null ? BadParam : Success,
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
-        );
-        if (validation != Success)
-        {
-            return validation;
-        }
-
-        int nbInitialElementNeeded = optInTimePeriod - 1;
-        if (startIdx < nbInitialElementNeeded)
-        {
-            startIdx = nbInitialElementNeeded;
-        }
-
-        if (startIdx > endIdx)
-        {
-            outBegIdx = 0;
-            outNBElement = 0;
-            return Success;
-        }
-
-        int outIdx = 0;
-        int today = startIdx;
-        int trailingIdx = startIdx - nbInitialElementNeeded;
-        int extremeIdx = -1;
-        double extreme = 0.0;
-
-        while (today <= endIdx)
-        {
-            double tmp = inReal[today];
-            if (extremeIdx < trailingIdx)
-            {
-                extremeIdx = trailingIdx;
-                extreme = inReal[extremeIdx];
-                int i = extremeIdx;
-                while (i <= today)
-                {
-                    tmp = inReal[i];
-                    if (comparer(tmp, extreme))
-                    {
-                        extremeIdx = i;
-                        extreme = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (comparerOrEqual(tmp, extreme))
-            {
-                extremeIdx = today;
-                extreme = tmp;
-            }
-
-            outInteger[outIdx] = extremeIdx;
-            outIdx++;
-            trailingIdx++;
-            today++;
-        }
-
-        outBegIdx = startIdx;
-        outNBElement = outIdx;
         return Success;
     }
 }

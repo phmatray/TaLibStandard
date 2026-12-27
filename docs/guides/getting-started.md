@@ -517,11 +517,8 @@ TACore.Globals.Compatibility = Compatibility.Metastock;   // default is Compatib
 `Compatibility.Metastock` seeds EMA with the first input value and shifts the RSI/CMO lookback by
 one. Only switch if you are explicitly reproducing MetaStock output.
 
-`Compatibility.Default` is *meant* to seed EMA with the simple average of the first `timePeriod`
-values, as the C library does. It does not: `TA_INT_EMA` sums `timePeriod - 1` values, divides by
-`timePeriod`, and then applies one extra smoothing step, so
-`TAMath.Ema(0, 7, [100, 102, 101, 105, 107, 106, 110, 111], timePeriod: 3)` returns `Real[0] =
-84.166667` where the C library returns `101`. See [§10](#10-known-library-defects).
+`Compatibility.Default` seeds EMA with the simple average of the first `timePeriod` values, as the C
+library does.
 
 Seeding differences decay geometrically but never vanish — see the
 [TradingView parity caveats](tradingview-integration.md#2-parity-caveats).
@@ -628,48 +625,23 @@ incremental/streaming API.
 **12. Assuming candlestick patterns work on tiny series.** Pattern lookbacks include the
 `CandleSettings` averaging window (10 bars for `BodyDoji`, for example). Feed at least ~30 bars.
 
-**13. Assuming every indicator is correct.** Three of them are not, and they fail quietly rather
-than loudly: `TAMath.Atr` diverges to `+∞`, the EMA family seeds low, and `TAMath.Rsi` returns
-`NaN` for a flat series — all with `RetCode.Success`. See [§10](#10-known-library-defects) before
-you build on any of them.
+**13. Staying on version 3.0.0.** It returns wrong numbers for several indicators, with
+`RetCode.Success`. See [§10](#10-known-library-defects).
 
 **14. Charting a value without checking `double.IsFinite`.** `Success` and a non-zero `NBElement`
-do not imply a finite number. One `NaN` or `∞` in a series poisons every aggregate computed from it,
-and the two defects above both produce one.
+do not imply a finite number. One `NaN` or `∞` in a series poisons every aggregate computed from it.
 
 ---
 
 ## 10. Known library defects
 
-These are bugs in `src/TechnicalAnalysis.Functions`, not in your code. They are listed here because
-they are reachable from the five-line example at the top of this guide, and because a wrong number
-that looks plausible costs more than a crash.
+None is known today.
 
-| Defect | What you get | Location |
-|---|---|---|
-| **`Atr` never divides its running average** | `TAMath.Atr` grows by a factor of `period - 1` on every bar after the second output. On a series whose true range is exactly `2.0` every bar, `Atr(…, 14)` returns `2, 2, 26.142857, 340, 4420.142857, 57462, …`; on a 1 500-bar series it is `+∞` from bar 300 onwards. `Natr` is *not* affected | `src/TechnicalAnalysis.Functions/Atr/TAFunc.cs`, main output loop |
-| **`TA_INT_EMA` seeds itself low** | The seed sums `period - 1` values and divides by `period`, then smooths once more, so `TAMath.Ema` over a constant series of `100` with `timePeriod: 20` returns `95.476190` instead of `100`. The error decays with the smoothing factor, so it distorts the bars just after warm-up rather than the steady state. Affects `Ema`, `Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix` | `src/TechnicalAnalysis.Functions/TAFunc.cs`, `TA_INT_EMA` seed loop |
-| **`Rsi` returns `NaN` on a perfectly flat series** | `RetCode.Success`, a non-zero `NBElement`, and every element `NaN` — there is no zero guard on `prevGain + prevLoss`. Trigger: a halted instrument, or any window with no price change | `src/TechnicalAnalysis.Functions/Rsi/TAFunc.cs` |
-
-Two habits make these survivable, and they are worth having regardless:
-
-```csharp
-// 1. Treat a non-finite output as "no value", never as a price.
-if (!double.IsFinite(result.Real[k]))
-{
-    continue;
-}
-```
-
-For ATR specifically, Wilder smoothing over `TAMath.TrueRange` is a dozen lines and is correct
-today; the [TradingView guide](tradingview-integration.md#21-wilder-smoothing-tarma) has the
-snippet. Raising the unstable period (§7.1) discards the bars the EMA seed contaminates, but does
-not help ATR — the divergence is unbounded, not transient.
-
-The [backtesting](backtesting.md#-limitations--read-before-believing-any-number),
-[real-time streaming](real-time-streaming.md#-known-library-defects-visible-in-this-sample) and
-[TradingView](tradingview-integration.md#0-known-library-defects) guides show what each one does to
-a running system.
+Version 3.0.0 and earlier return wrong numbers, with `RetCode.Success`, for `Atr`, the EMA family (`Ema`,
+`Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix`), `Rsi` on a flat series, the linear
+regressions, `Tsf`, `Kama` and seven candlestick patterns. The next version fixes them: upgrade.
+Every ported function is now compared with TA-Lib 0.8.4 in the tests
+([`Golden`](../../tests/TechnicalAnalysis.Functions.UnitTests/Golden)).
 
 ---
 

@@ -5,8 +5,66 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Adx\(double\[\], double\[\], double\[\], int\)](TAMath.Adx.md#TechnicalAnalysis.Functions.TAMath.Adx(double[],double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Adx\(double\[\], double\[\], double\[\], int\)') | Calculates the Average Directional Index \(ADX\) indicator\. |
 | [Adx\(int, int, double\[\], double\[\], double\[\], int\)](TAMath.Adx.md#TechnicalAnalysis.Functions.TAMath.Adx(int,int,double[],double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Adx\(int, int, double\[\], double\[\], double\[\], int\)') | Calculates the Average Directional Index \(ADX\) indicator\. |
 | [Adx\(int, int, float\[\], float\[\], float\[\], int\)](TAMath.Adx.md#TechnicalAnalysis.Functions.TAMath.Adx(int,int,float[],float[],float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Adx\(int, int, float\[\], float\[\], float\[\], int\)') | Calculates the Average Directional Index \(ADX\) for the specified period using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Adx(double[],double[],double[],int)'></a>
+
+## TAMath\.Adx\(double\[\], double\[\], double\[\], int\) Method
+
+Calculates the Average Directional Index \(ADX\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.AdxResult Adx(double[] high, double[] low, double[] close, int timePeriod=14);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Adx(double[],double[],double[],int).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Adx(double[],double[],double[],int).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Adx(double[],double[],double[],int).close'></a>
+
+`close` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of closing prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Adx(double[],double[],double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+Number of periods for the ADX calculation \(default: 14\)\.
+
+#### Returns
+[AdxResult](AdxResult.md 'TechnicalAnalysis\.Functions\.AdxResult')  
+An AdxResult containing the calculated values and metadata\.
+
+### Remarks
+The Average Directional Index \(ADX\) is a trend strength indicator developed by J\. Welles Wilder\.
+It is a smoothed average of the Directional Movement Index \(DX\) and is used to determine whether 
+a market is trending or ranging, regardless of trend direction\.
+
+The ADX is derived from two other indicators:
+\- \+DI \(Positive Directional Indicator\): measures upward trend strength
+\- \-DI \(Negative Directional Indicator\): measures downward trend strength
+
+ADX values help identify trend strength:
+\- 0\-25: Absent or weak trend
+\- 25\-50: Strong trend
+\- 50\-75: Very strong trend
+\- 75\-100: Extremely strong trend
+
+The ADX does not indicate trend direction, only trend strength\. Traders often use it in combination 
+with the \+DI and \-DI lines to determine both trend direction and strength\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Adx(int,int,double[],double[],double[],int)'></a>
 

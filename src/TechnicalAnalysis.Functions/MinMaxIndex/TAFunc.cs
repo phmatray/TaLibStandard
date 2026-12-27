@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Proved;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -39,7 +41,6 @@ public static partial class TAFunc
         ref int[] outMinIdx,
         ref int[] outMaxIdx)
     {
-        int i;
         double[]? inRealLocal = inReal;
         int optInTimePeriodLocal = optInTimePeriod;
         int[]? outMaxIdxLocal = outMaxIdx;
@@ -67,72 +68,18 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        int trailingIdx = startIdx - nbInitialElementNeeded;
-        int highestIdx = -1;
-        double highest = 0.0;
-        int lowestIdx = -1;
-        double lowest = 0.0;
-        
-        while (today <= endIdx)
+        int highest = -1;
+        int lowest = -1;
+        for (int today = startIdx; today <= endIdx; today++)
         {
-            double tmpHigh = inReal[today];
-            double tmpLow = tmpHigh;
-            
-            if (highestIdx < trailingIdx)
-            {
-                highestIdx = trailingIdx;
-                highest = inReal[highestIdx];
-                i = highestIdx;
-                while (i <= today)
-                {
-                    tmpHigh = inReal[i];
-                    if (tmpHigh > highest)
-                    {
-                        highestIdx = i;
-                        highest = tmpHigh;
-                    }
-                    i++;
-                }
-            }
-            else if (tmpHigh >= highest)
-            {
-                highestIdx = today;
-                highest = tmpHigh;
-            }
-
-            if (lowestIdx < trailingIdx)
-            {
-                lowestIdx = trailingIdx;
-                lowest = inReal[lowestIdx];
-                i = lowestIdx;
-                while (i <= today)
-                {
-                    tmpLow = inReal[i];
-                    if (tmpLow < lowest)
-                    {
-                        lowestIdx = i;
-                        lowest = tmpLow;
-                    }
-                    i++;
-                }
-            }
-            else if (tmpLow <= lowest)
-            {
-                lowestIdx = today;
-                lowest = tmpLow;
-            }
-
-            outMaxIdx[outIdx] = highestIdx;
-            outMinIdx[outIdx] = lowestIdx;
-            outIdx++;
-            trailingIdx++;
-            today++;
+            highest = Extreme.Highest(inReal, today - optInTimePeriod + 1, today, highest);
+            lowest = Extreme.Lowest(inReal, today - optInTimePeriod + 1, today, lowest);
+            outMaxIdx[today - startIdx] = highest;
+            outMinIdx[today - startIdx] = lowest;
         }
-        
+
         outBegIdx = startIdx;
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

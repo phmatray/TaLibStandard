@@ -100,12 +100,12 @@ public static partial class TAFunc
             }
 
             tmpReal = inReal0[i];
-            x = (tmpReal - lastPriceX) / lastPriceX;
+            x = SafeDiv(tmpReal - lastPriceX, lastPriceX);
 
             lastPriceX = tmpReal;
             tmpReal = inReal1[i];
             i++;
-            y = (tmpReal - lastPriceY) / lastPriceY;
+            y = SafeDiv(tmpReal - lastPriceY, lastPriceY);
 
             lastPriceY = tmpReal;
             sXX += x * x;
@@ -119,12 +119,12 @@ public static partial class TAFunc
         do
         {
             tmpReal = inReal0[i];
-            x = (tmpReal - lastPriceX) / lastPriceX;
+            x = SafeDiv(tmpReal - lastPriceX, lastPriceX);
 
             lastPriceX = tmpReal;
             tmpReal = inReal1[i];
             i++;
-            y = (tmpReal - lastPriceY) / lastPriceY;
+            y = SafeDiv(tmpReal - lastPriceY, lastPriceY);
 
             lastPriceY = tmpReal;
             sXX += x * x;
@@ -132,16 +132,16 @@ public static partial class TAFunc
             sX += x;
             sY += y;
             tmpReal = inReal0[trailingIdx];
-            x = (tmpReal - trailingLastPriceX) / trailingLastPriceX;
+            x = SafeDiv(tmpReal - trailingLastPriceX, trailingLastPriceX);
 
             trailingLastPriceX = tmpReal;
             tmpReal = inReal1[trailingIdx];
             trailingIdx++;
-            y = (tmpReal - trailingLastPriceY) / trailingLastPriceY;
+            y = SafeDiv(tmpReal - trailingLastPriceY, trailingLastPriceY);
 
             trailingLastPriceY = tmpReal;
             tmpReal = (n * sXX) - (sX * sX);
-            outReal[outIdx] = ((n * sXY) - (sX * sY)) / tmpReal;
+            outReal[outIdx] = SafeDiv((n * sXY) - (sX * sY), tmpReal);
             outIdx++;
 
             sXX -= x * x;

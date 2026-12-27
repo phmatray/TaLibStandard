@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Proved;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -72,42 +74,17 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        double sumX = optInTimePeriod * (optInTimePeriod - 1) * 0.5;
-        double sumXSqr = (double)optInTimePeriod * (optInTimePeriod - 1) * ((optInTimePeriod * 2) - 1) / 6;
-        double divisor = (sumX * sumX) - (optInTimePeriod * sumXSqr);
-        while (true)
+        for (int today = startIdx; today <= endIdx; today++)
         {
-            if (today > endIdx)
-            {
-                outBegIdx = startIdx;
-                outNBElement = outIdx;
-                return Success;
-            }
-
-            double sumXY = 0.0;
-            double sumY = 0.0;
-            int i = optInTimePeriod;
-            while (true)
-            {
-                i--;
-                if (i == 0)
-                {
-                    break;
-                }
-
-                double tempValue1 = inReal[today - i];
-                sumY += tempValue1;
-                sumXY += i * tempValue1;
-            }
-
-            double m = ((optInTimePeriod * sumXY) - (sumX * sumY)) / divisor;
-            double b = (sumY - (m * sumX)) / optInTimePeriod;
-            outReal[outIdx] = b + (m * (optInTimePeriod - 1));
-            outIdx++;
-            today++;
+            LinearRegression.Sums(inReal, today, optInTimePeriod, out double sumY, out double sumXY);
+            double slope = LinearRegression.Slope(sumY, sumXY, optInTimePeriod);
+            double intercept = LinearRegression.Intercept(sumY, sumXY, optInTimePeriod);
+            outReal[today - startIdx] = intercept + (slope * (optInTimePeriod - 1));
         }
+
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
+        return Success;
     }
 
     /// <summary>

@@ -5,8 +5,48 @@
 
 | Overloads | |
 | :--- | :--- |
+| [PlusDM\(double\[\], double\[\], int\)](TAMath.PlusDM.md#TechnicalAnalysis.Functions.TAMath.PlusDM(double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.PlusDM\(double\[\], double\[\], int\)') | Calculates the Plus Directional Movement \(\+DM\) which measures positive price movement between periods\. |
 | [PlusDM\(int, int, double\[\], double\[\], int\)](TAMath.PlusDM.md#TechnicalAnalysis.Functions.TAMath.PlusDM(int,int,double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.PlusDM\(int, int, double\[\], double\[\], int\)') | Calculates the Plus Directional Movement \(\+DM\) which measures positive price movement between periods\. |
 | [PlusDM\(int, int, float\[\], float\[\], int\)](TAMath.PlusDM.md#TechnicalAnalysis.Functions.TAMath.PlusDM(int,int,float[],float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.PlusDM\(int, int, float\[\], float\[\], int\)') | Calculates the Plus Directional Movement \(\+DM\) for float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.PlusDM(double[],double[],int)'></a>
+
+## TAMath\.PlusDM\(double\[\], double\[\], int\) Method
+
+Calculates the Plus Directional Movement \(\+DM\) which measures positive price movement between periods\.
+
+```csharp
+public static TechnicalAnalysis.Functions.PlusDMResult PlusDM(double[] high, double[] low, int timePeriod=14);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.PlusDM(double[],double[],int).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.PlusDM(double[],double[],int).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.PlusDM(double[],double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to use in the calculation \(default: 14\)\.
+
+#### Returns
+[PlusDMResult](PlusDMResult.md 'TechnicalAnalysis\.Functions\.PlusDMResult')  
+A PlusDMResult object containing the calculated values and metadata\.
+
+### Remarks
+The Plus Directional Movement is a component of the Directional Movement System developed by Welles Wilder\.
+It measures the positive \(upward\) movement in price from one period to the next\. \+DM occurs when the
+current high minus the previous high is greater than the previous low minus the current low, and is
+positive\. The \+DM values are typically smoothed using Wilder's smoothing method\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.PlusDM(int,int,double[],double[],int)'></a>
 

@@ -111,33 +111,27 @@ public static partial class TAFunc
             return retCode;
         }
 
-        if (optInMAType == MAType.Sma)
+        int firstAverage = outBegIdx;
+        retCode = StdDev(
+            outBegIdx,
+            endIdx,
+            inReal,
+            optInTimePeriod,
+            1.0,
+            ref outBegIdx,
+            ref outNBElement,
+            ref tempBuffer2);
+
+        if (retCode != Success)
         {
-            TA_INT_stddev_using_precalc_ma(
-                inReal,
-                tempBuffer1,
-                outBegIdx,
-                outNBElement,
-                optInTimePeriod,
-                tempBuffer2);
+            outNBElement = 0;
+            return retCode;
         }
-        else
+
+        // An average may have a value before the deviation does: a long MAMA, for one, starts after 32 bars.
+        if (outBegIdx > firstAverage)
         {
-            retCode = StdDev(
-                outBegIdx,
-                endIdx,
-                inReal,
-                optInTimePeriod,
-                1.0,
-                ref outBegIdx,
-                ref outNBElement,
-                ref tempBuffer2);
-                
-            if (retCode != Success)
-            {
-                outNBElement = 0;
-                return retCode;
-            }
+            Array.Copy(tempBuffer1, outBegIdx - firstAverage, tempBuffer1, 0, outNBElement);
         }
 
         if (tempBuffer1 != outRealMiddleBand)
@@ -221,6 +215,6 @@ public static partial class TAFunc
         int optInTimePeriod,
         MAType optInMAType)
     {
-        return optInTimePeriod is < 2 or > 100000 ? -1 : MovingAverageLookback(optInTimePeriod, optInMAType);
+        return optInTimePeriod is < 2 or > 100000 ? -1 : Math.Max(MovingAverageLookback(optInTimePeriod, optInMAType), StdDevLookback(optInTimePeriod, 1));
     }
 }

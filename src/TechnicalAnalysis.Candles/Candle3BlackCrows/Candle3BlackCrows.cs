@@ -31,6 +31,9 @@ public class Candle3BlackCrows<T>(in T[] open, in T[] high, in T[] low, in T[] c
         // Initialize output variables 
         (int outBegIdx, int outNBElement, int[] outInteger) = PrepareOutput(startIdx, endIdx);
 
+        // An instance can be computed more than once: start from a clean state.
+        Array.Clear(_shadowVeryShortPeriodTotal);
+
         // Validations
         ValidateIndices(ref startIdx, ref endIdx);
         ValidatePriceArrays();
@@ -57,9 +60,9 @@ public class Candle3BlackCrows<T>(in T[] open, in T[] high, in T[] low, in T[] c
         int i = shadowVeryShortTrailingIdx;
         while (i < startIdx)
         {
-            _shadowVeryShortPeriodTotal[2] = GetCandleRange(ShadowVeryShort, i - 2);
-            _shadowVeryShortPeriodTotal[1] = GetCandleRange(ShadowVeryShort, i - 1);
-            _shadowVeryShortPeriodTotal[0] = GetCandleRange(ShadowVeryShort, i);
+            _shadowVeryShortPeriodTotal[2] += GetCandleRange(ShadowVeryShort, i - 2);
+            _shadowVeryShortPeriodTotal[1] += GetCandleRange(ShadowVeryShort, i - 1);
+            _shadowVeryShortPeriodTotal[0] += GetCandleRange(ShadowVeryShort, i);
             i++;
         }
             
@@ -120,10 +123,10 @@ public class Candle3BlackCrows<T>(in T[] open, in T[] high, in T[] low, in T[] c
             GetLowerShadow(i) < GetCandleAverage(ShadowVeryShort, _shadowVeryShortPeriodTotal[0], i) &&
             // 2nd black opens within 1st black's rb
             Open[i - 1] < Open[i - 2] &&
-            Open[i - 1] >= Close[i - 2] &&
+            Open[i - 1] > Close[i - 2] &&
             // 3rd black opens within 2nd black's rb
             Open[i] < Open[i - 1] &&
-            Open[i] >= Close[i - 1] &&
+            Open[i] > Close[i - 1] &&
             // 1st black closes under prior candle's high
             High[i - 3] > Close[i - 2] &&
             // three declining

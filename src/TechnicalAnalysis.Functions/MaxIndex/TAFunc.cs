@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Proved;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -32,16 +34,33 @@ public static partial class TAFunc
         ref int outNBElement,
         ref int[] outInteger)
     {
-        return TA_INT_ExtremeIndex(
-            startIdx,
-            endIdx,
-            inReal,
-            optInTimePeriod,
-            ref outBegIdx,
-            ref outNBElement,
-            ref outInteger,
-            (a, b) => a > b,   // comparer: true if a is greater than b (maximum)
-            (a, b) => a >= b); // comparerOrEqual: true if a is greater than or equal to b
+        RetCode validation = inReal is null || outInteger is null
+            ? BadParam
+            : ValidationHelper.ValidatePeriodRange(optInTimePeriod);
+        RetCode range = ValidationHelper.ValidateIndexRange(startIdx, endIdx);
+        if (range != Success || validation != Success)
+        {
+            return range != Success ? range : validation;
+        }
+
+        startIdx = Math.Max(startIdx, optInTimePeriod - 1);
+        if (startIdx > endIdx)
+        {
+            outBegIdx = 0;
+            outNBElement = 0;
+            return Success;
+        }
+
+        int highest = -1;
+        for (int today = startIdx; today <= endIdx; today++)
+        {
+            highest = Extreme.Highest(inReal!, today - optInTimePeriod + 1, today, highest);
+            outInteger![today - startIdx] = highest;
+        }
+
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
+        return Success;
     }
 
     /// <summary>

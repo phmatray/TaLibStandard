@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The calculations whose contracts are proved during the build by Probatum, a C# compiler with contracts
+       (https://atypical-consulting.github.io/Probatum/). Apart from the other projects, which keep the compiler
+       of the SDK. The assembly ships inside Atypical.TechnicalAnalysis.Functions. -->
+  <PropertyGroup>
+    <!-- One framework, for both of the package: two would install the solver at the same time
+         (https://github.com/Atypical-Consulting/Probatum/issues/59). -->
+    <TargetFrameworks></TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <VerifyContracts>true</VerifyContracts>
+    <!-- The default folder on macOS has a space (https://github.com/Atypical-Consulting/Probatum/issues/58). -->
+    <ProbatumSolverDirectory>$([System.Environment]::GetFolderPath(SpecialFolder.UserProfile))/.probatum/z3/</ProbatumSolverDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Probatum" PrivateAssets="all" />
+    <InternalsVisibleTo Include="TechnicalAnalysis.Functions" />
+  </ItemGroup>
+
+</Project>

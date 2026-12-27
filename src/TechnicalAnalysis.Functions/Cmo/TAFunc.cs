@@ -109,7 +109,7 @@ public static partial class TAFunc
                 tempValue2 = prevGain / optInTimePeriod;
                 double tempValue3 = tempValue2 - tempValue1;
                 double tempValue4 = tempValue1 + tempValue2;
-                outReal[outIdx] = 100.0 * (tempValue3 / tempValue4);
+                outReal[outIdx] = 100.0 * SafeDiv(tempValue3, tempValue4);
                 outIdx++;
 
                 if (today > endIdx)
@@ -147,7 +147,7 @@ public static partial class TAFunc
             if (today > startIdx)
             {
                 tempValue1 = prevGain + prevLoss;
-                outReal[outIdx] = 100.0 * ((prevGain - prevLoss) / tempValue1);
+                outReal[outIdx] = 100.0 * SafeDiv(prevGain - prevLoss, tempValue1);
                 outIdx++;
             }
             else
@@ -194,7 +194,7 @@ public static partial class TAFunc
                 prevLoss /= optInTimePeriod;
                 prevGain /= optInTimePeriod;
                 tempValue1 = prevGain + prevLoss;
-                outReal[outIdx] = 100.0 * ((prevGain - prevLoss) / tempValue1);
+                outReal[outIdx] = 100.0 * SafeDiv(prevGain - prevLoss, tempValue1);
                 outIdx++;
             }
 

@@ -5,8 +5,54 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Macd\(double\[\], int, int, int\)](TAMath.Macd.md#TechnicalAnalysis.Functions.TAMath.Macd(double[],int,int,int) 'TechnicalAnalysis\.Functions\.TAMath\.Macd\(double\[\], int, int, int\)') | Calculates the Moving Average Convergence Divergence \(MACD\) indicator\. |
 | [Macd\(int, int, double\[\], int, int, int\)](TAMath.Macd.md#TechnicalAnalysis.Functions.TAMath.Macd(int,int,double[],int,int,int) 'TechnicalAnalysis\.Functions\.TAMath\.Macd\(int, int, double\[\], int, int, int\)') | Calculates the Moving Average Convergence Divergence \(MACD\) indicator\. |
 | [Macd\(int, int, float\[\], int, int, int\)](TAMath.Macd.md#TechnicalAnalysis.Functions.TAMath.Macd(int,int,float[],int,int,int) 'TechnicalAnalysis\.Functions\.TAMath\.Macd\(int, int, float\[\], int, int, int\)') | Calculates the Moving Average Convergence Divergence \(MACD\) indicator\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Macd(double[],int,int,int)'></a>
+
+## TAMath\.Macd\(double\[\], int, int, int\) Method
+
+Calculates the Moving Average Convergence Divergence \(MACD\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.MacdResult Macd(double[] real, int optInFastPeriod=12, int optInSlowPeriod=26, int optInSignalPeriod=9);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Macd(double[],int,int,int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of input values \(usually closing prices\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Macd(double[],int,int,int).optInFastPeriod'></a>
+
+`optInFastPeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for the fast EMA \(default: 12\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Macd(double[],int,int,int).optInSlowPeriod'></a>
+
+`optInSlowPeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for the slow EMA \(default: 26\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Macd(double[],int,int,int).optInSignalPeriod'></a>
+
+`optInSignalPeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for the signal line EMA \(default: 9\)\.
+
+#### Returns
+[MacdResult](MacdResult.md 'TechnicalAnalysis\.Functions\.MacdResult')  
+A MacdResult containing the MACD line, signal line, and histogram values\.
+
+### Remarks
+The MACD is a trend\-following momentum indicator that shows the relationship between two moving averages\.
+\- MACD Line: 12\-period EMA \- 26\-period EMA
+\- Signal Line: 9\-period EMA of MACD Line
+\- MACD Histogram: MACD Line \- Signal Line
 
 <a name='TechnicalAnalysis.Functions.TAMath.Macd(int,int,double[],int,int,int)'></a>
 

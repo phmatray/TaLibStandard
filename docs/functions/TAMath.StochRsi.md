@@ -5,8 +5,60 @@
 
 | Overloads | |
 | :--- | :--- |
+| [StochRsi\(double\[\], int, int, int, MAType\)](TAMath.StochRsi.md#TechnicalAnalysis.Functions.TAMath.StochRsi(double[],int,int,int,TechnicalAnalysis.Common.MAType) 'TechnicalAnalysis\.Functions\.TAMath\.StochRsi\(double\[\], int, int, int, TechnicalAnalysis\.Common\.MAType\)') | Calculates the Stochastic RSI \(STOCHRSI\) which applies stochastic calculations to RSI values\. |
 | [StochRsi\(int, int, double\[\], int, int, int, MAType\)](TAMath.StochRsi.md#TechnicalAnalysis.Functions.TAMath.StochRsi(int,int,double[],int,int,int,TechnicalAnalysis.Common.MAType) 'TechnicalAnalysis\.Functions\.TAMath\.StochRsi\(int, int, double\[\], int, int, int, TechnicalAnalysis\.Common\.MAType\)') | Calculates the Stochastic RSI \(STOCHRSI\) which applies stochastic calculations to RSI values\. |
 | [StochRsi\(int, int, float\[\], int, int, int, MAType\)](TAMath.StochRsi.md#TechnicalAnalysis.Functions.TAMath.StochRsi(int,int,float[],int,int,int,TechnicalAnalysis.Common.MAType) 'TechnicalAnalysis\.Functions\.TAMath\.StochRsi\(int, int, float\[\], int, int, int, TechnicalAnalysis\.Common\.MAType\)') | Calculates the Stochastic RSI \(STOCHRSI\) which applies stochastic calculations to RSI values\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.StochRsi(double[],int,int,int,TechnicalAnalysis.Common.MAType)'></a>
+
+## TAMath\.StochRsi\(double\[\], int, int, int, MAType\) Method
+
+Calculates the Stochastic RSI \(STOCHRSI\) which applies stochastic calculations to RSI values\.
+
+```csharp
+public static TechnicalAnalysis.Functions.StochRsiResult StochRsi(double[] real, int timePeriod=14, int fastKPeriod=5, int fastDPeriod=3, TechnicalAnalysis.Common.MAType fastDMAType=TechnicalAnalysis.Common.MAType.Sma);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.StochRsi(double[],int,int,int,TechnicalAnalysis.Common.MAType).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of input values \(usually closing prices\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.StochRsi(double[],int,int,int,TechnicalAnalysis.Common.MAType).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for RSI calculation \(default: 14\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.StochRsi(double[],int,int,int,TechnicalAnalysis.Common.MAType).fastKPeriod'></a>
+
+`fastKPeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for stochastic %K calculation \(default: 5\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.StochRsi(double[],int,int,int,TechnicalAnalysis.Common.MAType).fastDPeriod'></a>
+
+`fastDPeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The smoothing period for %K to get %D \(default: 3\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.StochRsi(double[],int,int,int,TechnicalAnalysis.Common.MAType).fastDMAType'></a>
+
+`fastDMAType` [TechnicalAnalysis\.Common\.MAType](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.matype 'TechnicalAnalysis\.Common\.MAType')
+
+The type of moving average for %D calculation \(default: Simple MA\)\.
+
+#### Returns
+[StochRsiResult](StochRsiResult.md 'TechnicalAnalysis\.Functions\.StochRsiResult')  
+A StochRsiResult containing the Stochastic RSI %K and %D values\.
+
+### Remarks
+The Stochastic RSI is an oscillator that measures the level of RSI relative to its high\-low range
+over a set time period\. It applies the stochastic oscillator formula to RSI values instead of price\.
+This creates a more sensitive indicator that generates more overbought/oversold signals than regular RSI\.
+Values range from 0 to 1 \(or 0 to 100 when expressed as percentage\)\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.StochRsi(int,int,double[],int,int,int,TechnicalAnalysis.Common.MAType)'></a>
 

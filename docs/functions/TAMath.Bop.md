@@ -5,8 +5,55 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Bop\(double\[\], double\[\], double\[\], double\[\]\)](TAMath.Bop.md#TechnicalAnalysis.Functions.TAMath.Bop(double[],double[],double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Bop\(double\[\], double\[\], double\[\], double\[\]\)') | Calculates the Balance of Power \(BOP\) indicator\. |
 | [Bop\(int, int, double\[\], double\[\], double\[\], double\[\]\)](TAMath.Bop.md#TechnicalAnalysis.Functions.TAMath.Bop(int,int,double[],double[],double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Bop\(int, int, double\[\], double\[\], double\[\], double\[\]\)') | Calculates the Balance of Power \(BOP\) indicator\. |
 | [Bop\(int, int, float\[\], float\[\], float\[\], float\[\]\)](TAMath.Bop.md#TechnicalAnalysis.Functions.TAMath.Bop(int,int,float[],float[],float[],float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Bop\(int, int, float\[\], float\[\], float\[\], float\[\]\)') | Calculates the Balance of Power \(BOP\) indicator using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Bop(double[],double[],double[],double[])'></a>
+
+## TAMath\.Bop\(double\[\], double\[\], double\[\], double\[\]\) Method
+
+Calculates the Balance of Power \(BOP\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.BopResult Bop(double[] open, double[] high, double[] low, double[] close);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Bop(double[],double[],double[],double[]).open'></a>
+
+`open` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of opening prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Bop(double[],double[],double[],double[]).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Bop(double[],double[],double[],double[]).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Bop(double[],double[],double[],double[]).close'></a>
+
+`close` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of closing prices\.
+
+#### Returns
+[BopResult](BopResult.md 'TechnicalAnalysis\.Functions\.BopResult')  
+A [BopResult](BopResult.md 'TechnicalAnalysis\.Functions\.BopResult') object containing the calculated Balance of Power values
+and associated metadata\.
+
+### Remarks
+The Balance of Power indicator measures the strength of buyers versus sellers by assessing
+the ability of each to push price to an extreme level\. BOP = \(Close \- Open\) / \(High \- Low\)\.
+Values range from \-1 to \+1, where positive values indicate buying pressure and negative values
+indicate selling pressure\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Bop(int,int,double[],double[],double[],double[])'></a>
 

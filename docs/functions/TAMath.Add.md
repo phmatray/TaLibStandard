@@ -5,8 +5,40 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Add\(double\[\], double\[\]\)](TAMath.Add.md#TechnicalAnalysis.Functions.TAMath.Add(double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Add\(double\[\], double\[\]\)') | Performs element\-wise addition of two input arrays\. |
 | [Add\(int, int, double\[\], double\[\]\)](TAMath.Add.md#TechnicalAnalysis.Functions.TAMath.Add(int,int,double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Add\(int, int, double\[\], double\[\]\)') | Performs element\-wise addition of two input arrays\. |
 | [Add\(int, int, float\[\], float\[\]\)](TAMath.Add.md#TechnicalAnalysis.Functions.TAMath.Add(int,int,float[],float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Add\(int, int, float\[\], float\[\]\)') | Performs element\-wise addition of two input arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Add(double[],double[])'></a>
+
+## TAMath\.Add\(double\[\], double\[\]\) Method
+
+Performs element\-wise addition of two input arrays\.
+
+```csharp
+public static TechnicalAnalysis.Functions.AddResult Add(double[] real0, double[] real1);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Add(double[],double[]).real0'></a>
+
+`real0` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The first input array of values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Add(double[],double[]).real1'></a>
+
+`real1` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The second input array of values\.
+
+#### Returns
+[AddResult](AddResult.md 'TechnicalAnalysis\.Functions\.AddResult')  
+An AddResult containing the calculated values where each element is real0\[i\] \+ real1\[i\]\.
+
+### Remarks
+This function performs vector addition by adding corresponding elements from two arrays\.
+The operation is performed for each index i in the range \[startIdx, endIdx\]\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Add(int,int,double[],double[])'></a>
 

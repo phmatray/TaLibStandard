@@ -5,8 +5,49 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Variance\(double\[\], int, double\)](TAMath.Variance.md#TechnicalAnalysis.Functions.TAMath.Variance(double[],int,double) 'TechnicalAnalysis\.Functions\.TAMath\.Variance\(double\[\], int, double\)') | Calculates the variance of a price series\. |
 | [Variance\(int, int, double\[\], int, double\)](TAMath.Variance.md#TechnicalAnalysis.Functions.TAMath.Variance(int,int,double[],int,double) 'TechnicalAnalysis\.Functions\.TAMath\.Variance\(int, int, double\[\], int, double\)') | Calculates the variance of a price series\. |
 | [Variance\(int, int, float\[\], int, double\)](TAMath.Variance.md#TechnicalAnalysis.Functions.TAMath.Variance(int,int,float[],int,double) 'TechnicalAnalysis\.Functions\.TAMath\.Variance\(int, int, float\[\], int, double\)') | Calculates the variance of a price series using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Variance(double[],int,double)'></a>
+
+## TAMath\.Variance\(double\[\], int, double\) Method
+
+Calculates the variance of a price series\.
+
+```csharp
+public static TechnicalAnalysis.Functions.VarianceResult Variance(double[] real, int timePeriod=5, double nbDev=1.0);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Variance(double[],int,double).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of price values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Variance(double[],int,double).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to use in the calculation\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Variance(double[],int,double).nbDev'></a>
+
+`nbDev` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The scaling factor for the output \(typically 1\.0\)\.
+
+#### Returns
+[VarianceResult](VarianceResult.md 'TechnicalAnalysis\.Functions\.VarianceResult')  
+A [VarianceResult](VarianceResult.md 'TechnicalAnalysis\.Functions\.VarianceResult') object containing the calculated variance values
+and associated metadata\.
+
+### Remarks
+Variance is a statistical measure that represents the average of the squared differences
+from the mean\. It is the square of the standard deviation and measures the spread of a
+dataset\. In financial analysis, variance is used to measure the volatility of returns\.
+The nbDev parameter allows scaling the output, similar to its use in standard deviation\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Variance(int,int,double[],int,double)'></a>
 

@@ -32,6 +32,10 @@ public class CandleHarami<T>(in T[] open, in T[] high, in T[] low, in T[] close)
         // Initialize output variables 
         (int outBegIdx, int outNBElement, int[] outInteger) = PrepareOutput(startIdx, endIdx);
             
+        // An instance can be computed more than once: start from a clean state.
+        _bodyLongPeriodTotal = T.Zero;
+        _bodyShortPeriodTotal = T.Zero;
+
         // Validations
         ValidateIndices(ref startIdx, ref endIdx);
         ValidatePriceArrays();
@@ -84,7 +88,7 @@ public class CandleHarami<T>(in T[] open, in T[] high, in T[] low, in T[] close)
         int outIdx = 0;
         do
         {
-            outInteger[outIdx++] = GetPatternRecognition(i) ? -(int)GetCandleColor(i - 1) * 100 : 0;
+            outInteger[outIdx++] = GetPatternRecognition(i) ? -(int)GetCandleColor(i - 1) * (T.Max(Close[i], Open[i]) < T.Max(Close[i - 1], Open[i - 1]) && T.Min(Close[i], Open[i]) > T.Min(Close[i - 1], Open[i - 1]) ? 100 : 80) : 0;
 
             /* add the current range and subtract the first range: this is done after the pattern recognition 
              * when avgPeriod is not 0, that means "compare with the previous candles" (it excludes the current candle)
@@ -118,8 +122,8 @@ public class CandleHarami<T>(in T[] open, in T[] high, in T[] low, in T[] close)
             // 2nd: short
             GetRealBody(i) <= GetCandleAverage(BodyShort, _bodyShortPeriodTotal, i) &&
             // engulfed by 1st
-            T.Max(Close[i], Open[i]) < T.Max(Close[i - 1], Open[i - 1]) &&
-            T.Min(Close[i], Open[i]) > T.Min(Close[i - 1], Open[i - 1]);
+            T.Max(Close[i], Open[i]) <= T.Max(Close[i - 1], Open[i - 1]) &&
+            T.Min(Close[i], Open[i]) >= T.Min(Close[i - 1], Open[i - 1]);
             
         return isHarami;
     }

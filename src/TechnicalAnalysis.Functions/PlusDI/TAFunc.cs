@@ -175,7 +175,7 @@ public static partial class TAFunc
                 prevClose = inClose[today];
             }
 
-            outReal[0] = 100.0 * (prevPlusDM / prevTR);
+            outReal[0] = 100.0 * SafeDiv(prevPlusDM, prevTR);
 
             outIdx = 1;
             while (today < endIdx)
@@ -211,7 +211,7 @@ public static partial class TAFunc
 
                 prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
                 prevClose = inClose[today];
-                outReal[outIdx] = 100.0 * (prevPlusDM / prevTR);
+                outReal[outIdx] = 100.0 * SafeDiv(prevPlusDM, prevTR);
                 outIdx++;
             }
 

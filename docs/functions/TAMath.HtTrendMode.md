@@ -5,8 +5,37 @@
 
 | Overloads | |
 | :--- | :--- |
+| [HtTrendMode\(double\[\]\)](TAMath.HtTrendMode.md#TechnicalAnalysis.Functions.TAMath.HtTrendMode(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.HtTrendMode\(double\[\]\)') | Calculates the Hilbert Transform \- Trend vs Cycle Mode for the input price data\. |
 | [HtTrendMode\(int, int, double\[\]\)](TAMath.HtTrendMode.md#TechnicalAnalysis.Functions.TAMath.HtTrendMode(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.HtTrendMode\(int, int, double\[\]\)') | Calculates the Hilbert Transform \- Trend vs Cycle Mode for the input price data\. |
 | [HtTrendMode\(int, int, float\[\]\)](TAMath.HtTrendMode.md#TechnicalAnalysis.Functions.TAMath.HtTrendMode(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.HtTrendMode\(int, int, float\[\]\)') | Calculates the Hilbert Transform \- Trend vs Cycle Mode for the input price data\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.HtTrendMode(double[])'></a>
+
+## TAMath\.HtTrendMode\(double\[\]\) Method
+
+Calculates the Hilbert Transform \- Trend vs Cycle Mode for the input price data\.
+
+```csharp
+public static TechnicalAnalysis.Functions.HtTrendModeResult HtTrendMode(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.HtTrendMode(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The input price data\.
+
+#### Returns
+[HtTrendModeResult](HtTrendModeResult.md 'TechnicalAnalysis\.Functions\.HtTrendModeResult')  
+An HtTrendModeResult containing integer values indicating market mode\.
+
+### Remarks
+The Hilbert Transform \- Trend vs Cycle Mode indicator determines whether the 
+market is in a trending or cycling mode\. It returns integer values where:
+0 indicates a cycling \(ranging\) market, and 1 indicates a trending market\.
+This helps traders choose appropriate strategies \- trend\-following strategies 
+work better in trending markets, while oscillators work better in cycling markets\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.HtTrendMode(int,int,double[])'></a>
 

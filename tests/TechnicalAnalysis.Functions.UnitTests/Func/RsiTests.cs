@@ -49,7 +49,7 @@ public class RsiTests
     }
 
     [Fact]
-    public void RsiOnFlatSeriesReturnsZeroRatherThanNaN()
+    public void RsiOnFlatSeriesIsNeutralRatherThanNaN()
     {
         // Arrange
         // A halted instrument produces a window with no price movement, so the average gain and the
@@ -70,7 +70,7 @@ public class RsiTests
         {
             double rsi = actualResult.Real[k];
             double.IsNaN(rsi).ShouldBeFalse($"RSI was NaN at output element {k}.");
-            rsi.ShouldBe(0.0, 1e-9);
+            rsi.ShouldBe(50.0, 1e-9);
         }
     }
 

@@ -31,6 +31,9 @@ public class Candle2Crows<T>(in T[] open, in T[] high, in T[] low, in T[] close)
         // Initialize output variables 
         (int outBegIdx, int outNBElement, int[] outInteger) = PrepareOutput(startIdx, endIdx);
 
+        // An instance can be computed more than once: start from a clean state.
+        _bodyLongPeriodTotal = T.Zero;
+
         // Validations
         ValidateIndices(ref startIdx, ref endIdx);
         ValidatePriceArrays();
@@ -113,7 +116,7 @@ public class Candle2Crows<T>(in T[] open, in T[] high, in T[] low, in T[] close)
             // 3rd: black
             IsColorRed(i) &&
             // opening within 2nd rb
-            Open[i] < Open[i - 1] && Open[i] >= Close[i - 1] &&
+            Open[i] < Open[i - 1] && Open[i] > Close[i - 1] &&
             // closing within 1st rb
             Close[i] > Open[i - 2] && Close[i] < Close[i - 2];
 

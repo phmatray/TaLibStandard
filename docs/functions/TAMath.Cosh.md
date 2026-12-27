@@ -5,8 +5,36 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Cosh\(double\[\]\)](TAMath.Cosh.md#TechnicalAnalysis.Functions.TAMath.Cosh(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Cosh\(double\[\]\)') | Calculates the hyperbolic cosine of each element in the input array\. |
 | [Cosh\(int, int, double\[\]\)](TAMath.Cosh.md#TechnicalAnalysis.Functions.TAMath.Cosh(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Cosh\(int, int, double\[\]\)') | Calculates the hyperbolic cosine of each element in the input array\. |
 | [Cosh\(int, int, float\[\]\)](TAMath.Cosh.md#TechnicalAnalysis.Functions.TAMath.Cosh(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Cosh\(int, int, float\[\]\)') | Calculates the hyperbolic cosine of each element in the input array\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Cosh(double[])'></a>
+
+## TAMath\.Cosh\(double\[\]\) Method
+
+Calculates the hyperbolic cosine of each element in the input array\.
+
+```csharp
+public static TechnicalAnalysis.Functions.CoshResult Cosh(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Cosh(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The input array of values\.
+
+#### Returns
+[CoshResult](CoshResult.md 'TechnicalAnalysis\.Functions\.CoshResult')  
+A CoshResult containing the calculated hyperbolic cosine values\.
+
+### Remarks
+This function computes the hyperbolic cosine for each element in the input array\.
+The hyperbolic cosine is defined as cosh\(x\) = \(e^x \+ e^\-x\) / 2\.
+The output values are always greater than or equal to 1\.
+Large input values may result in overflow\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Cosh(int,int,double[])'></a>
 

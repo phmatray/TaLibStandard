@@ -5,8 +5,35 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Exp\(double\[\]\)](TAMath.Exp.md#TechnicalAnalysis.Functions.TAMath.Exp(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Exp\(double\[\]\)') | Calculates the exponential \(e raised to the power\) of each element in the input array\. |
 | [Exp\(int, int, double\[\]\)](TAMath.Exp.md#TechnicalAnalysis.Functions.TAMath.Exp(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Exp\(int, int, double\[\]\)') | Calculates the exponential \(e raised to the power\) of each element in the input array\. |
 | [Exp\(int, int, float\[\]\)](TAMath.Exp.md#TechnicalAnalysis.Functions.TAMath.Exp(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Exp\(int, int, float\[\]\)') | Calculates the exponential \(e raised to the power\) of each element in the input array\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Exp(double[])'></a>
+
+## TAMath\.Exp\(double\[\]\) Method
+
+Calculates the exponential \(e raised to the power\) of each element in the input array\.
+
+```csharp
+public static TechnicalAnalysis.Functions.ExpResult Exp(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Exp(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The input array of values\.
+
+#### Returns
+[ExpResult](ExpResult.md 'TechnicalAnalysis\.Functions\.ExpResult')  
+An ExpResult containing the calculated exponential values\.
+
+### Remarks
+This function computes e^x for each element x in the input array, where e is Euler's number \(approximately 2\.71828\)\.
+The exponential function is the inverse of the natural logarithm\.
+Large positive input values may result in overflow, while large negative values approach zero\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Exp(int,int,double[])'></a>
 

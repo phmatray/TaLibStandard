@@ -51,7 +51,6 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double tempReal;
         const double ConstMax = 0.064516129032258063;
         const double ConstDiff = 0.66666666666666663 - ConstMax;
         RetCode validationResult = ValidationHelper.ValidateSingleInputIndicator(
@@ -74,83 +73,52 @@ public static partial class TAFunc
             return Success;
         }
 
+        int trailingIdx = startIdx - lookbackTotal;
+        int today = trailingIdx + 1;
         double sumRoc1 = 0.0;
-        int today = startIdx - lookbackTotal;
-        int trailingIdx = today;
-        int i = optInTimePeriod;
-        while (true)
+        int flatBars = 0;
+        for (; today < trailingIdx + optInTimePeriod; today++)
         {
-            i--;
-            if (i <= 0)
-            {
-                break;
-            }
-
-            tempReal = inReal[today];
-            today++;
-            tempReal -= inReal[today];
-            sumRoc1 += Math.Abs(tempReal);
+            double step = Math.Abs(inReal[today] - inReal[today - 1]);
+            sumRoc1 += step;
+            flatBars = step <= 0.0 ? flatBars + 1 : 0;
         }
 
+        outBegIdx = startIdx;
+        int outIdx = 0;
         double prevKama = inReal[today - 1];
-        tempReal = inReal[today];
-        double tempReal2 = inReal[trailingIdx];
-        trailingIdx++;
-        double periodRoc = tempReal - tempReal2;
-        double trailingValue = tempReal2;
-        tempReal = sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
-
-        tempReal = (tempReal * ConstDiff) + ConstMax;
-        tempReal *= tempReal;
-        prevKama = ((inReal[today] - prevKama) * tempReal) + prevKama;
-        today++;
-        while (true)
+        double trailingValue = inReal[trailingIdx];
+        for (; today <= endIdx; today++)
         {
-            if (today > startIdx)
+            double value = inReal[today];
+            double oldest = inReal[trailingIdx];
+            trailingIdx++;
+            double step = Math.Abs(value - inReal[today - 1]);
+            sumRoc1 -= Math.Abs(trailingValue - oldest);
+            sumRoc1 += step;
+            trailingValue = oldest;
+
+            // The sum keeps a rounding residue once the price stops moving, and its ratio could then pass 1:
+            // the average would run away from the price.
+            flatBars = step <= 0.0 ? flatBars + 1 : 0;
+            if (flatBars >= optInTimePeriod)
             {
-                break;
+                sumRoc1 = 0.0;
             }
 
-            tempReal = inReal[today];
-            tempReal2 = inReal[trailingIdx];
-            trailingIdx++;
-            periodRoc = tempReal - tempReal2;
-            sumRoc1 -= Math.Abs(trailingValue - tempReal2);
-            sumRoc1 += Math.Abs(tempReal - inReal[today - 1]);
-            trailingValue = tempReal2;
-            tempReal = sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
+            double periodRoc = value - oldest;
+            double efficiency = sumRoc1 <= 0.0 || sumRoc1 <= periodRoc
+                ? 1.0
+                : Math.Min(1.0, Math.Abs(periodRoc / sumRoc1));
+            double smoothing = (efficiency * ConstDiff) + ConstMax;
+            prevKama += (value - prevKama) * (smoothing * smoothing);
 
-            tempReal = (tempReal * ConstDiff) + ConstMax;
-            tempReal *= tempReal;
-            prevKama = ((inReal[today] - prevKama) * tempReal) + prevKama;
-            today++;
-        }
-
-        outReal[0] = prevKama;
-        int outIdx = 1;
-        outBegIdx = today - 1;
-        while (true)
-        {
-            if (today > endIdx)
+            // Skip the unstable period.
+            if (today >= startIdx)
             {
-                break;
+                outReal[outIdx] = prevKama;
+                outIdx++;
             }
-
-            tempReal = inReal[today];
-            tempReal2 = inReal[trailingIdx];
-            trailingIdx++;
-            periodRoc = tempReal - tempReal2;
-            sumRoc1 -= Math.Abs(trailingValue - tempReal2);
-            sumRoc1 += Math.Abs(tempReal - inReal[today - 1]);
-            trailingValue = tempReal2;
-            tempReal = sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
-
-            tempReal = (tempReal * ConstDiff) + ConstMax;
-            tempReal *= tempReal;
-            prevKama = ((inReal[today] - prevKama) * tempReal) + prevKama;
-            today++;
-            outReal[outIdx] = prevKama;
-            outIdx++;
         }
 
         outNBElement = outIdx;

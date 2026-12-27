@@ -5,8 +5,43 @@
 
 | Overloads | |
 | :--- | :--- |
+| [LinearRegAngle\(double\[\], int\)](TAMath.LinearRegAngle.md#TechnicalAnalysis.Functions.TAMath.LinearRegAngle(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.LinearRegAngle\(double\[\], int\)') | Calculates the Linear Regression Angle \(LINEARREG\_ANGLE\) indicator\. |
 | [LinearRegAngle\(int, int, double\[\], int\)](TAMath.LinearRegAngle.md#TechnicalAnalysis.Functions.TAMath.LinearRegAngle(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.LinearRegAngle\(int, int, double\[\], int\)') | Calculates the Linear Regression Angle \(LINEARREG\_ANGLE\) indicator\. |
 | [LinearRegAngle\(int, int, float\[\], int\)](TAMath.LinearRegAngle.md#TechnicalAnalysis.Functions.TAMath.LinearRegAngle(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.LinearRegAngle\(int, int, float\[\], int\)') | Calculates the Linear Regression Angle \(LINEARREG\_ANGLE\) indicator using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.LinearRegAngle(double[],int)'></a>
+
+## TAMath\.LinearRegAngle\(double\[\], int\) Method
+
+Calculates the Linear Regression Angle \(LINEARREG\_ANGLE\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.LinearRegAngleResult LinearRegAngle(double[] real, int timePeriod=14);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.LinearRegAngle(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of real values \(typically closing prices\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.LinearRegAngle(double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods for the linear regression \(default: 14\)\.
+
+#### Returns
+[LinearRegAngleResult](LinearRegAngleResult.md 'TechnicalAnalysis\.Functions\.LinearRegAngleResult')  
+A LinearRegAngleResult object containing the calculated angle values in degrees\.
+
+### Remarks
+The Linear Regression Angle indicator calculates the angle of the linear regression line
+over the specified period\. The angle is expressed in degrees and represents the slope of the trend\.
+Positive angles indicate an uptrend, while negative angles indicate a downtrend\.
+The steeper the angle, the stronger the trend\. This indicator can be used to quantify
+trend strength and identify potential trend changes when the angle crosses through zero\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.LinearRegAngle(int,int,double[],int)'></a>
 

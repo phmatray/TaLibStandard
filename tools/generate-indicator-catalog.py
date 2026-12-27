@@ -45,69 +45,6 @@ from dataclasses import dataclass, field
 # names. Keep the categories in canonical TA-Lib order.
 # ---------------------------------------------------------------------------
 
-# ---------------------------------------------------------------------------
-# Known defects. Entry points whose output is currently wrong, keyed by the C#
-# method name on TAMath. Each row of the catalog for one of these names carries
-# a marker pointing at the "Known defects" section, so a reader who arrives at a
-# single row from a search engine still sees the warning.
-#
-# The values are the short form shown in the section's table. Keep them factual
-# and measured; remove an entry the moment the underlying defect is fixed.
-# ---------------------------------------------------------------------------
-
-DEFECT_ATR = "atr-diverges"
-DEFECT_EMA = "ema-seed"
-DEFECT_RSI = "rsi-nan"
-
-KNOWN_DEFECTS: dict[str, str] = {
-    "Atr": DEFECT_ATR,
-    "Ema": DEFECT_EMA,
-    "Macd": DEFECT_EMA,
-    "MacdExt": DEFECT_EMA,
-    "MacdFix": DEFECT_EMA,
-    "Dema": DEFECT_EMA,
-    "Tema": DEFECT_EMA,
-    "T3": DEFECT_EMA,
-    "Apo": DEFECT_EMA,
-    "Ppo": DEFECT_EMA,
-    "Trix": DEFECT_EMA,
-    "Rsi": DEFECT_RSI,
-}
-
-DEFECT_ROWS: list[tuple[str, str, str, str]] = [
-    (
-        DEFECT_ATR,
-        "`Atr` never divides its running average",
-        "`Atr`",
-        "The main output loop divides the emitted value by `period` but never the accumulator, so the running "
-        "average is multiplied by `period - 1` on every bar. Measured on a series whose true range is exactly "
-        "`2.0` every bar, `Atr(..., 14)` returns `2, 2, 26.142857, 340, 4420.142857, 57462, 747006.142857, "
-        "9711080, ...`; on a 1500-bar series it reaches `+inf` by bar 300. Only the first two outputs are "
-        "usable. `Natr` is **not** affected. Workaround: Wilder-smooth `TrueRange` yourself. "
-        "Source: `src/TechnicalAnalysis.Functions/Atr/TAFunc.cs`",
-    ),
-    (
-        DEFECT_EMA,
-        "`TA_INT_EMA` seeds itself low",
-        "`Ema`, `Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix`",
-        "The seed loop sums `period - 1` inputs and divides by `period` (upstream TA-Lib sums `period` of "
-        "them), and the loop that follows applies one extra smoothing step. `Ema` over a constant series of "
-        "`100` with `timePeriod: 20` returns `95.476190` instead of `100`. The error decays with the smoothing "
-        "factor, so it distorts the bars just after warm-up rather than the steady state; raising "
-        "`TACore.Globals.UnstablePeriod[FuncUnstId.Ema]` discards them. "
-        "Source: `src/TechnicalAnalysis.Functions/TAFunc.cs`, `TA_INT_EMA`",
-    ),
-    (
-        DEFECT_RSI,
-        "`Rsi` returns `NaN` on a perfectly flat series",
-        "`Rsi`",
-        "There is no zero guard on `prevGain + prevLoss`, so a window with no price change divides by zero. "
-        "The call still reports `RetCode.Success` with a non-zero `NBElement`, and every element is `NaN`. "
-        "Trigger: a halted instrument, or a synthetic constant series. Guard consumers with "
-        "`double.IsFinite`. Source: `src/TechnicalAnalysis.Functions/Rsi/TAFunc.cs`",
-    ),
-]
-
 CATEGORIES: list[tuple[str, str, list[str]]] = [
     (
         "Overlap Studies",
@@ -697,12 +634,8 @@ def tuning_parameters(overload: Overload) -> str:
 
 
 def describe(entry: EntryPoint) -> str:
-    """Render the Description cell, prefixed with a defect marker when one applies."""
-    text = escape_cell(entry.description) or "_no summary in source_"
-    if entry.name not in KNOWN_DEFECTS:
-        return text
-
-    return f"[**KNOWN DEFECT**](#known-defects) - {text}"
+    """Render the Description cell."""
+    return escape_cell(entry.description) or "_no summary in source_"
 
 
 def signature_cell(entry: EntryPoint) -> str:
@@ -812,27 +745,16 @@ def render(repo_root: str, entry_points: list[EntryPoint], buckets: dict[str, li
     )
     add("")
 
-    add("## Known defects")
-    add("")
     add(
-        "Three entry points below currently return wrong numbers. They fail quietly - `RetCode.Success`, a "
-        "plausible `NBElement`, and a value you would chart - so they are called out here and marked in the "
-        "tables that follow. Everything not listed here was checked against the same inputs and behaves."
-    )
-    add("")
-    add("| Defect | Affected entry points | Detail |")
-    add("| --- | --- | --- |")
-    for _, title, affected, detail in DEFECT_ROWS:
-        add(f"| **{title}** | {affected} | {detail} |")
-    add("")
-    add(
-        "See [Getting started](../guides/getting-started.md#10-known-library-defects) for the two habits that "
-        "make these survivable, [Backtesting]"
-        "(../guides/backtesting.md#-limitations--read-before-believing-any-number) and "
-        "[Real-time streaming](../guides/real-time-streaming.md#-known-library-defects-visible-in-this-sample) "
-        "for what they do to a running system, and "
-        "[TradingView integration](../guides/tradingview-integration.md#0-known-library-defects) for what they "
-        "mean when you are reconciling against a chart."
+        """## Known defects
+
+None is known today.
+
+Version 3.0.0 and earlier return wrong numbers, with `RetCode.Success`, for `Atr`, the EMA family (`Ema`,
+`Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix`), `Rsi` on a flat series, the linear
+regressions, `Tsf`, `Kama` and seven candlestick patterns. The next version fixes them: upgrade.
+Every ported function is now compared with TA-Lib 0.8.4 in the tests
+([`Golden`](../../tests/TechnicalAnalysis.Functions.UnitTests/Golden))."""
     )
     add("")
 

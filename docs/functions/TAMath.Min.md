@@ -5,8 +5,40 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Min\(double\[\], int\)](TAMath.Min.md#TechnicalAnalysis.Functions.TAMath.Min(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Min\(double\[\], int\)') | Calculates the lowest value over a specified time period \(MIN\)\. |
 | [Min\(int, int, double\[\], int\)](TAMath.Min.md#TechnicalAnalysis.Functions.TAMath.Min(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Min\(int, int, double\[\], int\)') | Calculates the lowest value over a specified time period \(MIN\)\. |
 | [Min\(int, int, float\[\], int\)](TAMath.Min.md#TechnicalAnalysis.Functions.TAMath.Min(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Min\(int, int, float\[\], int\)') | Calculates the lowest value over a specified time period \(MIN\) using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Min(double[],int)'></a>
+
+## TAMath\.Min\(double\[\], int\) Method
+
+Calculates the lowest value over a specified time period \(MIN\)\.
+
+```csharp
+public static TechnicalAnalysis.Functions.MinResult Min(double[] real, int timePeriod=30);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Min(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Input array of real values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Min(double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to look back for finding the minimum value\.
+
+#### Returns
+[MinResult](MinResult.md 'TechnicalAnalysis\.Functions\.MinResult')  
+A MinResult containing the minimum values over each rolling window\.
+
+### Remarks
+The MIN function identifies the lowest value within a moving window of the specified time period\.
+This is useful for identifying support levels and tracking the lower boundaries of price movements\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Min(int,int,double[],int)'></a>
 

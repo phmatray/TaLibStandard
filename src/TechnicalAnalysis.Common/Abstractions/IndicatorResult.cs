@@ -38,4 +38,24 @@ public abstract record IndicatorResult
     /// Gets the number of elements in the calculated output series.
     /// </summary>
     public int NBElement { get; }
+
+    /// <summary>
+    /// Places an output of this result on the bars of the input: the value of bar <c>i</c> is at index <c>i</c>.
+    /// </summary>
+    /// <param name="output">An output of this result, such as <c>Real</c>.</param>
+    /// <returns>A new array, with <see cref="double.NaN"/> for each bar that has no value.</returns>
+    /// <exception cref="ArgumentException">The array is too short to be an output of this result.</exception>
+    public double[] Align(double[] output)
+    {
+        ArgumentNullException.ThrowIfNull(output);
+        if (output.Length < NBElement)
+        {
+            throw new ArgumentException("The array is not an output of this result.", nameof(output));
+        }
+
+        double[] aligned = new double[Math.Max(output.Length, BegIdx + NBElement)];
+        Array.Fill(aligned, double.NaN);
+        Array.Copy(output, 0, aligned, BegIdx, NBElement);
+        return aligned;
+    }
 }

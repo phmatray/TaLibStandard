@@ -84,7 +84,7 @@ public class Candle3Outside<T>(in T[] open, in T[] high, in T[] low, in T[] clos
                 IsColorGreen(i - 1) &&
                 IsColorRed(i - 2) &&
                 Close[i - 1] > Open[i - 2] &&
-                Open[i - 1] <= Close[i - 2] &&
+                Open[i - 1] < Close[i - 2] &&
                 // third candle higher
                 Close[i] > Close[i - 1]
             )
@@ -93,7 +93,7 @@ public class Candle3Outside<T>(in T[] open, in T[] high, in T[] low, in T[] clos
                 // black engulfs white
                 IsColorRed(i - 1) &&
                 IsColorGreen(i - 2) &&
-                Open[i - 1] >= Close[i - 2] &&
+                Open[i - 1] > Close[i - 2] &&
                 Close[i - 1] < Open[i - 2] &&
                 // third candle lower
                 Close[i] < Close[i - 1]
