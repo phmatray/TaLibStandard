@@ -1,8 +1,43 @@
 # 📡 Real-time streaming indicators
 
-TA-Lib is a batch API: every function takes a whole array and gives you a whole array back. A live feed
-is not a whole array. This guide is about the gap between those two facts, and about the sample that
-closes it.
+There are two ways to follow a live feed: `Live` keeps the state of an indicator and advances it by one bar, or you
+call the array functions again on a window. This guide shows `Live` first, then a complete server that uses a window.
+
+## ⏱️ One bar at a time
+
+```csharp
+using TechnicalAnalysis.Functions;
+
+var rsi = Live.Rsi(14);
+foreach (double close in history)
+{
+    rsi.Update(close);
+}
+
+double forming = rsi.Peek(lastTrade);     // the bar still moves: nothing is kept
+double closed = rsi.Update(close);        // the bar is closed
+
+var stochastic = Live.Stoch();
+var (k, d) = stochastic.Update(new LiveBar(open, high, low, close));
+```
+
+* `Update` adds a closed bar. `Peek` gives the value for a bar that is still forming, and leaves the indicator as it was.
+* The value is `NaN` until there are enough bars.
+* Price indicators read a `double`, the others a `LiveBar`. Those with several outputs return a named tuple.
+* A number that is not finite throws an `ArgumentException`, and the indicator does not change.
+* No memory is allocated for a bar. An indicator is not made for several threads at once, `Peek` included.
+* The values are those of `TAMath` with its default settings: `Live` does not read the unstable periods or
+  `TACore.Globals.Compatibility`. The tests compare the two for each indicator, first bars included.
+
+| Reads | Indicators |
+|-------|------------|
+| A price | `Sma`, `Ema`, `Dema`, `Tema`, `Wma`, `Max`, `Min`, `Mom`, `Roc`, `StdDev`, `Rsi`, `Macd`, `BollingerBands`, `StochRsi` |
+| A bar | `TrueRange`, `Atr`, `Natr`, `PlusDI`, `MinusDI`, `Dx`, `Adx`, `Stoch`, `StochF`, `WillR`, `Cci`, `Mfi`, `Obv`, `Ad`, `Vwap`, `Donchian`, `Kc`, `Supertrend` |
+
+An average with a memory, such as `Ema` or `Rsi`, depends on its first bar: give `Live` the same history as the
+calculation you compare it with.
+
+## 🖥️ The sample server
 
 The sample lives in two projects:
 
@@ -19,6 +54,8 @@ Everything is offline and deterministic. There is no market data provider, no AP
 
 <!-- TOC -->
 * [📡 Real-time streaming indicators](#-real-time-streaming-indicators)
+  * [⏱️ One bar at a time](#-one-bar-at-a-time)
+  * [🖥️ The sample server](#-the-sample-server)
   * [📝 Table of contents](#-table-of-contents)
   * [🏁 Run it](#-run-it)
     * [The server](#the-server)
@@ -42,7 +79,7 @@ Everything is offline and deterministic. There is no market data provider, no AP
     * [Backpressure: bounded channels, drop oldest](#backpressure-bounded-channels-drop-oldest)
       * [The push transport needs its own bound](#the-push-transport-needs-its-own-bound)
     * [Cancellation and disconnect handling](#cancellation-and-disconnect-handling)
-    * [When to move to a true incremental indicator](#when-to-move-to-a-true-incremental-indicator)
+    * [When to use `Live` instead](#when-to-use-live-instead)
     * [Things this sample deliberately does not do](#things-this-sample-deliberately-does-not-do)
 <!-- TOC -->
 
@@ -675,34 +712,17 @@ On the client side, `WithAutomaticReconnect()` is not enough on its own: **group
 survive a new connection id**, so you must re-`Subscribe` in the `Reconnected` handler. The sample's
 console client does this.
 
-### When to move to a true incremental indicator
+### When to use `Live` instead
 
 The sample recomputes the whole window on every bar. That is O(window) per indicator per bar — a few
 microseconds for a 256-bar window and seven indicators, which is nothing next to one bar per second and
 nothing next to the network hop that follows.
 
-The alternative is genuine incremental state: a running sum for SMA, the previous value and smoothing
-factor for EMA, Wilder's averages for RSI and ATR, advanced one bar at a time. O(1) per bar, and it is
-what a production feed handler does.
+[`Live`](#-one-bar-at-a-time) does the same with a few nanoseconds per bar. Take it when an indicator has a `Live` version
+and you have many symbols, sub-second bars or a large window. Keep the window for the other functions.
 
-**The trade is not performance versus elegance, it is performance versus agreement.** The moment your EMA
-seeding or your RSI smoothing differs from the library's by an epsilon, your live values and your
-backtest values quietly disagree, and that difference is extremely hard to find later. Window recompute
-guarantees that the number a client sees is produced by the same library, on the same code path, as the
-number a backtest sees.
-
-Move to incremental when, and only when:
-
-* the window recompute actually shows up in a profile — realistically at high bar rates (sub-second
-  bars), or thousands of symbols per process, or a very large window;
-* you can pin the incremental implementation with tests that assert equality against the batch values
-  over a long series, including the warm-up region;
-* you have decided what to do about the seed: an incremental EMA started today is not the same number as
-  a batch EMA over five years of history, and you must pick which one is "correct" for your product.
-
-A sensible middle path is to keep the window recompute and shrink the window to the smallest size whose
-divergence from a long-history batch computation is below your display precision — which is the same
-decay calculation as in [Warm-up and null semantics](#-warm-up-and-null-semantics), run in reverse.
+The two agree on the same bars. They do not start from the same bar: a window forgets, `Live` remembers everything since
+its first bar. For the averages with a memory, see [Warm-up and null semantics](#-warm-up-and-null-semantics).
 
 ### Things this sample deliberately does not do
 

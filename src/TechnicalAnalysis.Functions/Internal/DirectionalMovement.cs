@@ -30,15 +30,23 @@ internal struct DirectionalMovement
     /// <summary>Adds the movement of a bar, after keeping only a share of what came before.</summary>
     public void Add(double[] high, double[] low, double[] close, int bar, double kept)
     {
-        double up = high[bar] - high[bar - 1];
-        double down = low[bar - 1] - low[bar];
+        Add(high[bar] - high[bar - 1], low[bar - 1] - low[bar], TAFunc.TrueRangeAt(high, low, close, bar), kept);
+    }
+
+    public void Add(in LiveBar previous, in LiveBar bar, double kept)
+    {
+        Add(bar.High - previous.High, previous.Low - bar.Low, TAFunc.TrueRangeOf(previous.Close, bar.High, bar.Low), kept);
+    }
+
+    private void Add(double up, double down, double range, double kept)
+    {
 
         // Only the larger of the two counts, and only when it is positive. Without a branch, for speed.
         double plus = TaLibCore.MaxGt(up, 0.0);
         double minus = TaLibCore.MaxGt(down, 0.0);
         _plus = (_plus * kept) + TaLibCore.KeepIfGt(up, down, plus);
         _minus = (_minus * kept) + TaLibCore.KeepIfGt(down, up, minus);
-        _range = (_range * kept) + TAFunc.TrueRangeAt(high, low, close, bar);
+        _range = (_range * kept) + range;
     }
 
     /// <summary>+DI, 0 without a range.</summary>

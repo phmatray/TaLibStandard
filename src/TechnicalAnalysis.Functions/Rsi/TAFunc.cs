@@ -195,7 +195,7 @@ public static partial class TAFunc
     /// In a long flat run the averages decay below the smallest normal number, where their ratio is only rounding.
     /// TA-Lib C guards the same division and yields 50, no gain against no loss (it yielded 0 before 0.8).
     /// </remarks>
-    private static double RsiFromGainAndLoss(double averageGain, double gainPlusLoss)
+    internal static double RsiFromGainAndLoss(double averageGain, double gainPlusLoss)
     {
         return gainPlusLoss >= SmallestNormal ? 100.0 * (averageGain / gainPlusLoss) : 50.0;
     }

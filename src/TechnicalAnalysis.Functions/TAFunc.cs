@@ -36,12 +36,12 @@ namespace TechnicalAnalysis.Functions;
 public static partial class TAFunc
 {
     // TA_EPSILON / TA_IS_ZERO of TA-Lib C.
-    private const double ZeroEpsilon = 1e-14;
+    internal const double ZeroEpsilon = 1e-14;
     internal static bool IsZero(double v) => Math.Abs(v) < ZeroEpsilon;
-    private static double SafeDiv(double num, double den) => IsZero(den) ? 0.0 : num / den;
+    internal static double SafeDiv(double num, double den) => IsZero(den) ? 0.0 : num / den;
 
     // As in TA-Lib: exactly 100 at the edge of the range, and a flat range is judged against its own prices.
-    private static double PercentOfRange(double distance, double lowest, double highest)
+    internal static double PercentOfRange(double distance, double lowest, double highest)
         => Math.Abs(highest - lowest) <= ZeroEpsilon * (Math.Abs(highest) + Math.Abs(lowest))
             ? 0.0
             : distance / (highest - lowest) * 100.0;

@@ -117,10 +117,14 @@ public static partial class TAFunc
 
     internal static double TrueRangeAt(double[] high, double[] low, double[] close, int bar)
     {
-        double previous = close[bar - 1];
-        double range = high[bar] - low[bar];
-        double up = Math.Abs(previous - high[bar]);
-        double down = Math.Abs(previous - low[bar]);
+        return TrueRangeOf(close[bar - 1], high[bar], low[bar]);
+    }
+
+    internal static double TrueRangeOf(double previous, double high, double low)
+    {
+        double range = high - low;
+        double up = Math.Abs(previous - high);
+        double down = Math.Abs(previous - low);
 
         // Without a branch: which of the three wins is a coin toss that no processor predicts.
         return TaLibCore.MaxGt(down, TaLibCore.MaxGt(up, range));

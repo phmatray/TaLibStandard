@@ -871,6 +871,50 @@ M:TechnicalAnalysis.Functions.LinearRegInterceptResult.#ctor(TechnicalAnalysis.C
 T:TechnicalAnalysis.Functions.LinearRegInterceptResult|LinearRegInterceptResult.md|LinearRegInterceptResult
 M:TechnicalAnalysis.Functions.LinearRegSlopeResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|LinearRegSlopeResult.LinearRegSlopeResult(RetCode,int,int,double[]).md|LinearRegSlopeResult(RetCode, int, int, double[])
 T:TechnicalAnalysis.Functions.LinearRegSlopeResult|LinearRegSlopeResult.md|LinearRegSlopeResult
+M:TechnicalAnalysis.Functions.Live.Sma(System.Int32)|Live.Sma(int).md|Sma(int)
+M:TechnicalAnalysis.Functions.Live.Ema(System.Int32)|Live.Ema(int).md|Ema(int)
+M:TechnicalAnalysis.Functions.Live.Dema(System.Int32)|Live.Dema(int).md|Dema(int)
+M:TechnicalAnalysis.Functions.Live.Tema(System.Int32)|Live.Tema(int).md|Tema(int)
+M:TechnicalAnalysis.Functions.Live.Wma(System.Int32)|Live.Wma(int).md|Wma(int)
+M:TechnicalAnalysis.Functions.Live.Max(System.Int32)|Live.Max(int).md|Max(int)
+M:TechnicalAnalysis.Functions.Live.Min(System.Int32)|Live.Min(int).md|Min(int)
+M:TechnicalAnalysis.Functions.Live.Mom(System.Int32)|Live.Mom(int).md|Mom(int)
+M:TechnicalAnalysis.Functions.Live.Roc(System.Int32)|Live.Roc(int).md|Roc(int)
+M:TechnicalAnalysis.Functions.Live.StdDev(System.Int32,System.Double)|Live.StdDev(int,double).md|StdDev(int, double)
+M:TechnicalAnalysis.Functions.Live.Rsi(System.Int32)|Live.Rsi(int).md|Rsi(int)
+M:TechnicalAnalysis.Functions.Live.Macd(System.Int32,System.Int32,System.Int32)|Live.Macd(int,int,int).md|Macd(int, int, int)
+M:TechnicalAnalysis.Functions.Live.BollingerBands(System.Int32,System.Double,System.Double)|Live.BollingerBands(int,double,double).md|BollingerBands(int, double, double)
+M:TechnicalAnalysis.Functions.Live.StochRsi(System.Int32,System.Int32,System.Int32)|Live.StochRsi(int,int,int).md|StochRsi(int, int, int)
+M:TechnicalAnalysis.Functions.Live.TrueRange|Live.TrueRange().md|TrueRange()
+M:TechnicalAnalysis.Functions.Live.Atr(System.Int32)|Live.Atr(int).md|Atr(int)
+M:TechnicalAnalysis.Functions.Live.Natr(System.Int32)|Live.Natr(int).md|Natr(int)
+M:TechnicalAnalysis.Functions.Live.PlusDI(System.Int32)|Live.PlusDI(int).md|PlusDI(int)
+M:TechnicalAnalysis.Functions.Live.MinusDI(System.Int32)|Live.MinusDI(int).md|MinusDI(int)
+M:TechnicalAnalysis.Functions.Live.Dx(System.Int32)|Live.Dx(int).md|Dx(int)
+M:TechnicalAnalysis.Functions.Live.Adx(System.Int32)|Live.Adx(int).md|Adx(int)
+M:TechnicalAnalysis.Functions.Live.Stoch(System.Int32,System.Int32,System.Int32)|Live.Stoch(int,int,int).md|Stoch(int, int, int)
+M:TechnicalAnalysis.Functions.Live.StochF(System.Int32,System.Int32)|Live.StochF(int,int).md|StochF(int, int)
+M:TechnicalAnalysis.Functions.Live.WillR(System.Int32)|Live.WillR(int).md|WillR(int)
+M:TechnicalAnalysis.Functions.Live.Cci(System.Int32)|Live.Cci(int).md|Cci(int)
+M:TechnicalAnalysis.Functions.Live.Mfi(System.Int32)|Live.Mfi(int).md|Mfi(int)
+M:TechnicalAnalysis.Functions.Live.Obv|Live.Obv().md|Obv()
+M:TechnicalAnalysis.Functions.Live.Ad|Live.Ad().md|Ad()
+M:TechnicalAnalysis.Functions.Live.Vwap|Live.Vwap().md|Vwap()
+M:TechnicalAnalysis.Functions.Live.Donchian(System.Int32)|Live.Donchian(int).md|Donchian(int)
+M:TechnicalAnalysis.Functions.Live.Kc(System.Int32,System.Int32,System.Double)|Live.Kc(int,int,double).md|Kc(int, int, double)
+M:TechnicalAnalysis.Functions.Live.Supertrend(System.Int32,System.Double)|Live.Supertrend(int,double).md|Supertrend(int, double)
+T:TechnicalAnalysis.Functions.Live|Live.md|Live
+P:TechnicalAnalysis.Functions.LiveBar.Open|LiveBar.Open.md|Open
+P:TechnicalAnalysis.Functions.LiveBar.High|LiveBar.High.md|High
+P:TechnicalAnalysis.Functions.LiveBar.Low|LiveBar.Low.md|Low
+P:TechnicalAnalysis.Functions.LiveBar.Close|LiveBar.Close.md|Close
+P:TechnicalAnalysis.Functions.LiveBar.Volume|LiveBar.Volume.md|Volume
+M:TechnicalAnalysis.Functions.LiveBar.#ctor(System.Double,System.Double,System.Double,System.Double,System.Double)|LiveBar.LiveBar(double,double,double,double,double).md|LiveBar(double, double, double, double, double)
+T:TechnicalAnalysis.Functions.LiveBar|LiveBar.md|LiveBar
+P:TechnicalAnalysis.Functions.LiveIndicator`2.Value|LiveIndicator_TInput,TOutput_.Value.md|Value
+M:TechnicalAnalysis.Functions.LiveIndicator`2.Update(`0)|LiveIndicator_TInput,TOutput_.Update(TInput).md|Update(TInput)
+M:TechnicalAnalysis.Functions.LiveIndicator`2.Peek(`0)|LiveIndicator_TInput,TOutput_.Peek(TInput).md|Peek(TInput)
+T:TechnicalAnalysis.Functions.LiveIndicator`2|LiveIndicator_TInput,TOutput_.md|LiveIndicator<TInput,TOutput>
 M:TechnicalAnalysis.Functions.LnResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|LnResult.LnResult(RetCode,int,int,double[]).md|LnResult(RetCode, int, int, double[])
 T:TechnicalAnalysis.Functions.LnResult|LnResult.md|LnResult
 M:TechnicalAnalysis.Functions.Log10Result.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|Log10Result.Log10Result(RetCode,int,int,double[]).md|Log10Result(RetCode, int, int, double[])
