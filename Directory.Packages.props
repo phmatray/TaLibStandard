@@ -6,6 +6,7 @@
     <!-- Code Analyzers -->
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.405" />
     <!-- Build Tools -->
+    <PackageVersion Include="Isotope.DotNet" Version="0.6.0" />
     <PackageVersion Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
     <PackageVersion Include="MinVer" Version="7.0.0" />
     <!-- Documentation -->
@@ -23,14 +24,14 @@
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
     <!-- Blazor Demo Dependencies -->
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" />
     <PackageVersion Include="MudBlazor" Version="9.17.0" />
     <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="PublishSPAforGitHubPages.Build" Version="3.0.3" />
     <!-- Benchmarks -->
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <!-- Samples -->
-    <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
   </ItemGroup>
 </Project>

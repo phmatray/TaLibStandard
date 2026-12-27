@@ -45,7 +45,7 @@ public static partial class TAFunc
         int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
             () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => inRealLocal == null! || outMinLocal == null! || outMaxLocal == null! ? BadParam : Success,
+            () => inRealLocal == null || outMinLocal == null || outMaxLocal == null ? BadParam : Success,
             () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
         );
         if (validation != Success)

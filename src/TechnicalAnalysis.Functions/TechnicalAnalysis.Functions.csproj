@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- General -->
+    <!-- General: the empty TargetFramework undoes the one inherited from Directory.Build.props, which would win. -->
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <PackageId>Atypical.TechnicalAnalysis.Functions</PackageId>
     <!-- Documentation -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -14,8 +16,8 @@
     <ProjectReference Include="..\TechnicalAnalysis.Common\TechnicalAnalysis.Common.csproj"/>
   </ItemGroup>
 
-  <!-- Development dependencies -->
-  <ItemGroup>
+  <!-- Development dependencies: one framework writes docs/, two at once would race on the same files. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
     <PackageReference Include="DefaultDocumentation">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

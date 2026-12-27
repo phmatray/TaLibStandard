@@ -93,7 +93,9 @@ public static partial class TAFunc
     /// <param name="optInTimePeriod">Number of periods for the calculation. Valid range: 2 to 100000.</param>
     /// <param name="optInNbDev">Number of standard deviations (not used in lookback calculation).</param>
     /// <returns>The number of historical data points required before the first valid standard deviation value can be calculated, or -1 if parameters are invalid.</returns>
+#pragma warning disable IDE0060 // Unused, but part of the published API
     public static int StdDevLookback(int optInTimePeriod, double optInNbDev)
+#pragma warning restore IDE0060
     {
         return optInTimePeriod is < 2 or > 100000 ? -1 : VarianceLookback(optInTimePeriod);
     }

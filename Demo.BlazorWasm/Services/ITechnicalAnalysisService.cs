@@ -8,18 +8,18 @@ public interface ITechnicalAnalysisService
     // Moving Averages
     TaIndicatorResult CalculateSMA(List<StockData> data, int period);
     TaIndicatorResult CalculateEMA(List<StockData> data, int period);
-    
+
     // Momentum Indicators
     TaIndicatorResult CalculateRSI(List<StockData> data, int period = 14);
     MacdResult CalculateMACD(List<StockData> data, int fastPeriod = 12, int slowPeriod = 26, int signalPeriod = 9);
-    
+
     // Volatility Indicators
     BollingerBandsResult CalculateBollingerBands(List<StockData> data, int period = 20, double devUp = 2, double devDown = 2);
     AtrResult CalculateATR(List<StockData> data, int period = 14);
-    
+
     // Volume Indicators
     ObvResult CalculateOBV(List<StockData> data);
-    
+
     // Pattern Recognition
     List<CandlePatternResult> DetectCandlePatterns(List<StockData> data);
     List<CandlePatternResult> DetectCandlePatterns(List<StockData> data, HashSet<string> enabledPatterns);

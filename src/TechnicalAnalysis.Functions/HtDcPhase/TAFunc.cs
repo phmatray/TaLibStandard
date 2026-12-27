@@ -54,7 +54,6 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double smoothedValue;
         const double A = HilbertTransformConstants.A;
         const double B = HilbertTransformConstants.B;
         double[] detrenderOdd = new double[3];
@@ -118,7 +117,6 @@ public static partial class TAFunc
             periodWMASum += tempReal * 4.0;
             trailingWMAValue = inReal[trailingWMAIdx];
             trailingWMAIdx++;
-            smoothedValue = periodWMASum * 0.1;
             periodWMASum -= periodWMASub;
             i--;
         }
@@ -202,7 +200,7 @@ public static partial class TAFunc
             periodWMASum += todayValue * 4.0;
             trailingWMAValue = inReal[trailingWMAIdx];
             trailingWMAIdx++;
-            smoothedValue = periodWMASum * 0.1;
+            double smoothedValue = periodWMASum * 0.1;
             periodWMASum -= periodWMASub;
             smoothPrice[smoothPriceIdx] = smoothedValue;
             double detrender;

@@ -2,5 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>phmatray/.github:renovate-ci"
+  ],
+  "customManagers": [
+    {
+      "description": "ADR 0044: keep the package validation baseline on the last release published to nuget.org",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Directory\\.Build\\.props$/"],
+      "matchStrings": ["<PackageValidationBaselineVersion>(?<currentValue>[^<]+)</PackageValidationBaselineVersion>"],
+      "depNameTemplate": "Atypical.TechnicalAnalysis.Functions",
+      "datasourceTemplate": "nuget"
+    }
   ]
 }
