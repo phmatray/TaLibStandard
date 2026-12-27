@@ -16,7 +16,7 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 The values are those of [TAMath](TAMath.md 'TechnicalAnalysis\.Functions\.TAMath') on the whole series, with its default settings: no unstable period, and
             `Compatibility.Default`.
 
-To start from a history, give its bars to [Update\(TInput\)](LiveIndicator_TInput,TOutput_.Update(TInput).md 'TechnicalAnalysis\.Functions\.LiveIndicator\<TInput,TOutput\>\.Update\(TInput\)') first.
+To start from a history, give its bars to [TechnicalAnalysis\.Common\.LiveIndicator&lt;&gt;\.Update\(@0\)](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.liveindicator-2.update#technicalanalysis-common-liveindicator-2-update(-0) 'TechnicalAnalysis\.Common\.LiveIndicator\`2\.Update\(\`0\)') first.
 
 | Methods | |
 | :--- | :--- |

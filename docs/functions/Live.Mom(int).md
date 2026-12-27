@@ -6,7 +6,7 @@
 Momentum\. See [TAMath](TAMath.md 'TechnicalAnalysis\.Functions\.TAMath')\.Mom\.
 
 ```csharp
-public static TechnicalAnalysis.Functions.LiveIndicator<double,double> Mom(int timePeriod=10);
+public static TechnicalAnalysis.Common.LiveIndicator<double,double> Mom(int timePeriod=10);
 ```
 #### Parameters
 
@@ -17,7 +17,7 @@ public static TechnicalAnalysis.Functions.LiveIndicator<double,double> Mom(int t
 The number of bars to look back \(from 1 to 100000\)\.
 
 #### Returns
-[TechnicalAnalysis\.Functions\.LiveIndicator&lt;](LiveIndicator_TInput,TOutput_.md 'TechnicalAnalysis\.Functions\.LiveIndicator\<TInput,TOutput\>')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[,](LiveIndicator_TInput,TOutput_.md 'TechnicalAnalysis\.Functions\.LiveIndicator\<TInput,TOutput\>')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](LiveIndicator_TInput,TOutput_.md 'TechnicalAnalysis\.Functions\.LiveIndicator\<TInput,TOutput\>')  
+[TechnicalAnalysis\.Common\.LiveIndicator&lt;](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.liveindicator-2 'TechnicalAnalysis\.Common\.LiveIndicator\`2')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[,](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.liveindicator-2 'TechnicalAnalysis\.Common\.LiveIndicator\`2')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.liveindicator-2 'TechnicalAnalysis\.Common\.LiveIndicator\`2')  
 The indicator, before its first bar\.
 
 #### Exceptions

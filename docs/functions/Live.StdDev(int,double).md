@@ -6,7 +6,7 @@
 Standard deviation\. See [TAMath](TAMath.md 'TechnicalAnalysis\.Functions\.TAMath')\.StdDev\.
 
 ```csharp
-public static TechnicalAnalysis.Functions.LiveIndicator<double,double> StdDev(int timePeriod=5, double nbDev=1.0);
+public static TechnicalAnalysis.Common.LiveIndicator<double,double> StdDev(int timePeriod=5, double nbDev=1.0);
 ```
 #### Parameters
 
@@ -23,7 +23,7 @@ The number of bars of the window \(from 2 to 100000\)\.
 The factor of the deviation\.
 
 #### Returns
-[TechnicalAnalysis\.Functions\.LiveIndicator&lt;](LiveIndicator_TInput,TOutput_.md 'TechnicalAnalysis\.Functions\.LiveIndicator\<TInput,TOutput\>')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[,](LiveIndicator_TInput,TOutput_.md 'TechnicalAnalysis\.Functions\.LiveIndicator\<TInput,TOutput\>')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](LiveIndicator_TInput,TOutput_.md 'TechnicalAnalysis\.Functions\.LiveIndicator\<TInput,TOutput\>')  
+[TechnicalAnalysis\.Common\.LiveIndicator&lt;](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.liveindicator-2 'TechnicalAnalysis\.Common\.LiveIndicator\`2')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[,](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.liveindicator-2 'TechnicalAnalysis\.Common\.LiveIndicator\`2')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.liveindicator-2 'TechnicalAnalysis\.Common\.LiveIndicator\`2')  
 The indicator, before its first bar\.
 
 #### Exceptions

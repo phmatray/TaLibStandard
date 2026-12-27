@@ -4,7 +4,7 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
-namespace TechnicalAnalysis.Functions;
+namespace TechnicalAnalysis.Common;
 
 /// <summary>The last values of a series, as many as asked and one more.</summary>
 /// <remarks>

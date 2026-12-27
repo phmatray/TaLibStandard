@@ -4,9 +4,9 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
-namespace TechnicalAnalysis.Functions;
+namespace TechnicalAnalysis.Common;
 
-/// <summary>One bar of a market, for the indicators of <see cref="Live"/>.</summary>
+/// <summary>One bar of a market, for the indicators that advance one bar at a time.</summary>
 /// <param name="Open">The first price.</param>
 /// <param name="High">The highest price.</param>
 /// <param name="Low">The lowest price.</param>

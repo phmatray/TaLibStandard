@@ -4,9 +4,9 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
-namespace TechnicalAnalysis.Functions;
+namespace TechnicalAnalysis.Common;
 
-/// <summary>An indicator that advances one bar at a time. <see cref="Live"/> creates them.</summary>
+/// <summary>An indicator that advances one bar at a time. <c>Live</c> and <c>LiveCandle</c> create them.</summary>
 /// <typeparam name="TInput">What it reads of a bar: a price, or a <see cref="LiveBar"/>.</typeparam>
 /// <typeparam name="TOutput">Its value at a bar.</typeparam>
 /// <remarks>An indicator is not made for several threads at once, <see cref="Peek"/> included.</remarks>
@@ -17,12 +17,12 @@ public abstract class LiveIndicator<TInput, TOutput>
         Value = value;
     }
 
-    /// <summary>Gets the value at the last bar given to <see cref="Update"/>: <see cref="double.NaN"/> until there are enough bars.</summary>
+    /// <summary>Gets the value at the last bar given to <see cref="Update"/>: <see cref="double.NaN"/> until there are enough bars, or 0 for a pattern.</summary>
     public TOutput Value { get; private protected set; }
 
     /// <summary>Adds a closed bar.</summary>
     /// <param name="input">The bar that follows the last one.</param>
-    /// <returns>The value at this bar: <see cref="double.NaN"/> until there are enough bars.</returns>
+    /// <returns>The value at this bar: <see cref="double.NaN"/> until there are enough bars, or 0 for a pattern.</returns>
     /// <exception cref="ArgumentException">A number is not finite. The bar does not count, and the indicator is as before.</exception>
     public abstract TOutput Update(TInput input);
 

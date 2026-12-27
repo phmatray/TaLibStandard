@@ -6,6 +6,8 @@ call the array functions again on a window. This guide shows `Live` first, then 
 ## ⏱️ One bar at a time
 
 ```csharp
+using TechnicalAnalysis.Candles;
+using TechnicalAnalysis.Common;
 using TechnicalAnalysis.Functions;
 
 var rsi = Live.Rsi(14);
@@ -19,20 +21,23 @@ double closed = rsi.Update(close);        // the bar is closed
 
 var stochastic = Live.Stoch();
 var (k, d) = stochastic.Update(new LiveBar(open, high, low, close));
+
+var hammer = LiveCandle.Of(TACandle.CdlHammer);
+bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
 ```
 
 * `Update` adds a closed bar. `Peek` gives the value for a bar that is still forming, and leaves the indicator as it was.
-* The value is `NaN` until there are enough bars.
+* The value is `NaN` until there are enough bars, or 0 for a pattern.
 * Price indicators read a `double`, the others a `LiveBar`. Those with several outputs return a named tuple.
 * A number that is not finite throws an `ArgumentException`, and the indicator does not change.
-* No memory is allocated for a bar. An indicator is not made for several threads at once, `Peek` included.
+* No memory is allocated for a bar, except by `LiveCandle`, which calls the pattern on the last bars again. An indicator is not made for several threads at once, `Peek` included.
 * The values are those of `TAMath` with its default settings: `Live` does not read the unstable periods or
   `TACore.Globals.Compatibility`. The tests compare the two for each indicator, first bars included.
 
 | Reads | Indicators |
 |-------|------------|
 | A price | `Sma`, `Ema`, `Dema`, `Tema`, `Wma`, `Max`, `Min`, `Mom`, `Roc`, `StdDev`, `Rsi`, `Macd`, `BollingerBands`, `StochRsi` |
-| A bar | `TrueRange`, `Atr`, `Natr`, `PlusDI`, `MinusDI`, `Dx`, `Adx`, `Stoch`, `StochF`, `WillR`, `Cci`, `Mfi`, `Obv`, `Ad`, `Vwap`, `Donchian`, `Kc`, `Supertrend` |
+| A bar | `TrueRange`, `Atr`, `Natr`, `PlusDI`, `MinusDI`, `Dx`, `Adx`, `Stoch`, `StochF`, `WillR`, `Cci`, `Mfi`, `Obv`, `Ad`, `Vwap`, `Donchian`, `Kc`, `Supertrend`, and the 61 patterns with `LiveCandle.Of` |
 
 An average with a memory, such as `Ema` or `Rsi`, depends on its first bar: give `Live` the same history as the
 calculation you compare it with.
