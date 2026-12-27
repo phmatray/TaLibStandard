@@ -31,4 +31,5 @@ Implements [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api
 
 | Methods | |
 | :--- | :--- |
-| [Align\(double\[\]\)](IndicatorResult.Align(double[]).md 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(double\[\]\)') | Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\. |
+| [Align\(double\[\]\)](IndicatorResult.Align.md#TechnicalAnalysis.Common.IndicatorResult.Align(double[]) 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(double\[\]\)') | Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\. |
+| [Align\(int\[\]\)](IndicatorResult.Align.md#TechnicalAnalysis.Common.IndicatorResult.Align(int[]) 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(int\[\]\)') | Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\. |
