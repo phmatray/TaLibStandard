@@ -1,0 +1,21 @@
+#### [TechnicalAnalysis\.Candles](Atypical.TechnicalAnalysis.Candles.md 'Atypical\.TechnicalAnalysis\.Candles')
+### [TechnicalAnalysis\.Candles](Atypical.TechnicalAnalysis.Candles.md#TechnicalAnalysis.Candles 'TechnicalAnalysis\.Candles').[PricePatterns](PricePatterns.md 'TechnicalAnalysis\.Candles\.PricePatterns')
+
+## PricePatterns\.Cdl3Outside\(this Prices\) Method
+
+Three Outside Up/Down, for each bar\. See [TACandle](TACandle.md 'TechnicalAnalysis\.Candles\.TACandle')\.Cdl3Outside\.
+
+```csharp
+public static int[] Cdl3Outside(this TechnicalAnalysis.Common.Prices prices);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Candles.PricePatterns.Cdl3Outside(thisTechnicalAnalysis.Common.Prices).prices'></a>
+
+`prices` [TechnicalAnalysis\.Common\.Prices](https://learn.microsoft.com/en-us/dotnet/api/technicalanalysis.common.prices 'TechnicalAnalysis\.Common\.Prices')
+
+The bars\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')  
+One value for each bar\.

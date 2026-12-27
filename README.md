@@ -63,6 +63,21 @@ The primary objective of TaLibStandard is to provide a comprehensive, feature-ri
 
 ## 🏁 Getting started
 
+```csharp
+using TechnicalAnalysis.Candles;
+using TechnicalAnalysis.Common;
+using TechnicalAnalysis.Functions;
+
+Prices prices = new(open, high, low, close, volume);        // or Prices.From(quotes, q => q.Open, ...)
+
+double[] rsi = prices.Rsi(14);                              // rsi[i] is the RSI of bar i
+var (macd, signal, histogram) = prices.Macd();
+int[] hammer = prices.CdlHammer();                          // 100 where there is a hammer
+```
+
+Each output has one value for each bar, `NaN` for the first bars, which have none. `TAMath` and `TACandle` have the same
+functions on arrays, without the copy.
+
 To get started with TaLibStandard, read the [getting started guide](./docs/guides/getting-started.md) —
 it covers installation, your first indicator, and the output-alignment rule that everything else depends
 on. Then clone the repository and explore the runnable projects in the [`samples`](./samples) directory
@@ -79,7 +94,7 @@ on. Then clone the repository and explore the runnable projects in the [`samples
 ### Roadmap (next features)
 
 * [ ] Comprehensive API documentation that is easy to understand
-* [ ] High-Level API for common use cases
+* [x] High-Level API for common use cases
 * [ ] Support for more data types
 * [ ] Support for more functions
 * [ ] More tests
