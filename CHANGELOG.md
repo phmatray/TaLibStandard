@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.4.0](https://github.com/phmatray/TaLibStandard/compare/v3.3.0...v3.4.0) (2026-12-27)
+
+
+### Added
+
+* call a function on the bars, prices.Rsi(14), and get one value for each bar ([#142](https://github.com/phmatray/TaLibStandard/issues/142)) ([8bb19e5](https://github.com/phmatray/TaLibStandard/commit/8bb19e5bd47149aacbfb1191df331bb0aac6bb70))
+* Live and LiveCandle, indicators and patterns one bar at a time ([#143](https://github.com/phmatray/TaLibStandard/issues/143)) ([d10083d](https://github.com/phmatray/TaLibStandard/commit/d10083dcc4ee03ab62aeac888167ec14a2d10fd6))
+
+
+### Documentation
+
+* correct TradingView webhook transport and retry guidance ([#125](https://github.com/phmatray/TaLibStandard/issues/125)) ([0b9972d](https://github.com/phmatray/TaLibStandard/commit/0b9972d415720b0342057c1cfb0b98e1285b98c6))
+
 ## [3.3.0](https://github.com/phmatray/TaLibStandard/compare/v3.2.0...v3.3.0) (2026-12-27)
 
 
