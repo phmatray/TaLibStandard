@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.2.0](https://github.com/phmatray/TaLibStandard/compare/v3.1.1...v3.2.0) (2026-12-27)
+
+
+### Added
+
+* **demo:** rebuild the site as an interactive reference of the 250 functions ([#138](https://github.com/phmatray/TaLibStandard/issues/138)) ([277e9d3](https://github.com/phmatray/TaLibStandard/commit/277e9d3355c5bda17bb5b96bf22870dc21a771c4))
+* the 91 functions of TA-Lib that were missing, and its six other moving averages ([#133](https://github.com/phmatray/TaLibStandard/issues/133)) ([4907406](https://github.com/phmatray/TaLibStandard/commit/4907406bfeceeee1e69a30797619c73fe750fe9e))
+
+
+### Performance
+
+* compute the classic indicators in one pass, and prove the running extremes ([#137](https://github.com/phmatray/TaLibStandard/issues/137)) ([a34a80e](https://github.com/phmatray/TaLibStandard/commit/a34a80e88ca738164b4a907f05b22c70028aeada))
+
 ## [3.1.1](https://github.com/phmatray/TaLibStandard/compare/v3.1.0...v3.1.1) (2026-12-27)
 
 
