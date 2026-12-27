@@ -296,6 +296,11 @@ __pycache__/
 .worktrees/
 .security-key
 logs/security/
+Demo.BlazorWasm/wwwroot/css/
+
+# Design review captures
+.impeccable/review/
+.impeccable/mocks/
 
 # local-ci (act): local secrets, never committed
 .secrets

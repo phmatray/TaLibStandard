@@ -295,7 +295,9 @@ For reporting bugs or suggesting new features, kindly submit these as an issue t
 - Microsoft.AspNetCore.Components.WebAssembly
 - Microsoft.AspNetCore.Components.WebAssembly.DevServer
 - Microsoft.DotNet.HotReload.WebAssembly.Browser
-- MudBlazor
+- DaisyBlazor
+- Ducky
+- TradingView Lightweight Charts
 - PublishSPAforGitHubPages.Build
 - DefaultDocumentation
 

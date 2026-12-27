@@ -1,17 +1,16 @@
+using DaisyBlazor;
+using Demo.BlazorWasm;
+using Ducky;
+using Ducky.Blazor;
+using Ducky.Generated;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Demo.BlazorWasm;
-using MudBlazor.Services;
-using Demo.BlazorWasm.Services;
 
 WebAssemblyHostBuilder builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
-builder.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
-builder.Services.AddMudServices();
-builder.Services.AddScoped<IMarketDataService, SyntheticMarketDataService>();
-builder.Services.AddScoped<ITechnicalAnalysisService, TechnicalAnalysisService>();
-builder.Services.AddSingleton<ThemeState>();
+builder.Services.AddDaisyBlazor();
+builder.Services.AddDucky(ducky => ducky.AddDuckyGenerated_Demo_BlazorWasm().AddBlazor());
 
 await builder.Build().RunAsync();

@@ -1,0 +1,326 @@
+@page "/functions/{Name}"
+@inherits DuckyComponent<ExplorerState>
+@implements IDisposable
+@using System.Globalization
+@using System.Reflection
+
+@if (_function is null)
+{
+    <PageTitle>Unknown function · TaLibStandard</PageTitle>
+    <div class="page copy">
+        <h1 tabindex="-1">There is no function named “@Name”</h1>
+        <p>Filter the menu to find it, or start from the <a href="">overview</a>.</p>
+    </div>
+    return;
+}
+
+@{ Compute(); }
+
+<PageTitle>@_function.Name: @_function.Title · TaLibStandard</PageTitle>
+<HeadContent>
+    <meta name="description" content="@($"{_function.Title} in C#: {_function.Class}.{_function.Name} computed live, with its parameters, outputs and a copyable example.")" />
+</HeadContent>
+
+<div class="page reference">
+    <article>
+        <header class="page-head">
+            <h1 tabindex="-1">@_function.Title</h1>
+            <code>@_function.Class.@_function.Name</code>
+        </header>
+        <p class="lede">@Lede</p>
+
+        @if (Catalog.Caveats.TryGetValue(_function.Name, out string? caveat))
+        {
+            <Alert Severity="Severity.Warning" Variant="Variant.Outlined" NoIcon="true" Class="notice">
+                <span><strong>Take care.</strong> @caveat</span>
+            </Alert>
+        }
+
+        <div class="controls">
+            <Select T="string" Label="Series" Value="@SourceKey" ValueChanged="PickSource" FullWidth="false" Dense="true" Margin="Margin.None">
+                @if (_function.Specimen is not null)
+                {
+                    <SelectItem T="string" Value="@("")">Pattern example</SelectItem>
+                }
+                @foreach (Market.Instrument instrument in Market.Instruments)
+                {
+                    <SelectItem T="string" Value="@instrument.Symbol">@instrument.Symbol, @instrument.Name</SelectItem>
+                }
+            </Select>
+            @if (SourceKey.Length > 0)
+            {
+                <Select T="int" Label="Bars" Value="@State.Bars" ValueChanged="n => Dispatch(new ShowBars(n))" FullWidth="false" Dense="true" Margin="Margin.None">
+                    @foreach (int count in (int[])[60, 120, 250, 500, 750])
+                    {
+                        <SelectItem T="int" Value="@count">@count</SelectItem>
+                    }
+                </Select>
+            }
+            @foreach (Arg arg in _function.Args)
+            {
+                @if (arg.Type.IsEnum)
+                {
+                    <Select @key="@($"{_function.Name}.{arg.Name}")" T="MAType" Label="@arg.Name" Value="@((MAType)State.Value(_function, arg))" ValueChanged="v => Set(arg, v)" FullWidth="false" Dense="true" Margin="Margin.None">
+                        @foreach (MAType type in Enum.GetValues<MAType>())
+                        {
+                            <SelectItem T="MAType" Value="@type">@type</SelectItem>
+                        }
+                    </Select>
+                }
+                else
+                {
+                    <NumericField @key="@($"{_function.Name}.{arg.Name}")" T="double?" Label="@arg.Name" Value="@Convert.ToDouble(State.Value(_function, arg))" ValueChanged="v => Set(arg, v)"
+                                  Step="@(arg.Type == typeof(int) ? 1 : arg.Default is double d && d < 1 ? 0.01 : 0.1)" oninput="@(EventCallback.Factory.Create<ChangeEventArgs>(this, e => Type(arg, e)))" FullWidth="false" Dense="true" Margin="Margin.None" />
+                }
+            }
+            @if (_function.Args.Any(a => !Equals(State.Value(_function, a), a.Default)))
+            {
+                <button type="button" class="btn btn-ghost btn-sm" @onclick="() => Dispatch(new ResetArgs(_function.Name))">Reset</button>
+            }
+        </div>
+
+        @if (_run is not null)
+        {
+            <PriceChart Function="_function" Run="_run" Bars="_bars" Source="@(SourceKey.Length > 0 ? SourceKey : "Example")"
+                        ThemeName="@Theme.Theme" Label="@ChartLabel" />
+        }
+
+        @if (_error is not null)
+        {
+            <Alert Severity="Severity.Error" Variant="Variant.Outlined" NoIcon="true" Class="notice" Role="status"><span>@_error</span></Alert>
+        }
+        else if (_run!.Count == 0)
+        {
+            <p class="chart-note" role="status">No output: these arguments need more bars than the series has. Choose more bars or a shorter period.</p>
+        }
+        else if (_function.IsPattern)
+        {
+            <p class="chart-note">@HitSentence Prices are synthetic.</p>
+        }
+        else
+        {
+            <p class="chart-note">@(_function.Name == "ZigZag" ? "The line joins the pivots. On every other bar the output is 0. " : "")Computed in your browser by the library. Prices are synthetic.</p>
+        }
+    </article>
+
+    <aside aria-label="C# example">
+        <Code Text="@_function.Example(a => State.Value(_function, a), _run?.Outputs[0].Name ?? "Real")" />
+        @if (_run is { Count: > 0 })
+        {
+            <dl class="result" aria-label="Result of this call">
+                <dt>RetCode</dt><dd>@_run.RetCode</dd>
+                <dt>BegIdx</dt><dd>@_run.BegIdx</dd>
+                <dt>NBElement</dt><dd>@_run.Count</dd>
+                @if (!_function.IsPattern)
+                {
+                    @foreach (Output output in _run.Outputs)
+                    {
+                        <dt>@(output.Name)[last]</dt><dd>@Format(output.Values[^1])</dd>
+                    }
+                }
+            </dl>
+        }
+        <Code Label="Install" Text="@($"dotnet add package {_function.Package}")" />
+    </aside>
+
+    <div class="details">
+        @if (_function.Specimen is { } specimen)
+        {
+            <section>
+                <h2>What it checks</h2>
+                <ul class="rules">
+                    @foreach (string rule in specimen.Rules)
+                    {
+                        <li>@rule</li>
+                    }
+                </ul>
+                <p>@specimen.Note</p>
+            </section>
+        }
+        else if (_function.Remarks.Any())
+        {
+            <section>
+                <h2>About this function</h2>
+                @foreach (string block in _function.Remarks)
+                {
+                    @if (block.StartsWith("- ", StringComparison.Ordinal))
+                    {
+                        <ul class="rules"><li>@block[2..]</li></ul>
+                    }
+                    else
+                    {
+                        <p>@block</p>
+                    }
+                }
+            </section>
+        }
+
+        <section>
+            <h2>Parameters</h2>
+            <dl class="fields">
+                <dt><code>startIdx</code>, <code>endIdx</code> <span>int</span></dt>
+                <dd>The range of bars to compute. Pass <code>0</code> and <code>Length - 1</code> for the whole series.</dd>
+                @foreach (IGrouping<string, string> input in _function.Inputs.GroupBy(i => InputDoc(i.Variable), i => i.Parameter))
+                {
+                    <dt>
+                        @foreach ((string parameter, int i) in input.Select((p, i) => (p, i)))
+                        {
+                            @(i > 0 ? ", " : "")<code>@parameter</code>
+                        }
+                        <span>@(_function.IsPattern ? "T[], any floating-point type" : "double[] or float[]")</span>
+                    </dt>
+                    <dd>@input.Key</dd>
+                }
+                @foreach (Arg arg in _function.Args)
+                {
+                    <dt><code>@arg.Name</code> <span>@TypeName(arg.Type), default @(arg.Type.IsEnum ? arg.Default : LibraryFunction.Literal(arg.Default))</span></dt>
+                    <dd>@arg.Doc</dd>
+                }
+            </dl>
+        </section>
+
+        <section>
+            <h2>Returns</h2>
+            <p>
+                A <code>@_function.Result</code>. Output element <code>k</code> belongs to bar <code>BegIdx + k</code>.
+                Only the first <code>NBElement</code> elements are results; the rest of the array is zero padding.
+            </p>
+            @if (_run is not null)
+            {
+                <dl class="fields">
+                    @foreach (Output output in _run.Outputs)
+                    {
+                        <dt><code>@output.Name</code> <span>@(IsInteger(output) ? "int[]" : "double[]")</span></dt>
+                        <dd>@output.Doc</dd>
+                    }
+                </dl>
+            }
+        </section>
+
+        <nav class="pager" aria-label="Neighbouring functions">
+            @if (Neighbour(-1) is { } previous)
+            {
+                <a href="functions/@previous.Name"><span>Previous</span>@previous.Title</a>
+            }
+            @if (Neighbour(1) is { } next)
+            {
+                <a class="next" href="functions/@next.Name"><span>Next</span>@next.Title</a>
+            }
+        </nav>
+    </div>
+</div>
+
+@code {
+    private LibraryFunction? _function;
+    private Run? _run;
+    private string? _error;
+    private IReadOnlyList<Bar> _bars = [];
+
+    [Parameter] public string Name { get; set; } = "";
+    [CascadingParameter] public ThemeProvider Theme { get; set; } = null!;
+
+    private string SourceKey => _function!.Specimen is not null && State.ShowSpecimen ? "" : State.Symbol;
+
+    private string Lede => _function!.IsPattern
+        ? $"Marks every bar that completes a {_function.Title} pattern."
+        : _function.Lede;
+
+    private string ChartLabel => _run is { Count: > 0 } && !_function!.IsPattern
+        ? $"{_function.Title} on {_bars.Count} daily bars. Latest values: {string.Join(", ", _run.Outputs.Select(o => $"{o.Name} {Format(o.Values[^1])}"))}."
+        : $"{_function!.Title} on {_bars.Count} daily bars.";
+
+    private string HitSentence => _run!.Outputs[0].Values.Count(v => v != 0) switch
+    {
+        0 when SourceKey.Length == 0 => "No occurrence in the example with these arguments.",
+        0 => $"No occurrence in these {_bars.Count} bars. Choose “Pattern example” to see one.",
+        1 => $"One occurrence in {_bars.Count} bars.",
+        var hits => $"{hits} occurrences in {_bars.Count} bars.",
+    };
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        Theme.ThemeChanged += Refresh;
+    }
+
+    protected override void OnParametersSet() => _function = Catalog.Find(Name);
+
+    // Runs with every render, so the plot, the values and the example always describe the same call.
+    private void Compute()
+    {
+        _error = null;
+        _bars = SourceKey.Length == 0 ? _function!.Specimen!.Bars : Market.Generate(Market.Resolve(SourceKey), State.Bars);
+        try
+        {
+            IReadOnlyList<Bar> benchmark = Market.Generate(Market.Resolve(State.Symbol == "MRD" ? "ARC" : "MRD"), State.Bars);
+            _run = _function!.Compute(_bars, benchmark, arg => State.Value(_function, arg));
+            if (_run.RetCode != RetCode.Success)
+            {
+                _error = $"The library returned RetCode.{_run.RetCode}: one of the arguments is outside the range it accepts.";
+            }
+        }
+        catch (TargetInvocationException exception)
+        {
+            _run = null;
+            _error = $"The library threw {exception.InnerException!.GetType().Name}: {exception.InnerException.Message}";
+        }
+    }
+
+    private void PickSource(string? symbol) => Dispatch(string.IsNullOrEmpty(symbol) ? new ShowSpecimen() : new ShowInstrument(symbol));
+
+    // ponytail: DaisyBlazor 0.13's NumericField ignores Immediate, so follow each keystroke here until it does.
+    private void Type(Arg arg, ChangeEventArgs e)
+    {
+        if (double.TryParse((string?)e.Value, CultureInfo.InvariantCulture, out double value))
+        {
+            Set(arg, value);
+        }
+    }
+
+    private void Set(Arg arg, object? value)
+    {
+        if (value is not null)
+        {
+            Dispatch(new SetArg(_function!.Name, arg.Name, arg.Type.IsEnum
+                ? value
+                : arg.Type == typeof(int) ? (object)(int)Math.Clamp((double)value, int.MinValue, int.MaxValue) : value));
+        }
+    }
+
+    private LibraryFunction? Neighbour(int step) => Catalog.All.ElementAtOrDefault(IndexOf(_function!) + step);
+
+    private static int IndexOf(LibraryFunction function) => ((List<LibraryFunction>)Catalog.All).IndexOf(function);
+
+    private static string TypeName(Type type) => type == typeof(int) ? "int" : type.IsEnum ? type.Name : "double";
+
+    private bool IsInteger(Output output) => _function!.IsPattern || output.Name is "Integers" or "MinIdx" or "MaxIdx" or "SwingHigh" or "SwingLow" or "Trend" or "Squeeze";
+
+    private static string Format(double value) => Math.Abs(value) switch
+    {
+        >= 1000 => value.ToString("N0"),
+        >= 1 or 0 => value.ToString("0.####"),
+        _ => value.ToString("0.######"),
+    };
+
+    private bool TakesWholeBars => _function!.Inputs.Select(i => i.Variable).Intersect(["open", "high", "low", "close"]).Count() == 4;
+
+    private string InputDoc(string variable) => variable switch
+    {
+        "close" when !TakesWholeBars => "Closing prices, one per bar, oldest first.",
+        "benchmark" => "The second series to compare with. The example uses another instrument.",
+        "returns" => "The values to transform. The chart uses daily returns.",
+        "periods" => "The period to use at each bar. The example climbs from 5 to 29, then starts again.",
+        "volume" => "Traded volume, one value per bar.",
+        "open" when !TakesWholeBars => "Opening prices, one per bar, oldest first.",
+        "high" or "low" when !TakesWholeBars => "High and low prices, one per bar, oldest first.",
+        _ => "Open, high, low and close prices, one per bar, oldest first.",
+    };
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    protected override void Dispose(bool disposing)
+    {
+        Theme.ThemeChanged -= Refresh;
+        base.Dispose(disposing);
+    }
+}

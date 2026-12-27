@@ -7,6 +7,12 @@
     <ProjectReference Include="..\..\src\TechnicalAnalysis.Candles\TechnicalAnalysis.Candles.csproj" />
   </ItemGroup>
 
+  <!-- The reference site's catalogue, checked by DemoCatalogTests -->
+  <ItemGroup>
+    <Compile Include="..\..\Demo.BlazorWasm\Catalog.cs;..\..\Demo.BlazorWasm\Market.cs" LinkBase="Demo" />
+    <EmbeddedResource Include="..\..\Demo.BlazorWasm\functions.txt;..\..\Demo.BlazorWasm\specimens.txt" LogicalName="%(Filename)" />
+  </ItemGroup>
+
   <ItemGroup>
     <None Update="Golden\golden.json" CopyToOutputDirectory="PreserveNewest" LinkBase="." TargetPath="golden.json" />
   </ItemGroup>

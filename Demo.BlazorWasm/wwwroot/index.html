@@ -4,55 +4,58 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TaLibStandard — technical analysis for .NET</title>
-    <meta name="description" content="A C# port of TA-Lib: 159 indicator and candlestick entry points, generic math over double, float and decimal, no native dependencies." />
+    <title>TaLibStandard: technical analysis functions for .NET</title>
+    <meta name="description" content="Interactive reference for TaLibStandard, a C# port of TA-Lib: 98 indicators and 61 candlestick patterns, computed live." />
     <base href="/" />
 
-    <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#eef1f4" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-    <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link href="css/app.css" rel="stylesheet" />
-    <link href="Demo.BlazorWasm.styles.css" rel="stylesheet" />
-
-    <script>
-        // Set the theme before first paint so the page never flashes the wrong surface.
-        (function () {
-            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-        })();
-    </script>
+    <script src="_content/DaisyBlazor.Components/theme-init.js" data-themes="light dark"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lightweight-charts/5.4.0/lightweight-charts.standalone.production.js" integrity="sha512-zXpDIJZ/A1PDJKWoU9LByFL9w3/M6x9ybwKUWUP/pzo2DH2gXDpogeqwXfx+wMVAoI2FNMSq46bo4AqKT1Aa+w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 
 <body>
     <div id="app">
-        <div class="loading-container">
-            <div class="loading-content">
-                <h1 class="loading-title">TaLibStandard</h1>
-                <p class="loading-subtitle">Technical analysis for .NET</p>
-                <div class="loading-bar"><span></span></div>
-                <p class="loading-progress-text">Loading the runtime…</p>
-            </div>
+        <header class="topbar"><span class="wordmark">TaLibStandard</span></header>
+        <div class="boot" role="status">
+            <p>Loading the .NET runtime</p>
+            <progress class="boot-bar" aria-hidden="true"></progress>
         </div>
     </div>
 
-    <div id="blazor-error-ui">
-        Something went wrong.
-        <a href="." class="reload">Reload</a>
-        <span class="dismiss">✕</span>
+    <div id="blazor-error-ui" role="alert">
+        This page stopped working. <a href="." class="reload">Reload it</a>
     </div>
 
+    <script>
+        // Brings the current function into view in the menu, unless it already is.
+        window.showCurrent = () => {
+            const link = document.querySelector('.menu-panel .active');
+            const side = link?.closest('.drawer-side');
+            if (side) {
+                const at = link.getBoundingClientRect(), view = side.getBoundingClientRect();
+                if (at.top < view.top + 64 || at.bottom > view.bottom - 16) {
+                    side.scrollTop += at.top - view.top - view.height / 2;
+                }
+            }
+        };
+        // "/" moves to the filter, as on most documentation sites.
+        window.startMenu = id => {
+            document.addEventListener('keydown', e => {
+                if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.target.closest?.('input, select, textarea')) {
+                    e.preventDefault();
+                    document.getElementById(id)?.focus();
+                }
+            });
+        };
+    </script>
     <script src="_framework/blazor.webassembly.js"></script>
-    <script src="_content/MudBlazor/MudBlazor.min.js"></script>
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <script src="js/d3-charts.js"></script>
-    <script src="js/site.js"></script>
-    <script>navigator.serviceWorker.register('service-worker.js');</script>
+    <script>navigator.serviceWorker?.register('service-worker.js');</script>
 </body>
 
 </html>

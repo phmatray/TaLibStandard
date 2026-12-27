@@ -1,0 +1,54 @@
+@using System.Text.RegularExpressions
+@inject IJSRuntime Js
+
+<figure class="code @(Text.Contains('\n') ? null : "wrap")">
+    <figcaption>
+        <span>@Label</span>
+        <button type="button" class="code-copy" @onclick="CopyAsync"><span aria-live="polite">@_status</span></button>
+    </figcaption>
+    <pre tabindex="0" aria-label="@Label"><code>@foreach ((string text, string? kind) in Tokens()) {<span class="@kind">@text</span>}</code></pre>
+</figure>
+
+@code {
+    private string _status = "Copy";
+
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "C#";
+
+    private IEnumerable<(string Text, string? Kind)> Tokens()
+    {
+        int end = 0;
+        foreach (Match match in Lexer().Matches(Text))
+        {
+            if (match.Index > end)
+            {
+                yield return (Text[end..match.Index], null);
+            }
+
+            yield return (match.Value, "t-" + match.Groups.Values.Skip(1).First(g => g.Success).Name);
+            end = match.Index + match.Length;
+        }
+
+        yield return (Text[end..], null);
+    }
+
+    private async Task CopyAsync()
+    {
+        try
+        {
+            await Js.InvokeVoidAsync("navigator.clipboard.writeText", Text);
+            _status = "Copied";
+        }
+        catch (JSException)
+        {
+            _status = "Press Ctrl+C";
+        }
+
+        StateHasChanged();
+        await Task.Delay(1600);
+        _status = "Copy";
+    }
+
+    [GeneratedRegex("""(?<comment>//.*)|(?<string>\$?"[^"]*")|(?<keyword>\b(?:using|var|int|if|for|double)\b)|(?<number>\b\d+(?:\.\d+)?\b)|(?<arg>\b\w+(?=: ))""", RegexOptions.ExplicitCapture)]
+    private static partial Regex Lexer();
+}

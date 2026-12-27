@@ -5,6 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
     <GHPages>true</GHPages>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Styles/main.css -> wwwroot/css/app.css -->
+    <DaisyBlazorBuildCss>true</DaisyBlazorBuildCss>
     <!-- Enables IDE0005 (unnecessary usings) in the build; this is an app, so undocumented members are fine. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
@@ -13,12 +16,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="DaisyBlazor.Components" />
+    <PackageReference Include="Ducky.Blazor" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly"/>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all"/>
-    <PackageReference Include="MudBlazor" />
     <PackageReference Include="PublishSPAforGitHubPages.Build" />
   </ItemGroup>
-  
+
   <ItemGroup>
     <ServiceWorker Include="wwwroot/service-worker.js" PublishedContent="wwwroot/service-worker.published.js" />
   </ItemGroup>
@@ -28,5 +32,20 @@
     <ProjectReference Include="..\src\TechnicalAnalysis.Functions\TechnicalAnalysis.Functions.csproj" />
     <ProjectReference Include="..\src\TechnicalAnalysis.Candles\TechnicalAnalysis.Candles.csproj" />
   </ItemGroup>
+
+  <!-- Catalog.cs finds every function by reflection, so the trimmer must keep them all. -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="TechnicalAnalysis.Functions" />
+    <TrimmerRootAssembly Include="TechnicalAnalysis.Candles" />
+    <EmbeddedResource Include="functions.txt;specimens.txt" LogicalName="%(Filename)" />
+  </ItemGroup>
+
+  <!-- The pages' prose is the library's own XML documentation. -->
+  <Target Name="EmbedLibraryDocs" AfterTargets="ResolveProjectReferences" BeforeTargets="PrepareResourceNames">
+    <ItemGroup>
+      <_LibraryDoc Include="@(_ResolvedProjectReferencePaths->'%(RootDir)%(Directory)%(Filename).xml')" />
+      <EmbeddedResource Include="@(_LibraryDoc)" LogicalName="xmldoc:%(Filename)" WithCulture="false" Type="Non-Resx" Condition="Exists('%(FullPath)')" />
+    </ItemGroup>
+  </Target>
 
 </Project>
