@@ -205,9 +205,9 @@ values that `TAMath` gives on the whole series.
 using TechnicalAnalysis.Functions;
 
 var rsi = Live.Rsi(14);
-foreach (double close in history)
+foreach (double past in history)
 {
-    rsi.Update(close);
+    rsi.Update(past);
 }
 
 double forming = rsi.Peek(lastTrade);     // the bar still moves: nothing is kept
