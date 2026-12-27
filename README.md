@@ -19,7 +19,6 @@ A modern and robust C# Technical Analysis library based on the original open-sou
 [![GitHub last commit](https://img.shields.io/github/last-commit/phmatray/TaLibStandard)](https://github.com/phmatray/TaLibStandard/commits/master)
 [![CI/CD](https://github.com/phmatray/TaLibStandard/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/phmatray/TaLibStandard/actions/workflows/ci-cd.yml)
 [![codecov](https://codecov.io/gh/phmatray/TaLibStandard/branch/main/graph/badge.svg?token=041C4QKW6O)](https://app.codecov.io/gh/phmatray/TaLibStandard/tree/main)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/84e2475f22a04bc1bed551f081029e82)](https://app.codacy.com/gh/phmatray/TaLibStandard/dashboard)
 
 ---
 
@@ -266,9 +265,7 @@ methodology caveats.
 
 ## 📊 Code Quality
 
-We strive for the highest code quality in TaLibStandard, leveraging Codacy—an automated code analysis/quality tool. Codacy provides static analysis, cyclomatic complexity measures, duplication identification, and code unit test coverage changes for every commit and pull request.
-
-View our Codacy metrics [here](https://app.codacy.com/gh/phmatray/TaLibStandard).
+Every pull request builds with the .NET analyzers on and warnings as errors, runs the unit tests on Linux, Windows and macOS, and compares the packages with the last release for API breaks.
 
 ## ❓ Issues and Feature Requests
 
