@@ -22,6 +22,9 @@ double closed = rsi.Update(close);        // the bar is closed
 var stochastic = Live.Stoch();
 var (k, d) = stochastic.Update(new LiveBar(open, high, low, close));
 
+var slope = Live.Of(prices => prices.LinearRegSlope(14));
+double value = slope.Update(new LiveBar(open, high, low, close));
+
 var hammer = LiveCandle.Of(TACandle.CdlHammer);
 bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
 ```
@@ -30,7 +33,7 @@ bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
 * The value is `NaN` until there are enough bars, or 0 for a pattern.
 * Price indicators read a `double`, the others a `LiveBar`. Those with several outputs return a named tuple.
 * A number that is not finite throws an `ArgumentException`, and the indicator does not change.
-* No memory is allocated for a bar, except by `LiveCandle`, which calls the pattern on the last bars again. An indicator is not made for several threads at once, `Peek` included.
+* No memory is allocated for a bar, except by `Live.Of` and `LiveCandle`, which call the function on the last bars again. An indicator is not made for several threads at once, `Peek` included.
 * The values are those of `TAMath` with its default settings: `Live` does not read the unstable periods or
   `TACore.Globals.Compatibility`. The tests compare the two for each indicator, first bars included.
 
@@ -38,6 +41,13 @@ bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
 |-------|------------|
 | A price | `Sma`, `Ema`, `Dema`, `Tema`, `Wma`, `Max`, `Min`, `Mom`, `Roc`, `StdDev`, `Rsi`, `Macd`, `BollingerBands`, `StochRsi` |
 | A bar | `TrueRange`, `Atr`, `Natr`, `PlusDI`, `MinusDI`, `Dx`, `Adx`, `Stoch`, `StochF`, `WillR`, `Cci`, `Mfi`, `Obv`, `Ad`, `Vwap`, `Donchian`, `Kc`, `Supertrend`, and the 61 patterns with `LiveCandle.Of` |
+
+`Live.Of` follows an indicator of `Prices` that has no method of its own in `Live`, if it depends only on the last bars.
+These 71 do: `Ac`, `AccBands`, `Adr`, `Alma`, `Ao`, `Apo`, `Aroon`, `AroonOsc`, `AvgDev`, `AvgPrice`, `Bbw`, `Bop`, `Cg`, `Chop`, `ChopTr`, `Cmf`, `Cmou`, `Coppock`, `Cpr`, `Cti`, `Dpo`, `Emv`, `Er`, `Fosc`, `Hma`, `Ibs`, `Ichimoku`, `Imi`, `Kst`, `KstExt`, `Kurtosis`, `LinearReg`, `LinearRegAngle`, `LinearRegIntercept`, `LinearRegSlope`, `MaEnv`, `MacdExt`, `MarketFi`, `MedPrice`, `Median`, `MidPoint`, `MidPrice`, `MinMax`, `MovingAverage`, `PercentB`, `PercentRank`, `Percentile`, `Ppo`, `Psy`, `QStick`, `RocP`, `RocR`, `RocR100`, `RogersSatchell`, `Rvol`, `Sharpe`, `Si`, `Skew`, `Sortino`, `Sum`, `Trima`, `Tsf`, `TypPrice`, `Ulcer`, `UlcerRoll`, `UltOsc`, `Variance`, `Vhf`, `Vortex`, `Vwma`, `WclPrice`.
+
+It tries the indicator on made-up bars first, and throws an `ArgumentException` when the value depends on every bar since the
+first one, as for `Kama` or `Sar`. Create it once, not for each bar. A bar costs from 0.1 to 0.6 microseconds, as measured
+on an Apple Silicon Mac with the default options.
 
 An average with a memory, such as `Ema` or `Rsi`, depends on its first bar: give `Live` the same history as the
 calculation you compare it with.

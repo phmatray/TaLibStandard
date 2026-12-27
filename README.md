@@ -214,7 +214,8 @@ double latestRsi = rsi[^1];
 ### Real time (`Live`)
 
 For bars that arrive one at a time. Each of the 32 indicators keeps only what it needs between two bars, and gives the
-values that `TAMath` gives on the whole series. `LiveCandle` does the same for the 61 candlestick patterns.
+values that `TAMath` gives on the whole series. `Live.Of` follows 71 others, those that depend only on the last bars, and
+`LiveCandle` the 61 candlestick patterns.
 
 ```csharp
 using TechnicalAnalysis.Candles;
@@ -232,6 +233,9 @@ double closed = rsi.Update(close);        // the bar is closed
 
 var stochastic = Live.Stoch();
 var (k, d) = stochastic.Update(new LiveBar(open, high, low, close));
+
+var slope = Live.Of(prices => prices.LinearRegSlope(14));
+double value = slope.Update(new LiveBar(open, high, low, close));
 
 var hammer = LiveCandle.Of(TACandle.CdlHammer);
 bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
