@@ -1,5 +1,40 @@
 # Changelog
 
+## [3.1.0](https://github.com/phmatray/TaLibStandard/compare/v3.0.0...v3.1.0) (2026-12-27)
+
+
+### Added
+
+* add benchmarks, real-time and backtesting samples, and the v1.0 docs ([#104](https://github.com/phmatray/TaLibStandard/issues/104)) ([25f4818](https://github.com/phmatray/TaLibStandard/commit/25f481854fa8e7b44058ed2231df1783e37c33b3))
+* call every function without indexes, and align its output on the bars ([93e9394](https://github.com/phmatray/TaLibStandard/commit/93e93949012fcb941e26020e9d291f129f45368e))
+* **demo:** rebuild the demo site around what the library actually does ([#107](https://github.com/phmatray/TaLibStandard/issues/107)) ([cde1b54](https://github.com/phmatray/TaLibStandard/commit/cde1b5495aed04ee3c3868466881aeccfc9113ff))
+* prove the window extremes and the linear regressions with Probatum ([93e9394](https://github.com/phmatray/TaLibStandard/commit/93e93949012fcb941e26020e9d291f129f45368e))
+
+
+### Fixed
+
+* clear the analyzer warnings in src ([613d250](https://github.com/phmatray/TaLibStandard/commit/613d250a14dc1316ec320206011a56499f9cc05e))
+* clear the analyzer warnings in src ([21fad1f](https://github.com/phmatray/TaLibStandard/commit/21fad1fce7fbff26264304a9a8666da7903103ee))
+* correct ATR divergence, the EMA seed, and RSI on a flat series ([#105](https://github.com/phmatray/TaLibStandard/issues/105)) ([a047793](https://github.com/phmatray/TaLibStandard/commit/a047793cc3486866d33e82aa4397cbf363e28e0c))
+* correct the directional movement seeding off-by-one ([#111](https://github.com/phmatray/TaLibStandard/issues/111)) ([2bd5260](https://github.com/phmatray/TaLibStandard/commit/2bd5260f91265e971e0cd5f7c3fd27f04058c576))
+* match TA-Lib 0.8.4 on every ported function ([#132](https://github.com/phmatray/TaLibStandard/issues/132)) ([93e9394](https://github.com/phmatray/TaLibStandard/commit/93e93949012fcb941e26020e9d291f129f45368e))
+* unbreak the Debug build of the Blazor demo ([#106](https://github.com/phmatray/TaLibStandard/issues/106)) ([edc636b](https://github.com/phmatray/TaLibStandard/commit/edc636b25b70122685a32ee29689ae6bfd7bce7c))
+
+
+### Changed
+
+* publish to NuGet via Trusted Publishing, not a long-lived key ([#100](https://github.com/phmatray/TaLibStandard/issues/100)) ([e154280](https://github.com/phmatray/TaLibStandard/commit/e1542808b8e69b077966cbbe3c57cb08e2b48ca2))
+* trigger on pull requests to the actual default branch ([#101](https://github.com/phmatray/TaLibStandard/issues/101)) ([d898101](https://github.com/phmatray/TaLibStandard/commit/d898101fce2e7e98c361674e3bb3c9b4a5ec36d0))
+
+
+### Documentation
+
+* add CI/CD workflow badge to README ([#66](https://github.com/phmatray/TaLibStandard/issues/66)) ([ec5e704](https://github.com/phmatray/TaLibStandard/commit/ec5e704284dd6bd33b1cf04602a930aab11a888a))
+* add COMMERCIAL.md with enterprise pricing tiers and licensing strategy ([87572ee](https://github.com/phmatray/TaLibStandard/commit/87572eeec6286c7c189da04352a01b46492a97bd))
+* add Tech Stack section derived from project manifests ([1ca267e](https://github.com/phmatray/TaLibStandard/commit/1ca267e9e06b2d31c916e90356cef2f43a713907))
+* add Usage section ([a5b2745](https://github.com/phmatray/TaLibStandard/commit/a5b2745694e67bdcc643d4286e66292e9b88fb26))
+* use the project's social preview card as the README banner ([#117](https://github.com/phmatray/TaLibStandard/issues/117)) ([f4aa1fb](https://github.com/phmatray/TaLibStandard/commit/f4aa1fbe432e49073fa0517ce02a90b3f8e70fc7))
+
 ## [3.0.0](https://github.com/phmatray/TaLibStandard/compare/v2.0.0...v3.0.0) (2026-01-03)
 
 **Breaking Changes:**
