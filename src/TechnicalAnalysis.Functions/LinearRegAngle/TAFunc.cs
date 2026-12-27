@@ -4,8 +4,6 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
-using TechnicalAnalysis.Proved;
-
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -77,11 +75,10 @@ public static partial class TAFunc
             return Success;
         }
 
-        for (int today = startIdx; today <= endIdx; today++)
+        RegressionLines.Fill(inReal, startIdx, endIdx, optInTimePeriod, null, outReal);
+        for (int i = 0; i <= endIdx - startIdx; i++)
         {
-            LinearRegression.Sums(inReal, today, optInTimePeriod, out double sumY, out double sumXY);
-            double slope = LinearRegression.Slope(sumY, sumXY, optInTimePeriod);
-            outReal[today - startIdx] = Math.Atan(slope) * (180.0 / Math.PI);
+            outReal[i] = Math.Atan(outReal[i]) * (180.0 / Math.PI);
         }
 
         outBegIdx = startIdx;

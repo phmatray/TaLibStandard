@@ -165,45 +165,34 @@ public static partial class TAFunc
         int first = startIdx - signalLookback;
         double slow = EmaAt(inReal0, first, slowPeriod, slowK);
         double fast = EmaAt(inReal0, first, fastPeriod, fastK);
-        double signalK = 2.0 / (optInSignalPeriod2 + 1);
         double slowBeta = 1.0 - slowK;
         double fastBeta = 1.0 - fastK;
-        double signalBeta = 1.0 - signalK;
 
         double macd = fast - slow;
-        double signal = macd;
-        int seedBars = TACore.Globals.Compatibility == Compatibility.Default ? optInSignalPeriod2 : 1;
+        EmaStage signal = new(optInSignalPeriod2);
+        signal.Add(macd);
         for (int today = first + 1; today <= startIdx; today++)
         {
             fast = Math.FusedMultiplyAdd(fastBeta, fast, fastK * inReal0[today]);
             slow = Math.FusedMultiplyAdd(slowBeta, slow, slowK * inReal0[today]);
             macd = fast - slow;
-            int bars = today - first + 1;
-            if (bars > seedBars)
-            {
-                signal = Math.FusedMultiplyAdd(signalBeta, signal, signalK * macd);
-            }
-            else
-            {
-                signal += macd;
-                signal = bars == seedBars ? signal / seedBars : signal;
-            }
+            signal.Add(macd);
         }
 
         outMACD0[0] = macd;
-        outMACDSignal1[0] = signal;
-        outMACDHist2[0] = macd - signal;
+        outMACDSignal1[0] = signal.Value;
+        outMACDHist2[0] = macd - signal.Value;
         for (int today = startIdx + 1; today <= endIdx; today++)
         {
             double value = inReal0[today];
             fast = Math.FusedMultiplyAdd(fastBeta, fast, fastK * value);
             slow = Math.FusedMultiplyAdd(slowBeta, slow, slowK * value);
             macd = fast - slow;
-            signal = Math.FusedMultiplyAdd(signalBeta, signal, signalK * macd);
+            signal.Add(macd);
             int outIdx = today - startIdx;
             outMACD0[outIdx] = macd;
-            outMACDSignal1[outIdx] = signal;
-            outMACDHist2[outIdx] = macd - signal;
+            outMACDSignal1[outIdx] = signal.Value;
+            outMACDHist2[outIdx] = macd - signal.Value;
         }
 
         outBegIdx = startIdx;
@@ -240,6 +229,21 @@ public static partial class TAFunc
             (optInSlowPeriod1, optInFastPeriod0) = (optInFastPeriod0, optInSlowPeriod1);
         }
             
+        if (optInMethod2 == MAType.Ema)
+        {
+            // The fast average starts as early as it can, not with the slow one.
+            int fastStart = Math.Max(startIdx, EmaLookbackOf(optInFastPeriod0));
+            startIdx = Math.Max(startIdx, EmaLookbackOf(optInSlowPeriod1));
+            outBegIdx = startIdx <= endIdx ? startIdx : 0;
+            outNbElement = Math.Max(endIdx - startIdx + 1, 0);
+            if (startIdx <= endIdx)
+            {
+                DifferenceOfEmas(fastStart, startIdx, endIdx, inReal0, optInFastPeriod0, optInSlowPeriod1, outReal0, doPercentageOutput != 0);
+            }
+
+            return Success;
+        }
+
         RetCode retCode = MovingAverage(startIdx, endIdx, inReal0, optInFastPeriod0, optInMethod2, ref outBegIdx2, ref outNbElement2, ref tempBuffer);
             
         if (retCode == Success)
@@ -287,6 +291,29 @@ public static partial class TAFunc
         }
             
         return retCode;
+    }
+
+    // The usual case of Apo and Ppo, in one pass.
+    private static void DifferenceOfEmas(int fastStart, int startIdx, int endIdx, double[] values, int fastPeriod, int slowPeriod, double[] output, bool percentage)
+    {
+        double fastK = 2.0 / (fastPeriod + 1);
+        double slowK = 2.0 / (slowPeriod + 1);
+        double fastBeta = 1.0 - fastK;
+        double slowBeta = 1.0 - slowK;
+        double slow = EmaAt(values, startIdx, slowPeriod, slowK);
+        double fast = EmaAt(values, fastStart, fastPeriod, fastK);
+        for (int today = fastStart + 1; today <= startIdx; today++)
+        {
+            fast = Math.FusedMultiplyAdd(fastBeta, fast, fastK * values[today]);
+        }
+
+        output[0] = percentage ? (fast - slow) / slow * 100.0 : fast - slow;
+        for (int today = startIdx + 1; today <= endIdx; today++)
+        {
+            fast = Math.FusedMultiplyAdd(fastBeta, fast, fastK * values[today]);
+            slow = Math.FusedMultiplyAdd(slowBeta, slow, slowK * values[today]);
+            output[today - startIdx] = percentage ? (fast - slow) / slow * 100.0 : fast - slow;
+        }
     }
         
     /// <summary>

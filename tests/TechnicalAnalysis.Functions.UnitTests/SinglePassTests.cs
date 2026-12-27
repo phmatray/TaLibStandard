@@ -51,4 +51,32 @@ public class SinglePassTests
             actual.Real[i].ShouldBe(expected, expected * 1e-6);
         }
     }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(14)]
+    [InlineData(51)]
+    public void LinearRegressions_FourWindowsAtATime_MatchTheProvedOneToTheLastBit(int period)
+    {
+        Random random = new(1);
+        double[] values = [.. Enumerable.Range(0, 300).Select(_ => 100 * random.NextDouble())];
+        double[][] together =
+        [
+            TAMath.LinearReg(values, period).Real, TAMath.LinearRegSlope(values, period).Real,
+            TAMath.LinearRegIntercept(values, period).Real, TAMath.LinearRegAngle(values, period).Real, TAMath.Tsf(values, period).Real
+        ];
+
+        for (int bar = period - 1; bar < values.Length; bar++)
+        {
+            // A single bar goes through the proved sums.
+            double[] alone =
+            [
+                TAMath.LinearReg(bar, bar, values, period).Real[0], TAMath.LinearRegSlope(bar, bar, values, period).Real[0],
+                TAMath.LinearRegIntercept(bar, bar, values, period).Real[0], TAMath.LinearRegAngle(bar, bar, values, period).Real[0],
+                TAMath.Tsf(bar, bar, values, period).Real[0]
+            ];
+
+            together.Select(results => results[bar - period + 1]).ShouldBe(alone);
+        }
+    }
 }

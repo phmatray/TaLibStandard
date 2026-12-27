@@ -98,21 +98,31 @@ public static partial class TAFunc
         double[] low = inLow;
         double[] close = inClose;
         double[] output = outReal;
-        BuyingPressure shortSum = BuyingPressure.Before(high, low, close, startIdx, shortPeriod);
-        BuyingPressure middleSum = BuyingPressure.Before(high, low, close, startIdx, middlePeriod);
-        BuyingPressure longSum = BuyingPressure.Before(high, low, close, startIdx, longPeriod);
+        (double shortPressure, double shortRange) = PressureBefore(high, low, close, startIdx, shortPeriod);
+        (double middlePressure, double middleRange) = PressureBefore(high, low, close, startIdx, middlePeriod);
+        (double longPressure, double longRange) = PressureBefore(high, low, close, startIdx, longPeriod);
         for (int today = startIdx; today <= endIdx; today++)
         {
-            BuyingPressure added = BuyingPressure.At(high, low, close, today);
-            shortSum += added;
-            middleSum += added;
-            longSum += added;
-            double value = (4.0 * shortSum.Share) + (2.0 * middleSum.Share) + longSum.Share;
+            double pressure = PressureAt(low, close, today);
+            double range = TrueRangeAt(high, low, close, today);
+            shortPressure += pressure;
+            shortRange += range;
+            middlePressure += pressure;
+            middleRange += range;
+            longPressure += pressure;
+            longRange += range;
+            double value = (4.0 * SafeDiv(shortPressure, shortRange)) + (2.0 * SafeDiv(middlePressure, middleRange)) + SafeDiv(longPressure, longRange);
 
             // Before the output is written: it may be one of the inputs.
-            shortSum -= BuyingPressure.At(high, low, close, today - shortPeriod + 1);
-            middleSum -= BuyingPressure.At(high, low, close, today - middlePeriod + 1);
-            longSum -= BuyingPressure.At(high, low, close, today - longPeriod + 1);
+            int leaving = today - shortPeriod + 1;
+            shortPressure -= PressureAt(low, close, leaving);
+            shortRange -= TrueRangeAt(high, low, close, leaving);
+            leaving = today - middlePeriod + 1;
+            middlePressure -= PressureAt(low, close, leaving);
+            middleRange -= TrueRangeAt(high, low, close, leaving);
+            leaving = today - longPeriod + 1;
+            longPressure -= PressureAt(low, close, leaving);
+            longRange -= TrueRangeAt(high, low, close, leaving);
             output[today - startIdx] = 100.0 * (value / 7.0);
         }
 
@@ -144,27 +154,20 @@ public static partial class TAFunc
         return SmaLookback(maxPeriod) + 1;
     }
 
-    // How far each close rose above the true low, against the true range, over some bars.
-    private readonly record struct BuyingPressure(double Pressure, double Range)
+    // How far the close rose above the true low.
+    private static double PressureAt(double[] low, double[] close, int bar)
+        => close[bar] + TaLibCore.MaxGt(-low[bar], -close[bar - 1]);
+
+    private static (double Pressure, double Range) PressureBefore(double[] high, double[] low, double[] close, int bar, int period)
     {
-        public double Share => SafeDiv(Pressure, Range);
-
-        public static BuyingPressure At(double[] high, double[] low, double[] close, int bar)
-            => new(close[bar] + TaLibCore.MaxGt(-low[bar], -close[bar - 1]), TrueRangeAt(high, low, close, bar));
-
-        public static BuyingPressure Before(double[] high, double[] low, double[] close, int bar, int period)
+        double pressure = 0.0;
+        double range = 0.0;
+        for (int i = bar - period + 1; i < bar; i++)
         {
-            BuyingPressure sum = default;
-            for (int i = bar - period + 1; i < bar; i++)
-            {
-                sum += At(high, low, close, i);
-            }
-
-            return sum;
+            pressure += PressureAt(low, close, i);
+            range += TrueRangeAt(high, low, close, i);
         }
 
-        public static BuyingPressure operator +(BuyingPressure a, BuyingPressure b) => new(a.Pressure + b.Pressure, a.Range + b.Range);
-
-        public static BuyingPressure operator -(BuyingPressure a, BuyingPressure b) => new(a.Pressure - b.Pressure, a.Range - b.Range);
+        return (pressure, range);
     }
 }
