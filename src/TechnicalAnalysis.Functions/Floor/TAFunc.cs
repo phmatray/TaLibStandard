@@ -45,14 +45,19 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        return MathHelper.ApplyMathFunction(
-            startIdx,
-            endIdx,
-            inReal,
-            ref outBegIdx,
-            ref outNBElement,
-            ref outReal,
-            Math.Floor);
+        RetCode validation = ValidationHelper.ValidateAll(
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, outReal)
+        );
+        if (validation != Success)
+        {
+            return validation;
+        }
+
+        Elementwise.Fill(new Elementwise.Floor(inReal), startIdx, endIdx, outReal);
+        outNBElement = endIdx - startIdx + 1;
+        outBegIdx = startIdx;
+        return Success;
     }
 
     /// <summary>

@@ -48,16 +48,8 @@ public static partial class TAFunc
             return validation;
         }
 
-        int i = startIdx;
-        int outIdx = 0;
-        while (i <= endIdx)
-        {
-            outReal[outIdx] = inReal0[i] - inReal1[i];
-            i++;
-            outIdx++;
-        }
-
-        outNBElement = outIdx;
+        Elementwise.Fill(new Elementwise.Sub(inReal0, inReal1), startIdx, endIdx, outReal);
+        outNBElement = endIdx - startIdx + 1;
         outBegIdx = startIdx;
         return Success;
     }

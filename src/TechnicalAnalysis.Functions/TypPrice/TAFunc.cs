@@ -61,14 +61,8 @@ public static partial class TAFunc
             return validation;
         }
 
-        int outIdx = 0;
-        for (int i = startIdx; i <= endIdx; i++)
-        {
-            outReal[outIdx] = (inHigh[i] + inLow[i] + inClose[i]) / 3.0;
-            outIdx++;
-        }
-
-        outNBElement = outIdx;
+        Elementwise.Fill(new Elementwise.TypPrice(inHigh, inLow, inClose), startIdx, endIdx, outReal);
+        outNBElement = endIdx - startIdx + 1;
         outBegIdx = startIdx;
         return Success;
     }

@@ -61,23 +61,8 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int inIdx = startIdx;
-        int trailingIdx = startIdx - optInTimePeriod;
-        while (true)
-        {
-            if (inIdx > endIdx)
-            {
-                break;
-            }
-
-            outReal[outIdx] = inReal[inIdx] - inReal[trailingIdx];
-            outIdx++;
-            trailingIdx++;
-            inIdx++;
-        }
-
-        outNBElement = outIdx;
+        Elementwise.Fill(new Elementwise.Mom(inReal, optInTimePeriod), startIdx, endIdx, outReal);
+        outNBElement = endIdx - startIdx + 1;
         outBegIdx = startIdx;
         return Success;
     }
