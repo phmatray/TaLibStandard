@@ -40,6 +40,12 @@ public static partial class TAFunc
     private static bool IsZero(double v) => Math.Abs(v) < ZeroEpsilon;
     private static double SafeDiv(double num, double den) => IsZero(den) ? 0.0 : num / den;
 
+    // As in TA-Lib: exactly 100 at the edge of the range, and a flat range is judged against its own prices.
+    private static double PercentOfRange(double distance, double lowest, double highest)
+        => Math.Abs(highest - lowest) <= ZeroEpsilon * (Math.Abs(highest) + Math.Abs(lowest))
+            ? 0.0
+            : distance / (highest - lowest) * 100.0;
+
     /// <summary>
     /// Internal implementation of Exponential Moving Average calculation.
     /// </summary>

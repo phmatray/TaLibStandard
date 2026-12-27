@@ -85,7 +85,6 @@ public static partial class TAFunc
         int lowestIdx = highestIdx;
         double lowest = 0.0;
         double highest = lowest;
-        double diff = highest;
         
         while (today <= endIdx)
         {
@@ -105,13 +104,11 @@ public static partial class TAFunc
                     }
                     i++;
                 }
-                diff = (highest - lowest) / -100.0;
             }
             else if (tmp <= lowest)
             {
                 lowestIdx = today;
                 lowest = tmp;
-                diff = (highest - lowest) / -100.0;
             }
 
             tmp = inHigh[today];
@@ -130,25 +127,15 @@ public static partial class TAFunc
                     }
                     i++;
                 }
-                diff = (highest - lowest) / -100.0;
             }
             else if (tmp >= highest)
             {
                 highestIdx = today;
                 highest = tmp;
-                diff = (highest - lowest) / -100.0;
             }
 
-            if (diff != 0.0)
-            {
-                outReal[outIdx] = (highest - inClose[today]) / diff;
-                outIdx++;
-            }
-            else
-            {
-                outReal[outIdx] = 0.0;
-                outIdx++;
-            }
+            outReal[outIdx] = -PercentOfRange(highest - inClose[today], lowest, highest);
+            outIdx++;
 
             trailingIdx++;
             today++;
