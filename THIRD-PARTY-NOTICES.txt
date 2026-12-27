@@ -1,5 +1,6 @@
-The calculations in TaLibCore.cs (see src/TechnicalAnalysis.Functions/TaLib) come from TA-Lib 0.8.4,
-https://ta-lib.org, under this license:
+TaLibStandard is a C# port of TA-Lib, https://ta-lib.org. The calculations in TaLibCore.cs (see
+src/TechnicalAnalysis.Functions/TaLib) are those of TA-Lib 0.8.4; the other functions and the candlestick patterns are
+rewritten from it. TA-Lib is under this license:
 
 Copyright (c) 1999-2026, Mario Fortier
 
