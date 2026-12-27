@@ -4,7 +4,6 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
-using TechnicalAnalysis.Functions.TaLib;
 using TechnicalAnalysis.Proved;
 
 namespace TechnicalAnalysis.Functions;
@@ -13,65 +12,33 @@ namespace TechnicalAnalysis.Functions;
 internal static class WindowExtremes
 {
     public static void Highest(double[] values, int startIdx, int endIdx, int period, double[] output)
-        => Fill(values, startIdx, endIdx, period, output, 1.0);
+        => Fill(values, startIdx, endIdx, period, output, highest: true);
 
     public static void Lowest(double[] values, int startIdx, int endIdx, int period, double[] output)
-        => Fill(values, startIdx, endIdx, period, output, -1.0);
+        => Fill(values, startIdx, endIdx, period, output, highest: false);
 
-    // van Herk's algorithm: a window covers the end of one block of bars and the start of the next, so two running
-    // extremes are enough, whatever the period and without a branch. Same values as the proved Extreme.
-    // The output may be the input: only bars that no later window contains are overwritten.
-    private static void Fill(double[] values, int startIdx, int endIdx, int period, double[] output, double sign)
+    // Both ways are proved. What a comparison with NaN gives depends on the order of the comparisons, so a series that
+    // holds one takes the way of the functions that return the bar.
+    private static void Fill(double[] values, int startIdx, int endIdx, int period, double[] output, bool highest)
     {
-        int offset = startIdx - period + 1;
-        if (HasNaN(values, offset, endIdx))
+        int first = startIdx - period + 1;
+        double[] series = ReferenceEquals(values, output) ? [.. values] : values;
+        if (!WindowExtreme.HasNoNaN(series, first, endIdx))
         {
-            FillWithNaN(values, startIdx, endIdx, period, output, sign);
-            return;
-        }
-
-        double[] fromBar = new double[period];
-        for (int block = offset; block + period - 1 <= endIdx; block += period)
-        {
-            double extreme = double.NegativeInfinity;
-            for (int i = period - 1; i >= 0; i--)
+            int bar = -1;
+            for (int today = startIdx; today <= endIdx; today++, first++)
             {
-                extreme = TaLibCore.MaxGt(sign * values[block + i], extreme);
-                fromBar[i] = extreme;
-            }
-
-            output[block - offset] = sign * extreme;
-            int next = block + period;
-            int count = Math.Min(period - 1, endIdx - next + 1);
-            extreme = double.NegativeInfinity;
-            for (int i = 0; i < count; i++)
-            {
-                extreme = TaLibCore.MaxGt(sign * values[next + i], extreme);
-                output[block + i + 1 - offset] = sign * TaLibCore.MaxGt(extreme, fromBar[i + 1]);
+                bar = highest ? Extreme.Highest(series, first, today, bar) : Extreme.Lowest(series, first, today, bar);
+                output[today - startIdx] = series[bar];
             }
         }
-    }
-
-    private static bool HasNaN(double[] values, int first, int last)
-    {
-        bool found = false;
-        for (int i = first; i <= last; i++)
+        else if (highest)
         {
-            found |= double.IsNaN(values[i]);
+            WindowExtreme.Highest(series, first, endIdx, period, output);
         }
-
-        return found;
-    }
-
-    // What a comparison with NaN gives depends on the order of the comparisons: here, the proved one.
-    private static void FillWithNaN(double[] values, int startIdx, int endIdx, int period, double[] output, double sign)
-    {
-        int bar = -1;
-        for (int today = startIdx; today <= endIdx; today++)
+        else
         {
-            int first = today - period + 1;
-            bar = sign > 0 ? Extreme.Highest(values, first, today, bar) : Extreme.Lowest(values, first, today, bar);
-            output[today - startIdx] = values[bar];
+            WindowExtreme.Lowest(series, first, endIdx, period, output);
         }
     }
 }

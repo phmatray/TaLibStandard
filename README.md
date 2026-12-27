@@ -116,8 +116,8 @@ A wrong indicator looks like a right one, so the numbers are guarded in four way
 
 | Guard | What it establishes | Where it applies |
 |---|---|---|
-| **Proof** | For every input, not only the tested ones: no index out of range, the loops end, and the result is the one the contract defines, from the bars of its window only | The core of `MaxIndex`, `MinIndex` and `MinMaxIndex` |
-| **Match with a proof** | A faster version gives, to the last bit, what the proved one gives. By tests, so on the tested inputs only | `Max`, `Min`, `MinMax`, `LinearReg`, `LinearRegSlope`, `LinearRegAngle`, `LinearRegIntercept` and `Tsf` |
+| **Proof** | For every input, not only the tested ones: no index out of range, the loops end, and the result is the one the contract defines, from the bars of its window only | The core of `Max`, `Min`, `MinMax`, `MaxIndex`, `MinIndex` and `MinMaxIndex` |
+| **Match with a proof** | A faster version gives, to the last bit, what the proved one gives. By tests, so on the tested inputs only | `LinearReg`, `LinearRegSlope`, `LinearRegAngle`, `LinearRegIntercept` and `Tsf` |
 | **Reference** | The values of TA-Lib 0.8.4, on four markets chosen for the hard cases (flat, tiny and gridded prices, rare patterns), and with every type of moving average | All 250 functions but `ZigZag`, which here follows another algorithm |
 | **No look-ahead** | A value does not change when later bars arrive | The same functions, on the same markets |
 
