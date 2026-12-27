@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2023 Philippe Matray. All rights reserved.
+// Copyright (c) 2023 Philippe Matray. All rights reserved.
 // This file is part of TaLibStandard.
 // TaLibStandard is licensed under the MIT License.
 // See the LICENSE file in the project root for the full license text.
@@ -45,7 +45,17 @@ public abstract record IndicatorResult
     /// <param name="output">An output of this result, such as <c>Real</c>.</param>
     /// <returns>A new array, with <see cref="double.NaN"/> for each bar that has no value.</returns>
     /// <exception cref="ArgumentException">The array is too short to be an output of this result.</exception>
-    public double[] Align(double[] output)
+    public double[] Align(double[] output) => Align(output, double.NaN);
+
+    /// <summary>
+    /// Places an output of this result on the bars of the input: the value of bar <c>i</c> is at index <c>i</c>.
+    /// </summary>
+    /// <param name="output">An output of this result, such as <c>Integers</c>.</param>
+    /// <returns>A new array, with 0 for each bar that has no value.</returns>
+    /// <exception cref="ArgumentException">The array is too short to be an output of this result.</exception>
+    public int[] Align(int[] output) => Align(output, 0);
+
+    private T[] Align<T>(T[] output, T missing)
     {
         ArgumentNullException.ThrowIfNull(output);
         if (output.Length < NBElement)
@@ -53,8 +63,8 @@ public abstract record IndicatorResult
             throw new ArgumentException("The array is not an output of this result.", nameof(output));
         }
 
-        double[] aligned = new double[Math.Max(output.Length, BegIdx + NBElement)];
-        Array.Fill(aligned, double.NaN);
+        T[] aligned = new T[Math.Max(output.Length, BegIdx + NBElement)];
+        Array.Fill(aligned, missing);
         Array.Copy(output, 0, aligned, BegIdx, NBElement);
         return aligned;
     }

@@ -80,12 +80,23 @@
   - **[BegIdx](IndicatorResult.BegIdx.md 'TechnicalAnalysis\.Common\.IndicatorResult\.BegIdx')** `Property` Gets the beginning index of the calculated output series\.
   - **[NBElement](IndicatorResult.NBElement.md 'TechnicalAnalysis\.Common\.IndicatorResult\.NBElement')** `Property` Gets the number of elements in the calculated output series\.
   - **[RetCode](IndicatorResult.RetCode.md 'TechnicalAnalysis\.Common\.IndicatorResult\.RetCode')** `Property` Gets the return code indicating the status of the indicator calculation\.
-  - **[Align\(double\[\]\)](IndicatorResult.Align(double[]).md 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(double\[\]\)')** `Method` Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\.
+  - **[Align\(double\[\]\)](IndicatorResult.Align.md#TechnicalAnalysis.Common.IndicatorResult.Align(double[]) 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(double\[\]\)')** `Method` Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\.
+  - **[Align\(int\[\]\)](IndicatorResult.Align.md#TechnicalAnalysis.Common.IndicatorResult.Align(int[]) 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(int\[\]\)')** `Method` Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\.
 - **[MathHelper](MathHelper.md 'TechnicalAnalysis\.Common\.MathHelper')** `Class` Provides helper methods for mathematical function indicators\.
   - **[ApplyMathFunction\(int, int, double\[\], int, int, double\[\], Func&lt;double,double&gt;\)](MathHelper.ApplyMathFunction(int,int,double[],int,int,double[],Func_double,double_).md 'TechnicalAnalysis\.Common\.MathHelper\.ApplyMathFunction\(int, int, double\[\], int, int, double\[\], System\.Func\<double,double\>\)')** `Method` Applies a mathematical function element\-wise to an input array\.
 - **[MoneyFlow](MoneyFlow.md 'TechnicalAnalysis\.Common\.MoneyFlow')** `Class`
   - **[Negative](MoneyFlow.Negative.md 'TechnicalAnalysis\.Common\.MoneyFlow\.Negative')** `Property`
   - **[Positive](MoneyFlow.Positive.md 'TechnicalAnalysis\.Common\.MoneyFlow\.Positive')** `Property`
+- **[Prices](Prices.md 'TechnicalAnalysis\.Common\.Prices')** `Class` The bars of a market, oldest first: the input of every function that is called as `prices.Rsi(14)`\.
+  - **[Prices\(double\[\]\)](Prices.Prices.md#TechnicalAnalysis.Common.Prices.Prices(double[]) 'TechnicalAnalysis\.Common\.Prices\.Prices\(double\[\]\)')** `Constructor` Bars of which only one price is known\. A function that needs another one throws\.
+  - **[Prices\(double\[\], double\[\], double\[\], double\[\], double\[\]\)](Prices.Prices.md#TechnicalAnalysis.Common.Prices.Prices(double[],double[],double[],double[],double[]) 'TechnicalAnalysis\.Common\.Prices\.Prices\(double\[\], double\[\], double\[\], double\[\], double\[\]\)')** `Constructor` Bars with their four prices\. The arrays are not copied\.
+  - **[Close](Prices.Close.md 'TechnicalAnalysis\.Common\.Prices\.Close')** `Property` Gets the last price of each bar\.
+  - **[Count](Prices.Count.md 'TechnicalAnalysis\.Common\.Prices\.Count')** `Property` Gets the number of bars\.
+  - **[High](Prices.High.md 'TechnicalAnalysis\.Common\.Prices\.High')** `Property` Gets the highest price of each bar\.
+  - **[Low](Prices.Low.md 'TechnicalAnalysis\.Common\.Prices\.Low')** `Property` Gets the lowest price of each bar\.
+  - **[Open](Prices.Open.md 'TechnicalAnalysis\.Common\.Prices\.Open')** `Property` Gets the first price of each bar\.
+  - **[Volume](Prices.Volume.md 'TechnicalAnalysis\.Common\.Prices\.Volume')** `Property` Gets the volume of each bar\.
+  - **[From&lt;T&gt;\(IEnumerable&lt;T&gt;, Func&lt;T,decimal&gt;, Func&lt;T,decimal&gt;, Func&lt;T,decimal&gt;, Func&lt;T,decimal&gt;, Func&lt;T,decimal&gt;\)](Prices.From_T_(IEnumerable_T_,Func_T,decimal_,Func_T,decimal_,Func_T,decimal_,Func_T,decimal_,Func_T,decimal_).md 'TechnicalAnalysis\.Common\.Prices\.From\<T\>\(System\.Collections\.Generic\.IEnumerable\<T\>, System\.Func\<T,decimal\>, System\.Func\<T,decimal\>, System\.Func\<T,decimal\>, System\.Func\<T,decimal\>, System\.Func\<T,decimal\>\)')** `Method` Reads the bars from your own type\.
 - **[SingleOutputResult](SingleOutputResult.md 'TechnicalAnalysis\.Common\.SingleOutputResult')** `Class` Base class for indicator results that produce a single output array\.
   - **[SingleOutputResult\(RetCode, int, int, double\[\]\)](SingleOutputResult.SingleOutputResult(RetCode,int,int,double[]).md 'TechnicalAnalysis\.Common\.SingleOutputResult\.SingleOutputResult\(TechnicalAnalysis\.Common\.RetCode, int, int, double\[\]\)')** `Constructor` Initializes a new instance of the [SingleOutputResult](SingleOutputResult.md 'TechnicalAnalysis\.Common\.SingleOutputResult') class\.
   - **[Real](SingleOutputResult.Real.md 'TechnicalAnalysis\.Common\.SingleOutputResult\.Real')** `Property` Gets the array of calculated indicator values\.

@@ -1,6 +1,6 @@
 # Getting started with TaLibStandard
 
-TaLibStandard is a C# 14 / .NET 10 and 11 port of TA-Lib. It ships 98 technical indicators and 61
+TaLibStandard is a C# 14 / .NET 10 and 11 port of TA-Lib. It ships 189 technical indicators and 61
 candlestick patterns as pure, allocation-light static methods with no native dependency.
 
 This guide covers installation, the one concept you must understand before you trust a single
@@ -28,7 +28,7 @@ dotnet add package Atypical.TechnicalAnalysis
 If you only need indicators, or only need candlestick patterns, reference just what you use:
 
 ```bash
-dotnet add package Atypical.TechnicalAnalysis.Functions   # TAMath / TAFunc - 98 indicators
+dotnet add package Atypical.TechnicalAnalysis.Functions   # TAMath / TAFunc - 189 indicators
 dotnet add package Atypical.TechnicalAnalysis.Candles     # TACandle        - 61 patterns
 ```
 
@@ -65,6 +65,32 @@ or later at minimum.
 ---
 
 ## 2. Your first indicator in five lines
+
+### With `Prices`: one value for each bar
+
+```csharp
+using TechnicalAnalysis.Common;
+using TechnicalAnalysis.Functions;
+
+Prices prices = new([10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
+double[] sma = prices.Sma(5);
+Console.WriteLine(string.Join(", ", sma));
+```
+
+Real output:
+
+```text
+NaN, NaN, NaN, NaN, 12, 13, 14, 15, 16, 17
+```
+
+`sma[i]` belongs to bar `i`, and a bar without a value holds `NaN`. A parameter that is not valid throws an
+`ArgumentException`. Give `Prices` the four prices, and the volume, for the functions that need them; `Prices.From` reads
+them from your own type. All the functions on prices are there, except the plain mathematical ones (`Add`, `Sqrt`...),
+the positions (`MaxIndex`, `MinIndex`, `MinMaxIndex`) and `MovingAverageVariablePeriod`.
+
+### With arrays
+
+`TAMath` gives the raw output of TA-Lib, without the copy that `Prices` makes. The rest of this guide is about it.
 
 ```csharp
 using TechnicalAnalysis.Functions;
@@ -358,7 +384,7 @@ All output arrays of one result share the **same** `BegIdx` and `NBElement`. You
 
 A few results are `int[]` rather than `double[]`: `MaxIndexResult.Integers`, `MinIndexResult.Integers`,
 `HtTrendModeResult.Integers`, and `MinMaxIndexResult.MinIdx` / `.MaxIdx`. See the
-[indicator reference](../indicators/README.md) for the exact output property names of all 159 entry
+[indicator reference](../indicators/README.md) for the exact output property names of all 250 entry
 points.
 
 ---
@@ -647,7 +673,7 @@ Every ported function is now compared with TA-Lib 0.8.4 in the tests
 
 ## 11. Where to go next
 
-- [Complete indicator reference](../indicators/README.md) — all 159 entry points with signatures,
+- [Complete indicator reference](../indicators/README.md) — all 250 entry points with signatures,
   parameters, defaults, outputs and links to the generated API pages.
 - [TradingView integration](tradingview-integration.md) — Pine Script mapping, parity caveats,
   serving series to a chart, consuming webhook alerts.

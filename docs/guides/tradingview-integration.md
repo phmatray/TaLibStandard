@@ -759,6 +759,6 @@ synthetic data and run fully offline:
 ## See also
 
 - [Getting started](getting-started.md) — installation, `RetCode`/`BegIdx`/`NBElement`, pitfalls.
-- [Complete indicator reference](../indicators/README.md) — all 159 entry points.
+- [Complete indicator reference](../indicators/README.md) — all 250 entry points.
 - [`Atypical.TechnicalAnalysis.Functions` API reference](../functions/Atypical.TechnicalAnalysis.Functions.md)
 - [`Atypical.TechnicalAnalysis.Candles` API reference](../candles/Atypical.TechnicalAnalysis.Candles.md)
