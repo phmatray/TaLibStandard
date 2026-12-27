@@ -16,36 +16,8 @@ a signal that fires one bar early or late.
 
 ## 0. Known library defects
 
-**Read this before you reconcile anything.** Three defects in `src/TechnicalAnalysis.Functions` make
-certain outputs impossible to match against a chart at *any* tolerance. If you are chasing one of
-them, no amount of data provenance work will help. They are defects in the port, not differences in
-convention, and none of them is Pine's fault.
-
-| Defect | What you see | Location |
-|---|---|---|
-| **`Atr` never divides its running average** | `TAMath.Atr` grows by a factor of `period - 1` on every bar after the second output, reaching `+∞` within a few hundred bars. On a 1 500-bar series it reads `2.32` at bar 14, `29.97` at bar 16, `4.4e+110` at bar 114 and `+∞` from bar 300 onwards | `src/TechnicalAnalysis.Functions/Atr/TAFunc.cs`, main output loop |
-| **`TA_INT_EMA` seeds itself low** | The seed sums `period - 1` values and divides by `period`, then smooths once more. The error decays with the smoothing factor, so it distorts the bars just after warm-up rather than the steady state. Blast radius: `Ema`, `Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix` | `src/TechnicalAnalysis.Functions/TAFunc.cs`, `TA_INT_EMA` seed loop |
-| **`Rsi` returns `NaN` on a perfectly flat series** | `RetCode.Success`, a non-zero `NBElement`, and every element `NaN` — no zero guard on `prevGain + prevLoss`. Real-world trigger: a halted instrument, or any window with no price change | `src/TechnicalAnalysis.Functions/Rsi/TAFunc.cs` |
-
-What this means for the rest of this guide:
-
-- **`Atr`** — do not compare it to `ta.atr` at all. If you need ATR today, compute Wilder smoothing
-  yourself over `TAMath.TrueRange`; the `Rma` helper in [§2.1](#21-wilder-smoothing-tarma) is
-  exactly that recurrence and it is a dozen lines.
-- **The EMA family** — expect a discrepancy against Pine that is *larger* than the seeding
-  convention of [§2.2](#22-seeding-and-warm-up) explains, and that shrinks as you move away from the
-  start of the series. Raising the unstable period ([§2.2](#22-seeding-and-warm-up)) discards the
-  contaminated bars and is the practical mitigation.
-- **`Rsi`** — guard your consumer with `double.IsFinite` before charting or comparing. `TAMath.Rsi`
-  is otherwise structurally exact against `ta.rsi` (see [§2.1](#21-wilder-smoothing-tarma)).
-
-`Natr`, `Adx`, `Adxr`, `Dx`, `Cmo`, `PlusDM` and `MinusDM` were checked against the same inputs and
-are **not** affected — they are reconcilable in the normal way.
-
-The same list appears in
-[Backtesting → Limitations](backtesting.md#-limitations--read-before-believing-any-number) and in
-[Real-time streaming → Known library defects](real-time-streaming.md#-known-library-defects-visible-in-this-sample),
-which show what each defect does to a running strategy.
+None is known today. Version 3.0.0 and earlier cannot be reconciled for `Atr` and the EMA family: see
+[Known library defects](getting-started.md#10-known-library-defects) and upgrade first.
 
 ---
 
@@ -60,7 +32,7 @@ lists and defaults.
 | Pine Script | TaLibStandard | Notes |
 | --- | --- | --- |
 | `ta.sma(src, len)` | `TAMath.Sma(0, last, src, timePeriod: len)` | Exact structural match. |
-| `ta.ema(src, len)` | `TAMath.Ema(0, last, src, timePeriod: len)` | Different seeding, and TaLibStandard's seed is also wrong — see [§0](#0-known-library-defects) and [§2.2](#22-seeding-and-warm-up). |
+| `ta.ema(src, len)` | `TAMath.Ema(0, last, src, timePeriod: len)` | Different seeding: see [§2.2](#22-seeding-and-warm-up). |
 | `ta.wma(src, len)` | `TAMath.Wma(0, last, src, timePeriod: len)` | Exact structural match. |
 | `ta.rma(src, len)` | *no direct entry point* | Wilder smoothing. Used internally by `Rsi`, `Atr`, `Adx`, `Dx`, `Cmo`, `Natr`, `PlusDM`, `MinusDM`. Roll your own if you need it standalone — see [§2.1](#21-wilder-smoothing-tarma). |
 | *(no Pine builtin)* | `TAMath.Dema`, `TAMath.Tema`, `TAMath.Trima`, `TAMath.Kama`, `TAMath.T3`, `TAMath.Mama` | Pine users normally hand-roll these; TaLibStandard ships them. |
@@ -97,7 +69,7 @@ lists and defaults.
 
 | Pine Script | TaLibStandard | Notes |
 | --- | --- | --- |
-| `ta.atr(len)` | `TAMath.Atr(0, last, high, low, close, timePeriod: len)` | **Do not reconcile this one.** `TAMath.Atr` diverges to `+∞`; see [§0](#0-known-library-defects). Compose from `TAMath.TrueRange` instead. |
+| `ta.atr(len)` | `TAMath.Atr(0, last, high, low, close, timePeriod: len)` | Both use Wilder smoothing; the seeds differ, see [§2.2](#22-seeding-and-warm-up). |
 | `ta.tr(handle_na)` | `TAMath.TrueRange(0, last, high, low, close)` | `TrueRange` has lookback 1 (`BegIdx == 1`), so there is no bar-0 value. `ta.tr(true)` substitutes `high - low` on bar 0; `ta.tr(false)` returns `na`. TaLibStandard behaves like `ta.tr(false)`. |
 | *(no Pine builtin)* | `TAMath.Natr(0, last, high, low, close, timePeriod: len)` | ATR normalised as a percentage of close. |
 | `ta.obv` | `TAMath.Obv(0, last, close, volume)` | `ObvLookback()` is `0`, so `BegIdx == startIdx`. Absolute level is arbitrary in both (only the slope matters). |
@@ -169,25 +141,11 @@ Pine's `ta.rma(src, len)` is the recurrence `rma = (src + (len - 1) * rma[1]) / 
 `ta.sma(src, len)`. TaLibStandard's RSI implementation
 (`src/TechnicalAnalysis.Functions/Rsi/TAFunc.cs`) uses exactly that recurrence
 (`prev *= len - 1; prev += delta; prev /= len`) with exactly that seed — the simple average of the
-first `len` gains and losses. The same smoothing is *intended* to drive `Atr`, `Adx`, `Dx`, `Cmo`,
+first `len` gains and losses. The same smoothing drives `Atr`, `Adx`, `Dx`, `Cmo`,
 `Natr`, `PlusDM` and `MinusDM`.
 
 So `ta.rsi` and `TAMath.Rsi` agree structurally; what is left between them is history dependence
 (§2.3) and the data itself (§2.5–2.8). `TAMath.Adx` and `TAMath.Natr` were checked and are fine too.
-
-**`ta.atr` and `TAMath.Atr` do not agree, and cannot be reconciled at any tolerance.** `TAFunc.Atr`'s
-main output loop divides the *emitted* value by `len` but never the accumulator, so the running
-average is multiplied by `len - 1` on every bar. Measured in this repository on a series whose true
-range is exactly `2.0` every bar:
-
-```text
-TAMath.Atr(0, 29, high, low, close, timePeriod: 14)
-  BegIdx=14  NBElement=16
-  Real[0..7] = 2, 2, 26.142857, 340, 4420.142857, 57462, 747006.142857, 9711080
-```
-
-Each value after the second is exactly 13× (`len - 1`) the previous one. See
-[§0](#0-known-library-defects).
 
 Measured, for the reference series
 `44.34, 44.09, 44.15, 43.61, 44.33, 44.83, 45.10, 45.42, 45.84, 46.08, 45.89, 46.03, 45.61, 46.28, 46.28, 46.00, …`:
@@ -237,26 +195,6 @@ value. **A seeding difference produces a transient that is multiplied by `1 - 2/
 bar and never reaches exactly zero.** For `len = 26` that factor is `0.926` — a 7.4% reduction per
 bar — so after 100 bars the residual is ~0.05% of the initial gap and after 300 bars it is
 numerically invisible.
-
-*The defect.* TaLibStandard does not implement the upstream seed. `TA_INT_EMA`
-(`src/TechnicalAnalysis.Functions/TAFunc.cs`) accumulates only `timePeriod - 1` inputs and then
-divides by `timePeriod`, and the loop that follows applies one extra smoothing step. The seed is
-therefore *(sum of the first `timePeriod - 1` inputs) / `timePeriod`*, smoothed once with the
-`timePeriod`-th input — not the simple average the C library uses. Measured here:
-
-```text
-TAMath.Ema(0, 7, [100, 102, 101, 105, 107, 106, 110, 111], timePeriod: 3)
-  BegIdx=2  Real[0] = 84.166667      (upstream TA-Lib: 101, the SMA of the first three closes)
-
-TAMath.Ema(0, 9, [10, 10, 10, 10, 10, 10, 10, 10, 10, 10], timePeriod: 5)
-  Real[0] = 8.666667, Real[1] = 9.111111       (both should be exactly 10)
-```
-
-A linear ramp such as `[10, 20, 30, …]` happens to return the right answer by coincidence, which is
-why this survives a casual check. So **the gap against Pine is larger than a seeding convention
-would explain**, and the residual it leaves behind decays at the same rate but from a bigger start.
-The affected entry points are `Ema`, `Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`,
-`Ppo` and `Trix` — see [§0](#0-known-library-defects).
 
 **Warm-up representation.** Pine emits `na` for bars it cannot compute and keeps the series
 bar-aligned. TaLibStandard emits a *shorter* array and tells you where it starts via `BegIdx`. When
@@ -405,9 +343,6 @@ Collected from §1, because these produce *large* differences that look like bug
    the start of the series.
 6. If a recursive indicator is off by more than that, extend history or raise its unstable period
    before suspecting the port.
-7. **Skip `Atr` and the EMA family entirely.** No tolerance reconciles them today; see
-   [§0](#0-known-library-defects). Reconciling anything else first is the fastest way to find out
-   whether your data is the problem.
 
 ---
 

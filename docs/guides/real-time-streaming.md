@@ -404,8 +404,8 @@ A real `snapshot` frame, same socket, one bar later:
   "signal":"Neutral","barsInWindow":73,"barsRequired":34,"isWarmedUp":true},"error":null}
 ```
 
-That `"atr":6.269090362256177e+63` is not a typo and not a bug in the sample. See
-[Known library defects](#-known-library-defects-visible-in-this-sample).
+This output comes from version 3.0.0, whose `atr` is wrong: see
+[Known library defects](getting-started.md#10-known-library-defects).
 
 The `session` frame exists so the page can label its axes and legends from configuration instead of
 hard-coding periods. The `Sequence` number exists so a client can *detect* the frames it dropped — which
@@ -545,19 +545,8 @@ largest lookback. A bad configuration is a loud boot failure, not a quiet stream
 
 ## 🐛 Known library defects visible in this sample
 
-These are defects in `src/TechnicalAnalysis.Functions`, not in the sample. The sample calls the library
-the recommended way and reports what it gets. They are documented here because you will see them in the
-output and should not spend an afternoon debugging your own code.
-
-| Defect | Symptom here | Location |
-|--------|--------------|----------|
-| **ATR never divides its running average** | `atr` grows by a factor of `period - 1` every bar after the second output; the dashboard's ATR row and the client's ATR column show values like `6.27e+63` | `src/TechnicalAnalysis.Functions/Atr/TAFunc.cs`, main output loop |
-| **EMA seeds itself low** | The seed sums `period - 1` values and divides by `period`, so `EMA(20)` reads `325.88` at bar 20 while every close is around `340`. The error decays with the smoothing factor, so it is invisible in steady state but distorts the first few dozen bars after warm-up. Blast radius: everything routed through `TA_INT_EMA` — Ema, Macd, MacdExt, MacdFix, Dema, Tema, T3, Apo, Ppo, Trix | `src/TechnicalAnalysis.Functions/TAFunc.cs`, `TA_INT_EMA` seed loop |
-| **RSI returns `NaN` on a perfectly flat series** | Not visible in the sample, because the alignment helper rejects non-finite values and reports `null` instead. Real-world trigger: a halted instrument | `src/TechnicalAnalysis.Functions/Rsi/TAFunc.cs` |
-
-The third one is worth dwelling on: the sample survives it **because** of the `double.IsFinite` guard in
-the alignment helper. That guard is not defensive clutter; it is the reason a library defect degrades to
-a missing value rather than a `NaN` rendered as a price.
+None is known today. The outputs of this page come from version 3.0.0, whose `atr` diverges and whose EMA
+starts too low: see [Known library defects](getting-started.md#10-known-library-defects).
 
 ---
 

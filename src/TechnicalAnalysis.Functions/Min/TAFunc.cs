@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Proved;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -52,45 +54,15 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        int trailingIdx = startIdx - nbInitialElementNeeded;
-        int lowestIdx = -1;
-        double lowest = 0.0;
-        
-        while (today <= endIdx)
+        int lowest = -1;
+        for (int today = startIdx; today <= endIdx; today++)
         {
-            double tmp = inReal[today];
-            if (lowestIdx < trailingIdx)
-            {
-                lowestIdx = trailingIdx;
-                lowest = inReal[lowestIdx];
-                int i = lowestIdx;
-                while (i <= today)
-                {
-                    tmp = inReal[i];
-                    if (tmp < lowest)
-                    {
-                        lowestIdx = i;
-                        lowest = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (tmp <= lowest)
-            {
-                lowestIdx = today;
-                lowest = tmp;
-            }
-
-            outReal[outIdx] = lowest;
-            outIdx++;
-            trailingIdx++;
-            today++;
+            lowest = Extreme.Lowest(inReal, today - optInTimePeriod + 1, today, lowest);
+            outReal[today - startIdx] = inReal[lowest];
         }
-        
+
         outBegIdx = startIdx;
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

@@ -8,7 +8,7 @@ which one you want:
 | Learn the library from scratch | [Guides](#-guides) — hand-written, worked examples, prose |
 | Find an indicator and its signature | [Indicator catalog](#-indicator-catalog) — generated from the source, one table per category |
 | Look up one type or member in detail | [API reference](#-api-reference) — generated from the XML docs |
-| Know which indicators are currently broken | [Known library defects](guides/getting-started.md#10-known-library-defects) — `Atr`, the EMA family and `Rsi`, all of which fail quietly |
+| Know which indicators older versions get wrong | [Defects of version 3.0.0](guides/getting-started.md#10-known-library-defects) |
 
 ---
 
@@ -22,7 +22,7 @@ Hand-written and kept in `docs/guides/`. Start at the top.
 | [**Indicator catalog**](indicators/README.md) | Every public entry point in one place — see below. |
 | [**Real-time streaming**](guides/real-time-streaming.md) | Turning a tick feed into bars and indicators: architecture, both transports (SignalR hub and raw WebSocket), the message contracts, warm-up and null semantics, and production notes on Redis scale-out, backpressure, cancellation and when to abandon window-recompute for incremental state. |
 | [**Backtesting**](guides/backtesting.md) | The engine model and its execution timeline, the structurally enforced no-look-ahead guarantee, the commission/slippage cost model, every performance metric with its formula and annualisation assumption, a complete worked `IStrategy`, CSV input, and an honest limitations section. |
-| [**TradingView integration**](guides/tradingview-integration.md) | Mapping ~50 Pine `ta.*` functions to `TAMath`/`TACandle`, the three library defects that make some outputs impossible to reconcile at any tolerance, nine parity caveats (Wilder smoothing, EMA seeding, repainting, session alignment, dividend adjustment, …), UDF datafeed and Lightweight Charts wiring, and alert-webhook security. |
+| [**TradingView integration**](guides/tradingview-integration.md) | Mapping ~50 Pine `ta.*` functions to `TAMath`/`TACandle`, nine parity caveats (Wilder smoothing, EMA seeding, repainting, session alignment, dividend adjustment, …), UDF datafeed and Lightweight Charts wiring, and alert-webhook security. |
 | [**Benchmarks**](guides/benchmarks.md) | What the BenchmarkDotNet suite measures and why, how to run one category or one filter, how to enable the native TA-Lib C comparison per platform, how to read every output column, the measured results, and the methodology caveats. |
 
 ---

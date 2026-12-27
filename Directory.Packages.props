@@ -5,7 +5,7 @@
   <ItemGroup>
     <!-- Code Analyzers -->
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.405" />
-    <!-- Build Tools -->
+    <!-- Build Tools -->    <PackageVersion Include="Probatum" Version="1.5.0" />
     <PackageVersion Include="Isotope.DotNet" Version="0.6.0" />
     <PackageVersion Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
     <PackageVersion Include="MinVer" Version="7.0.0" />

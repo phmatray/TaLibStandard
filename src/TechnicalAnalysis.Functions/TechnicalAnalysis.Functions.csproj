@@ -14,7 +14,18 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TechnicalAnalysis.Common\TechnicalAnalysis.Common.csproj"/>
+    <ProjectReference Include="..\TechnicalAnalysis.Proved\TechnicalAnalysis.Proved.csproj" PrivateAssets="all" />
   </ItemGroup>
+
+  <!-- The proved calculations are internal: their assembly travels in this package, not in one of its own. -->
+  <PropertyGroup>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackProvedAssembly</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+  <Target Name="PackProvedAssembly" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)' == 'TechnicalAnalysis.Proved' and '%(Extension)' == '.dll'" />
+    </ItemGroup>
+  </Target>
 
   <!-- Development dependencies: one framework writes docs/, two at once would race on the same files. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
