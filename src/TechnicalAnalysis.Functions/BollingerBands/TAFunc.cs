@@ -111,6 +111,7 @@ public static partial class TAFunc
             return retCode;
         }
 
+        int firstAverage = outBegIdx;
         retCode = StdDev(
             outBegIdx,
             endIdx,
@@ -125,6 +126,12 @@ public static partial class TAFunc
         {
             outNBElement = 0;
             return retCode;
+        }
+
+        // An average may have a value before the deviation does: a long MAMA, for one, starts after 32 bars.
+        if (outBegIdx > firstAverage)
+        {
+            Array.Copy(tempBuffer1, outBegIdx - firstAverage, tempBuffer1, 0, outNBElement);
         }
 
         if (tempBuffer1 != outRealMiddleBand)
@@ -208,6 +215,6 @@ public static partial class TAFunc
         int optInTimePeriod,
         MAType optInMAType)
     {
-        return optInTimePeriod is < 2 or > 100000 ? -1 : MovingAverageLookback(optInTimePeriod, optInMAType);
+        return optInTimePeriod is < 2 or > 100000 ? -1 : Math.Max(MovingAverageLookback(optInTimePeriod, optInMAType), StdDevLookback(optInTimePeriod, 1));
     }
 }
