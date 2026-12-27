@@ -49,15 +49,10 @@ public static partial class TAFunc
         ref double[] outRealMiddleBand,
         ref double[] outRealLowerBand)
     {
-        double[] inRealLocal = inReal;
-        double[] outRealLowerBandLocal = outRealLowerBand;
-        double[] outRealMiddleBandLocal = outRealMiddleBand;
-        double[] outRealUpperBandLocal = outRealUpperBand;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, outRealUpperBandLocal, outRealMiddleBandLocal, outRealLowerBandLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, outRealUpperBand, outRealMiddleBand, outRealLowerBand),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod)
         );
         if (validation != Success)
         {
@@ -94,6 +89,14 @@ public static partial class TAFunc
         if (tempBuffer1 == inReal || tempBuffer2 == inReal)
         {
             return BadParam;
+        }
+
+        if (optInMAType == MAType.Sma)
+        {
+            BandsAroundSma(
+                startIdx, endIdx, inReal, optInTimePeriod, optInNbDevUp, optInNbDevDn,
+                ref outBegIdx, ref outNBElement, outRealUpperBand, outRealMiddleBand, outRealLowerBand);
+            return Success;
         }
 
         RetCode retCode = MovingAverage(
@@ -203,6 +206,54 @@ public static partial class TAFunc
         }
 
         return Success;
+    }
+
+    // The usual case, in one pass: the average and the deviation slide together.
+    private static void BandsAroundSma(
+        int startIdx,
+        int endIdx,
+        double[] input,
+        int period,
+        double deviationsUp,
+        double deviationsDown,
+        ref int outBegIdx,
+        ref int outNBElement,
+        double[] upper,
+        double[] middle,
+        double[] lower)
+    {
+        startIdx = Math.Max(startIdx, period - 1);
+        if (startIdx > endIdx)
+        {
+            outBegIdx = 0;
+            outNBElement = 0;
+            return;
+        }
+
+        double total = 0.0;
+        for (int bar = startIdx - period + 1; bar < startIdx; bar++)
+        {
+            total += input[bar];
+        }
+
+        RollingVariance window = new(input, period);
+        for (int today = startIdx; today <= endIdx; today++)
+        {
+            double variance = window.MoveTo(today);
+            double deviation = variance > 0.0 ? Math.Sqrt(variance) : 0.0;
+            total += input[today];
+            double average = total / period;
+            total -= input[today - period + 1];
+
+            // Last, as an output may be the input.
+            int outIdx = today - startIdx;
+            upper[outIdx] = average + (deviation * deviationsUp);
+            middle[outIdx] = average;
+            lower[outIdx] = average - (deviation * deviationsDown);
+        }
+
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
     }
 
     /// <summary>

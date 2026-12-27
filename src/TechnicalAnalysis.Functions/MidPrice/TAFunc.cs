@@ -36,13 +36,10 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriod)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, outReal),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod)
         );
         if (validation != Success)
         {
@@ -62,40 +59,19 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        int trailingIdx = startIdx - nbInitialElementNeeded;
-        while (true)
+        // Two buffers: the output may be one of the inputs.
+        double[] highest = new double[endIdx - startIdx + 1];
+        double[] lowest = new double[highest.Length];
+        WindowExtremes.Highest(inHigh, startIdx, endIdx, optInTimePeriod, highest);
+        WindowExtremes.Lowest(inLow, startIdx, endIdx, optInTimePeriod, lowest);
+        for (int i = 0; i < highest.Length; i++)
         {
-            if (today > endIdx)
-            {
-                outBegIdx = startIdx;
-                outNBElement = outIdx;
-                return Success;
-            }
-
-            double lowest = inLow[trailingIdx];
-            double highest = inHigh[trailingIdx];
-            trailingIdx++;
-            for (int i = trailingIdx; i <= today; i++)
-            {
-                double tmp = inLow[i];
-                if (tmp < lowest)
-                {
-                    lowest = tmp;
-                }
-
-                tmp = inHigh[i];
-                if (tmp > highest)
-                {
-                    highest = tmp;
-                }
-            }
-
-            outReal[outIdx] = (highest + lowest) / 2.0;
-            outIdx++;
-            today++;
+            outReal[i] = (highest[i] + lowest[i]) / 2.0;
         }
+
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
+        return Success;
     }
 
     /// <summary>

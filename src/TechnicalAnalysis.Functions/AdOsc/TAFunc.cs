@@ -54,18 +54,11 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] inVolumeLocal = inVolume;
-        double[] outRealLocal = outReal;
-        int optInFastPeriodLocal = optInFastPeriod;
-        int optInSlowPeriodLocal = optInSlowPeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, inCloseLocal, inVolumeLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInFastPeriodLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInSlowPeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, inClose, inVolume, outReal),
+            ValidationHelper.ValidatePeriodRange(optInFastPeriod),
+            ValidationHelper.ValidatePeriodRange(optInSlowPeriod)
         );
         if (validation != Success)
         {

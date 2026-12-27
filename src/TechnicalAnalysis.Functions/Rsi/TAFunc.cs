@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Functions.TaLib;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -117,14 +119,9 @@ public static partial class TAFunc
                 today++;
                 tempValue2 = tempValue1 - prevValue;
                 prevValue = tempValue1;
-                if (tempValue2 < 0.0)
-                {
-                    prevLoss -= tempValue2;
-                }
-                else
-                {
-                    prevGain += tempValue2;
-                }
+                double gain = TaLibCore.MaxGt(tempValue2, 0.0);
+                prevGain += gain;
+                prevLoss += gain - tempValue2;
             }
 
             prevLoss *= invPeriod;
@@ -144,14 +141,9 @@ public static partial class TAFunc
                     prevValue = tempValue1;
                     prevLoss *= optInTimePeriod - 1;
                     prevGain *= optInTimePeriod - 1;
-                    if (tempValue2 < 0.0)
-                    {
-                        prevLoss -= tempValue2;
-                    }
-                    else
-                    {
-                        prevGain += tempValue2;
-                    }
+                    double gain = TaLibCore.MaxGt(tempValue2, 0.0);
+                    prevGain += gain;
+                    prevLoss += gain - tempValue2;
 
                     prevLoss *= invPeriod;
                     prevGain *= invPeriod;
@@ -167,14 +159,9 @@ public static partial class TAFunc
                 prevValue = tempValue1;
                 prevLoss *= optInTimePeriod - 1;
                 prevGain *= optInTimePeriod - 1;
-                if (tempValue2 < 0.0)
-                {
-                    prevLoss -= tempValue2;
-                }
-                else
-                {
-                    prevGain += tempValue2;
-                }
+                double gain = TaLibCore.MaxGt(tempValue2, 0.0);
+                prevGain += gain;
+                prevLoss += gain - tempValue2;
 
                 prevLoss *= invPeriod;
                 prevGain *= invPeriod;
@@ -190,7 +177,7 @@ public static partial class TAFunc
         return Success;
     }
 
-    private const double SmallestNormal = 2.2250738585072014e-308;
+    internal const double SmallestNormal = 2.2250738585072014e-308;
 
     /// <summary>
     /// Converts a smoothed average gain and the sum of the smoothed average gain and loss into an RSI reading.

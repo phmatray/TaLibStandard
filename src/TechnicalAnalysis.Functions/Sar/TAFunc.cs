@@ -63,12 +63,9 @@ public static partial class TAFunc
         double ep;
         int tempInt = 0;
         double[] epTemp = new double[1];
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, outRealLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, outReal)
         );
         if (validation != Success)
         {

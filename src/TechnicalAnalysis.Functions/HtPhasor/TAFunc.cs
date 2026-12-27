@@ -74,12 +74,9 @@ public static partial class TAFunc
         double[] jIEven = new double[3];
         double[] jQOdd = new double[3];
         double[] jQEven = new double[3];
-        double[] inRealLocal = inReal;
-        double[] outInPhaseLocal = outInPhase;
-        double[] outQuadratureLocal = outQuadrature;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, outInPhaseLocal, outQuadratureLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, outInPhase, outQuadrature)
         );
         if (validation != Success)
         {
@@ -126,7 +123,6 @@ public static partial class TAFunc
             periodWMASum += tempReal * 4.0;
             trailingWMAValue = inReal[trailingWMAIdx];
             trailingWMAIdx++;
-            smoothedValue = periodWMASum * 0.1;
             periodWMASum -= periodWMASub;
             i--;
         }

@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Functions.TaLib;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -123,6 +125,7 @@ public static partial class TAFunc
                 prevValue = savePrevValue;
             }
 
+            double invPeriod = 1.0 / optInTimePeriod;
             prevGain = 0.0;
             prevLoss = 0.0;
             today++;
@@ -132,18 +135,13 @@ public static partial class TAFunc
                 today++;
                 tempValue2 = tempValue1 - prevValue;
                 prevValue = tempValue1;
-                if (tempValue2 < 0.0)
-                {
-                    prevLoss -= tempValue2;
-                }
-                else
-                {
-                    prevGain += tempValue2;
-                }
+                double gain = TaLibCore.MaxGt(tempValue2, 0.0);
+                prevGain += gain;
+                prevLoss += gain - tempValue2;
             }
 
-            prevLoss /= optInTimePeriod;
-            prevGain /= optInTimePeriod;
+            prevLoss *= invPeriod;
+            prevGain *= invPeriod;
             if (today > startIdx)
             {
                 tempValue1 = prevGain + prevLoss;
@@ -159,17 +157,12 @@ public static partial class TAFunc
                     prevValue = tempValue1;
                     prevLoss *= optInTimePeriod - 1;
                     prevGain *= optInTimePeriod - 1;
-                    if (tempValue2 < 0.0)
-                    {
-                        prevLoss -= tempValue2;
-                    }
-                    else
-                    {
-                        prevGain += tempValue2;
-                    }
+                    double gain = TaLibCore.MaxGt(tempValue2, 0.0);
+                    prevGain += gain;
+                    prevLoss += gain - tempValue2;
 
-                    prevLoss /= optInTimePeriod;
-                    prevGain /= optInTimePeriod;
+                    prevLoss *= invPeriod;
+                    prevGain *= invPeriod;
                     today++;
                 }
             }
@@ -182,17 +175,12 @@ public static partial class TAFunc
                 prevValue = tempValue1;
                 prevLoss *= optInTimePeriod - 1;
                 prevGain *= optInTimePeriod - 1;
-                if (tempValue2 < 0.0)
-                {
-                    prevLoss -= tempValue2;
-                }
-                else
-                {
-                    prevGain += tempValue2;
-                }
+                double gain = TaLibCore.MaxGt(tempValue2, 0.0);
+                prevGain += gain;
+                prevLoss += gain - tempValue2;
 
-                prevLoss /= optInTimePeriod;
-                prevGain /= optInTimePeriod;
+                prevLoss *= invPeriod;
+                prevGain *= invPeriod;
                 tempValue1 = prevGain + prevLoss;
                 outReal[outIdx] = 100.0 * SafeDiv(prevGain - prevLoss, tempValue1);
                 outIdx++;

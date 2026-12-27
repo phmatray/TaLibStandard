@@ -61,82 +61,48 @@ public static partial class TAFunc
             startIdx = lookbackTotal;
         }
 
-        if (startIdx <= endIdx)
+        if (startIdx > endIdx)
         {
-            int firstEMANbElement = 0;
-            int thirdEMANbElement = 0;
-            int thirdEMABegIdx = 0;
-            int secondEMANbElement = 0;
-            int secondEMABegIdx = 0;
-            int firstEMABegIdx = 0;
-            int tempInt = lookbackTotal + (endIdx - startIdx) + 1;
-            double[] firstEMA = new double[tempInt];
-
-            double k = 2.0 / (optInTimePeriod + 1);
-            RetCode retCode = TA_INT_EMA(
-                startIdx - (lookbackEMA * 2),
-                endIdx,
-                inReal,
-                optInTimePeriod,
-                k,
-                ref firstEMABegIdx,
-                ref firstEMANbElement,
-                firstEMA);
-            if (retCode != Success || firstEMANbElement == 0)
-            {
-                return retCode;
-            }
-
-            double[] secondEMA = new double[firstEMANbElement];
-
-            retCode = TA_INT_EMA(
-                0,
-                firstEMANbElement - 1,
-                firstEMA,
-                optInTimePeriod,
-                k,
-                ref secondEMABegIdx,
-                ref secondEMANbElement,
-                secondEMA);
-            if (retCode != Success || secondEMANbElement == 0)
-            {
-                return retCode;
-            }
-
-            retCode = TA_INT_EMA(
-                0,
-                secondEMANbElement - 1,
-                secondEMA,
-                optInTimePeriod,
-                k,
-                ref thirdEMABegIdx,
-                ref thirdEMANbElement,
-                outReal);
-            if (retCode != Success || thirdEMANbElement == 0)
-            {
-                return retCode;
-            }
-
-            int firstEMAIdx = thirdEMABegIdx + secondEMABegIdx;
-            int secondEMAIdx = thirdEMABegIdx;
-            outBegIdx = firstEMAIdx + firstEMABegIdx;
-            int outIdx = 0;
-            while (true)
-            {
-                if (outIdx >= thirdEMANbElement)
-                {
-                    break;
-                }
-
-                outReal[outIdx] += (3.0 * firstEMA[firstEMAIdx]) - (3.0 * secondEMA[secondEMAIdx]);
-                secondEMAIdx++;
-                firstEMAIdx++;
-                outIdx++;
-            }
-
-            outNBElement = outIdx;
+            return Success;
         }
 
+        double[] input = inReal;
+        double[] output = outReal;
+        double k = 2.0 / (optInTimePeriod + 1);
+        double beta = 1.0 - k;
+        int first = startIdx - (lookbackEMA * 2);
+        double once = EmaAt(input, first, optInTimePeriod, k);
+        EmaStage twice = new(optInTimePeriod);
+        EmaStage thrice = new(optInTimePeriod);
+        twice.Add(once);
+        if (lookbackEMA == 0)
+        {
+            thrice.Add(twice.Value);
+        }
+
+        for (int today = first + 1; today <= startIdx; today++)
+        {
+            once = Math.FusedMultiplyAdd(beta, once, k * input[today]);
+            twice.Add(once);
+            if (today >= first + lookbackEMA)
+            {
+                thrice.Add(twice.Value);
+            }
+        }
+
+        double second = twice.Value;
+        double third = thrice.Value;
+        output[0] = (3.0 * once) - (3.0 * second) + third;
+        for (int today = startIdx + 1; today <= endIdx; today++)
+        {
+            once = Math.FusedMultiplyAdd(beta, once, k * input[today]);
+            second = Math.FusedMultiplyAdd(beta, second, k * once);
+            third = Math.FusedMultiplyAdd(beta, third, k * second);
+            output[today - startIdx] = (3.0 * once) - (3.0 * second) + third;
+        }
+
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

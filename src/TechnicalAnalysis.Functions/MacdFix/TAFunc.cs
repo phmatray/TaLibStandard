@@ -53,15 +53,10 @@ public static partial class TAFunc
         ref double[] outMACDSignal,
         ref double[] outMACDHist)
     {
-        double[] inRealLocal = inReal;
-        double[] outMACDLocal = outMACD;
-        double[] outMACDHistLocal = outMACDHist;
-        double[] outMACDSignalLocal = outMACDSignal;
-        int optInSignalPeriodLocal = optInSignalPeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, outMACDLocal, outMACDSignalLocal, outMACDHistLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInSignalPeriodLocal, 1)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, outMACD, outMACDSignal, outMACDHist),
+            ValidationHelper.ValidatePeriodRange(optInSignalPeriod, 1)
         );
         if (validation != Success)
         {
@@ -100,6 +95,6 @@ public static partial class TAFunc
     /// </remarks>
     public static int MacdFixLookback(int optInSignalPeriod)
     {
-        return optInSignalPeriod is < 1 or > 100000 ? -1 : EmaLookback(26) + EmaLookback(optInSignalPeriod);
+        return optInSignalPeriod is < 1 or > 100000 ? -1 : EmaLookback(26) + EmaLookbackOf(optInSignalPeriod);
     }
 }

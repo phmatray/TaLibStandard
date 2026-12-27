@@ -67,18 +67,12 @@ public static partial class TAFunc
         int outNbElement1 = 0;
         int outBegIdx2 = 0;
         int outBegIdx1 = 0;
-        double[] inRealLocal = inReal;
-        double[] outFastDLocal = outFastD;
-        double[] outFastKLocal = outFastK;
-        int optInFastDPeriodLocal = optInFastDPeriod;
-        int optInFastKPeriodLocal = optInFastKPeriod;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, outFastKLocal, outFastDLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInFastKPeriodLocal, 1),
-            () => ValidationHelper.ValidatePeriodRange(optInFastDPeriodLocal, 1)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, outFastK, outFastD),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod),
+            ValidationHelper.ValidatePeriodRange(optInFastKPeriod, 1),
+            ValidationHelper.ValidatePeriodRange(optInFastDPeriod, 1)
         );
         if (validation != Success)
         {

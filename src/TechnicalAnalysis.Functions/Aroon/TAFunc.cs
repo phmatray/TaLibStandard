@@ -51,15 +51,10 @@ public static partial class TAFunc
         ref double[] outAroonUp)
     {
         int i;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outAroonDownLocal = outAroonDown;
-        double[] outAroonUpLocal = outAroonUp;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, outAroonDownLocal, outAroonUpLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, outAroonDown, outAroonUp),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod)
         );
         if (validation != Success)
         {

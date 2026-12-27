@@ -63,12 +63,9 @@ public static partial class TAFunc
         double[] jIEven = new double[3];
         double[] jQOdd = new double[3];
         double[] jQEven = new double[3];
-        double[] inRealLocal = inReal;
-        double[] outFAMALocal = outFAMA;
-        double[] outMAMALocal = outMAMA;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, outMAMALocal, outFAMALocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, outMAMA, outFAMA)
         );
         if (validation != Success)
         {

@@ -48,15 +48,10 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, inCloseLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, inClose, outReal),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod)
         );
         if (validation != Success)
         {
@@ -64,7 +59,6 @@ public static partial class TAFunc
         }
 
         int circBufferIdx = 0;
-        int maxIdxCircBuffer = 29;
 
         int lookbackTotal = optInTimePeriod - 1;
         if (startIdx < lookbackTotal)
@@ -81,7 +75,7 @@ public static partial class TAFunc
 
         double[] circBuffer = new double[optInTimePeriod];
 
-        maxIdxCircBuffer = optInTimePeriod - 1;
+        int maxIdxCircBuffer = optInTimePeriod - 1;
         int i = startIdx - lookbackTotal;
         while (i < startIdx)
         {

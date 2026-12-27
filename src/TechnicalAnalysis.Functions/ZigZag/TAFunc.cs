@@ -46,12 +46,9 @@ public static partial class TAFunc
         ref double[] outZigZag)
     {
         // Validate parameters
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outZigZagLocal = outZigZag;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, outZigZagLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, outZigZag)
         );
         if (validation != Success)
         {

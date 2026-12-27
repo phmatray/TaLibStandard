@@ -50,15 +50,10 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, inCloseLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, inClose, outReal),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod)
         );
         if (validation != Success)
         {
@@ -78,71 +73,20 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        int trailingIdx = startIdx - nbInitialElementNeeded;
-        int highestIdx = -1;
-        int lowestIdx = highestIdx;
-        double lowest = 0.0;
-        double highest = lowest;
-        
-        while (today <= endIdx)
+        // Two buffers: the output may be one of the inputs.
+        double[] highest = new double[endIdx - startIdx + 1];
+        double[] lowest = new double[highest.Length];
+        WindowExtremes.Highest(inHigh, startIdx, endIdx, optInTimePeriod, highest);
+        WindowExtremes.Lowest(inLow, startIdx, endIdx, optInTimePeriod, lowest);
+        double[] close = inClose;
+        double[] output = outReal;
+        for (int i = 0; i < highest.Length; i++)
         {
-            double tmp = inLow[today];
-            if (lowestIdx < trailingIdx)
-            {
-                lowestIdx = trailingIdx;
-                lowest = inLow[lowestIdx];
-                int i = lowestIdx;
-                while (i <= today)
-                {
-                    tmp = inLow[i];
-                    if (tmp < lowest)
-                    {
-                        lowestIdx = i;
-                        lowest = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (tmp <= lowest)
-            {
-                lowestIdx = today;
-                lowest = tmp;
-            }
-
-            tmp = inHigh[today];
-            if (highestIdx < trailingIdx)
-            {
-                highestIdx = trailingIdx;
-                highest = inHigh[highestIdx];
-                int i = highestIdx;
-                while (i <= today)
-                {
-                    tmp = inHigh[i];
-                    if (tmp > highest)
-                    {
-                        highestIdx = i;
-                        highest = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (tmp >= highest)
-            {
-                highestIdx = today;
-                highest = tmp;
-            }
-
-            outReal[outIdx] = -PercentOfRange(highest - inClose[today], lowest, highest);
-            outIdx++;
-
-            trailingIdx++;
-            today++;
+            output[i] = -PercentOfRange(highest[i] - close[startIdx + i], lowest[i], highest[i]);
         }
-        
+
         outBegIdx = startIdx;
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

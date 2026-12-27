@@ -53,38 +53,19 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        int trailingIdx = startIdx - nbInitialElementNeeded;
-        while (true)
+        // Two buffers: the output may be one of the inputs.
+        double[] highest = new double[endIdx - startIdx + 1];
+        double[] lowest = new double[highest.Length];
+        WindowExtremes.Highest(inReal, startIdx, endIdx, optInTimePeriod, highest);
+        WindowExtremes.Lowest(inReal, startIdx, endIdx, optInTimePeriod, lowest);
+        for (int i = 0; i < highest.Length; i++)
         {
-            if (today > endIdx)
-            {
-                outBegIdx = startIdx;
-                outNBElement = outIdx;
-                return Success;
-            }
-
-            double lowest = inReal[trailingIdx];
-            trailingIdx++;
-            double highest = lowest;
-            for (int i = trailingIdx; i <= today; i++)
-            {
-                double tmp = inReal[i];
-                if (tmp < lowest)
-                {
-                    lowest = tmp;
-                }
-                else if (tmp > highest)
-                {
-                    highest = tmp;
-                }
-            }
-
-            outReal[outIdx] = (highest + lowest) / 2.0;
-            outIdx++;
-            today++;
+            outReal[i] = (highest[i] + lowest[i]) / 2.0;
         }
+
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
+        return Success;
     }
 
     /// <summary>
