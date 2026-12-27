@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Functions.TaLib;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -44,40 +46,33 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inRealLocal = inReal;
-        double[] inVolumeLocal = inVolume;
-        double[] outRealLocal = outReal;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, inVolumeLocal, outRealLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, inVolume, outReal)
         );
         if (validation != Success)
         {
             return validation;
         }
 
-        double prevOBV = inVolume[startIdx];
-        double prevReal = inReal[startIdx];
-        int outIdx = 0;
-        for (int i = startIdx; i <= endIdx; i++)
+        double[] prices = inReal;
+        double[] volumes = inVolume;
+        double[] output = outReal;
+        double total = volumes[startIdx];
+        double previous = prices[startIdx];
+        for (int today = startIdx; today <= endIdx; today++)
         {
-            double tempReal = inReal[i];
-            if (tempReal > prevReal)
-            {
-                prevOBV += inVolume[i];
-            }
-            else if (tempReal < prevReal)
-            {
-                prevOBV -= inVolume[i];
-            }
+            double price = prices[today];
+            double volume = volumes[today];
 
-            outReal[outIdx] = prevOBV;
-            outIdx++;
-            prevReal = tempReal;
+            // Without a branch: up or down is a coin toss that no processor predicts.
+            total += TaLibCore.KeepIfGt(price, previous, volume) - TaLibCore.KeepIfGt(previous, price, volume);
+            output[today - startIdx] = total;
+            previous = price;
         }
 
         outBegIdx = startIdx;
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

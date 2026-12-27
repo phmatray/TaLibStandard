@@ -107,16 +107,11 @@ public static partial class TAFunc
         ref double[] outReal)
     {
         int i;
-        double[] inPeriodsLocal = inPeriods;
-        double[] inRealLocal = inReal;
-        double[] outRealLocal = outReal;
-        int optInMaxPeriodLocal = optInMaxPeriod;
-        int optInMinPeriodLocal = optInMinPeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, inPeriodsLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInMinPeriodLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInMaxPeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, inPeriods, outReal),
+            ValidationHelper.ValidatePeriodRange(optInMinPeriod),
+            ValidationHelper.ValidatePeriodRange(optInMaxPeriod)
         );
         if (validation != Success)
         {

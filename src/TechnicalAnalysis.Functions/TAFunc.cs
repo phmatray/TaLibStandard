@@ -37,7 +37,7 @@ public static partial class TAFunc
 {
     // TA_EPSILON / TA_IS_ZERO of TA-Lib C.
     private const double ZeroEpsilon = 1e-14;
-    private static bool IsZero(double v) => Math.Abs(v) < ZeroEpsilon;
+    internal static bool IsZero(double v) => Math.Abs(v) < ZeroEpsilon;
     private static double SafeDiv(double num, double den) => IsZero(den) ? 0.0 : num / den;
 
     // As in TA-Lib: exactly 100 at the edge of the range, and a flat range is judged against its own prices.
@@ -64,74 +64,60 @@ public static partial class TAFunc
     /// </remarks>
     private static RetCode TA_INT_EMA(int startIdx, int endIdx, double[] inReal0, int optInTimePeriod0, double optInK1, ref int outBegIdx, ref int outNbElement, double[] outReal0)
     {
-        int today;
-        double prevMA;
-        int lookbackTotal = EmaLookback(optInTimePeriod0);
-            
-        if (startIdx < lookbackTotal)
-        {
-            startIdx = lookbackTotal;
-        }
-            
+        startIdx = Math.Max(startIdx, EmaLookbackOf(optInTimePeriod0));
         if (startIdx > endIdx)
         {
             outBegIdx = 0;
             outNbElement = 0;
             return Success;
         }
-            
+
+        double beta = 1.0 - optInK1;
+        double average = EmaAt(inReal0, startIdx, optInTimePeriod0, optInK1);
+        outReal0[0] = average;
+        for (int today = startIdx + 1; today <= endIdx; today++)
+        {
+            average = Math.FusedMultiplyAdd(beta, average, optInK1 * inReal0[today]);
+            outReal0[today - startIdx] = average;
+        }
+
         outBegIdx = startIdx;
-            
+        outNbElement = endIdx - startIdx + 1;
+        return Success;
+    }
+
+    private static int EmaLookbackOf(int period) => period - 1 + (int)TACore.Globals.UnstablePeriod[FuncUnstId.Ema];
+
+    /// <summary>The exponential average at a bar, seeded as far before it as its lookback goes.</summary>
+    private static double EmaAt(double[] values, int bar, int period, double k)
+    {
+        double beta = 1.0 - k;
+        double average;
+        int today;
         if (TACore.Globals.Compatibility != Compatibility.Default)
         {
-            prevMA = inReal0[0];
+            average = values[0];
             today = 1;
         }
         else
         {
-            today = startIdx - lookbackTotal;
-            int i = optInTimePeriod0;
-            double tempReal = 0.0;
-
-            // Seeds the EMA with the simple average of the first optInTimePeriod0 values, matching
-            // TA-Lib C's `while (i-- > 0)`. Testing the counter before decrementing it (rather than
-            // after) is what keeps the final term in the sum: the earlier `i--; if (i <= 0) break;`
-            // form accumulated only optInTimePeriod0 - 1 values while still dividing by
-            // optInTimePeriod0, seeding every EMA low by a factor of (period - 1) / period.
-            while (i > 0)
+            today = bar - EmaLookbackOf(period);
+            double sum = 0.0;
+            for (int i = 0; i < period; i++)
             {
-                i--;
-                tempReal += inReal0[today];
+                sum += values[today];
                 today++;
             }
 
-            prevMA = tempReal / optInTimePeriod0;
+            average = sum / period;
         }
-            
-        while (today <= startIdx)
+
+        for (; today <= bar; today++)
         {
-            prevMA = ((inReal0[today] - prevMA) * optInK1) + prevMA;
-            today++;
+            average = Math.FusedMultiplyAdd(beta, average, k * values[today]);
         }
-            
-        outReal0[0] = prevMA;
-        int outIdx = 1;
-            
-        while (true)
-        {
-            if (today > endIdx)
-            {
-                break;
-            }
-                
-            prevMA = ((inReal0[today] - prevMA) * optInK1) + prevMA;
-            today++;
-            outReal0[outIdx] = prevMA;
-            outIdx++;
-        }
-            
-        outNbElement = outIdx;
-        return Success;
+
+        return average;
     }
         
     /// <summary>
@@ -155,111 +141,73 @@ public static partial class TAFunc
     /// </remarks>
     private static RetCode TA_INT_MACD(int startIdx, int endIdx, double[] inReal0, int optInFastPeriod0, int optInSlowPeriod1, int optInSignalPeriod2, ref int outBegIdx, ref int outNbElement, double[] outMACD0, double[] outMACDSignal1, double[] outMACDHist2)
     {
-        int i;
-        int outNbElement1 = 0;
-        int outNbElement2 = 0;
-        double k2;
-        double k1;
-        int outBegIdx2 = 0;
-        int outBegIdx1 = 0;
-
-        int tempInteger;
         if (optInSlowPeriod1 < optInFastPeriod0)
         {
-            tempInteger = optInSlowPeriod1;
-            optInSlowPeriod1 = optInFastPeriod0;
-            optInFastPeriod0 = tempInteger;
+            (optInSlowPeriod1, optInFastPeriod0) = (optInFastPeriod0, optInSlowPeriod1);
         }
 
-        if (optInSlowPeriod1 != 0)
-        {
-            k1 = 2.0 / (optInSlowPeriod1 + 1);
-        }
-        else
-        {
-            optInSlowPeriod1 = 26;
-            k1 = 0.075;
-        }
-            
-        if (optInFastPeriod0 != 0)
-        {
-            k2 = 2.0 / (optInFastPeriod0 + 1);
-        }
-        else
-        {
-            optInFastPeriod0 = 12;
-            k2 = 0.15;
-        }
-            
-        int lookbackSignal = EmaLookback(optInSignalPeriod2);
-        int lookbackTotal = lookbackSignal;
-        lookbackTotal += EmaLookback(optInSlowPeriod1);
-            
-        if (startIdx < lookbackTotal)
-        {
-            startIdx = lookbackTotal;
-        }
-            
+        // Without periods: the fixed 12 and 26 of MACDFIX, and their historical factors.
+        double slowK = optInSlowPeriod1 != 0 ? 2.0 / (optInSlowPeriod1 + 1) : 0.075;
+        double fastK = optInFastPeriod0 != 0 ? 2.0 / (optInFastPeriod0 + 1) : 0.15;
+        int slowPeriod = optInSlowPeriod1 != 0 ? optInSlowPeriod1 : 26;
+        int fastPeriod = optInFastPeriod0 != 0 ? optInFastPeriod0 : 12;
+        int signalLookback = EmaLookbackOf(optInSignalPeriod2);
+
+        startIdx = Math.Max(startIdx, signalLookback + EmaLookbackOf(slowPeriod));
         if (startIdx > endIdx)
         {
             outBegIdx = 0;
             outNbElement = 0;
             return Success;
         }
-            
-        tempInteger = endIdx - startIdx + 1 + lookbackSignal;
-            
-        double[] fastEMABuffer = new double[tempInteger];
-        double[] slowEMABuffer = new double[tempInteger];
-            
-        tempInteger = startIdx - lookbackSignal;
-        RetCode retCode = TA_INT_EMA(tempInteger, endIdx, inReal0, optInSlowPeriod1, k1, ref outBegIdx1, ref outNbElement1, slowEMABuffer);
-            
-        if (retCode != Success)
+
+        // The three averages advance together, from the bar where the signal is seeded.
+        int first = startIdx - signalLookback;
+        double slow = EmaAt(inReal0, first, slowPeriod, slowK);
+        double fast = EmaAt(inReal0, first, fastPeriod, fastK);
+        double signalK = 2.0 / (optInSignalPeriod2 + 1);
+        double slowBeta = 1.0 - slowK;
+        double fastBeta = 1.0 - fastK;
+        double signalBeta = 1.0 - signalK;
+
+        double macd = fast - slow;
+        double signal = macd;
+        int seedBars = TACore.Globals.Compatibility == Compatibility.Default ? optInSignalPeriod2 : 1;
+        for (int today = first + 1; today <= startIdx; today++)
         {
-            outBegIdx = 0;
-            outNbElement = 0;
-            return retCode;
+            fast = Math.FusedMultiplyAdd(fastBeta, fast, fastK * inReal0[today]);
+            slow = Math.FusedMultiplyAdd(slowBeta, slow, slowK * inReal0[today]);
+            macd = fast - slow;
+            int bars = today - first + 1;
+            if (bars > seedBars)
+            {
+                signal = Math.FusedMultiplyAdd(signalBeta, signal, signalK * macd);
+            }
+            else
+            {
+                signal += macd;
+                signal = bars == seedBars ? signal / seedBars : signal;
+            }
         }
-            
-        retCode = TA_INT_EMA(tempInteger, endIdx, inReal0, optInFastPeriod0, k2, ref outBegIdx2, ref outNbElement2, fastEMABuffer);
-            
-        if (retCode != Success)
+
+        outMACD0[0] = macd;
+        outMACDSignal1[0] = signal;
+        outMACDHist2[0] = macd - signal;
+        for (int today = startIdx + 1; today <= endIdx; today++)
         {
-            outBegIdx = 0;
-            outNbElement = 0;
-            return retCode;
+            double value = inReal0[today];
+            fast = Math.FusedMultiplyAdd(fastBeta, fast, fastK * value);
+            slow = Math.FusedMultiplyAdd(slowBeta, slow, slowK * value);
+            macd = fast - slow;
+            signal = Math.FusedMultiplyAdd(signalBeta, signal, signalK * macd);
+            int outIdx = today - startIdx;
+            outMACD0[outIdx] = macd;
+            outMACDSignal1[outIdx] = signal;
+            outMACDHist2[outIdx] = macd - signal;
         }
-            
-        if (outBegIdx1 != tempInteger || outBegIdx2 != tempInteger || outNbElement1 != outNbElement2 || outNbElement1 != endIdx - startIdx + 1 + lookbackSignal)
-        {
-            outBegIdx = 0;
-            outNbElement = 0;
-            return InternalError;
-        }
-            
-        for (i = 0; i < outNbElement1; i++)
-        {
-            fastEMABuffer[i] -= slowEMABuffer[i];
-        }
-            
-        Array.Copy(fastEMABuffer, lookbackSignal, outMACD0, 0, endIdx - startIdx + 1);
-        retCode = TA_INT_EMA(0, outNbElement1 - 1, fastEMABuffer, optInSignalPeriod2, 2.0 / (optInSignalPeriod2 + 1), ref outBegIdx2, ref outNbElement2, outMACDSignal1);
-            
-        if (retCode != Success)
-        {
-            outBegIdx = 0;
-            outNbElement = 0;
-            return retCode;
-        }
-            
-        for (i = 0; i < outNbElement2; i++)
-        {
-            outMACDHist2[i] = outMACD0[i] - outMACDSignal1[i];
-        }
-            
+
         outBegIdx = startIdx;
-        outNbElement = outNbElement2;
+        outNbElement = endIdx - startIdx + 1;
         return Success;
     }
         
@@ -429,11 +377,10 @@ public static partial class TAFunc
             return Success;
         }
 
-        RollingMoments window = new(inReal0, inReal0, optInTimePeriod0);
+        RollingVariance window = new(inReal0, optInTimePeriod0);
         for (int today = startIdx; today <= endIdx; today++)
         {
-            window.MoveTo(today);
-            outReal0[today - startIdx] = window.SquaresX / optInTimePeriod0;
+            outReal0[today - startIdx] = window.MoveTo(today);
         }
 
         outNbElement = endIdx - startIdx + 1;

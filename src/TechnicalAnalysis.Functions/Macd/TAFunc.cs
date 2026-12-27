@@ -48,19 +48,12 @@ public static partial class TAFunc
         ref double[] outMACDSignal,
         ref double[] outMACDHist)
     {
-        double[] inRealLocal = inReal;
-        double[] outMACDLocal = outMACD;
-        double[] outMACDHistLocal = outMACDHist;
-        double[] outMACDSignalLocal = outMACDSignal;
-        int optInFastPeriodLocal = optInFastPeriod;
-        int optInSignalPeriodLocal = optInSignalPeriod;
-        int optInSlowPeriodLocal = optInSlowPeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inRealLocal, outMACDLocal, outMACDSignalLocal, outMACDHistLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInFastPeriodLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInSlowPeriodLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInSignalPeriodLocal, 1)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inReal, outMACD, outMACDSignal, outMACDHist),
+            ValidationHelper.ValidatePeriodRange(optInFastPeriod),
+            ValidationHelper.ValidatePeriodRange(optInSlowPeriod),
+            ValidationHelper.ValidatePeriodRange(optInSignalPeriod, 1)
         );
         if (validation != Success)
         {
@@ -106,6 +99,6 @@ public static partial class TAFunc
             (optInSlowPeriod, _) = (optInFastPeriod, optInSlowPeriod);
         }
 
-        return EmaLookback(optInSlowPeriod) + EmaLookback(optInSignalPeriod);
+        return EmaLookback(optInSlowPeriod) + EmaLookbackOf(optInSignalPeriod);
     }
 }

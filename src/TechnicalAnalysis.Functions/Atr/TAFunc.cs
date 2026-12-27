@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Functions.TaLib;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -47,24 +49,15 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, inCloseLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal, 1)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, inClose, outReal),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod, 1)
         );
         if (validation != Success)
         {
             return validation;
         }
-
-        int outNbElement1 = 0;
-        int outBegIdx1 = 0;
-        double[] prevATRTemp = new double[1];
 
         outBegIdx = 0;
         outNBElement = 0;
@@ -84,77 +77,53 @@ public static partial class TAFunc
             return TrueRange(startIdx, endIdx, inHigh, inLow, inClose, ref outBegIdx, ref outNBElement, ref outReal);
         }
 
-        double[] tempBuffer = new double[lookbackTotal + (endIdx - startIdx) + 1];
-        RetCode retCode = TrueRange(
-            startIdx - lookbackTotal + 1,
-            endIdx,
-            inHigh,
-            inLow,
-            inClose,
-            ref outBegIdx1,
-            ref outNbElement1,
-            ref tempBuffer);
-        if (retCode == Success)
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] close = inClose;
+        double[] output = outReal;
+        double alpha = 1.0 / optInTimePeriod;
+        double beta = 1.0 - alpha;
+        double average = AverageRangeAt(high, low, close, startIdx - lookbackTotal + 1, startIdx, optInTimePeriod);
+        output[0] = average;
+        for (int today = startIdx + 1; today <= endIdx; today++)
         {
-            retCode = TA_INT_SMA(
-                optInTimePeriod - 1,
-                optInTimePeriod - 1,
-                tempBuffer,
-                optInTimePeriod,
-                ref outBegIdx1,
-                ref outNbElement1,
-                prevATRTemp);
-            if (retCode != Success)
-            {
-                return retCode;
-            }
-
-            double prevATR = prevATRTemp[0];
-            int today = optInTimePeriod;
-            int outIdx = (int)TACore.Globals.UnstablePeriod[FuncUnstId.Atr];
-            while (true)
-            {
-                if (outIdx == 0)
-                {
-                    break;
-                }
-
-                prevATR *= optInTimePeriod - 1;
-                prevATR += tempBuffer[today];
-                today++;
-                prevATR /= optInTimePeriod;
-                outIdx--;
-            }
-
-            outIdx = 1;
-            outReal[0] = prevATR;
-            int nbATR = endIdx - startIdx + 1;
-            while (true)
-            {
-                nbATR--;
-                if (nbATR == 0)
-                {
-                    break;
-                }
-
-                // Wilder smoothing carries the *normalised* average into the next bar. Dividing only
-                // on the way out (outReal[outIdx] = prevATR / optInTimePeriod) left the accumulator
-                // multiplied by (period - 1) every bar, so ATR diverged geometrically and reached
-                // +Infinity within a few hundred bars. The warm-up loop above and Natr both
-                // normalise the running value here; this loop has to as well.
-                prevATR *= optInTimePeriod - 1;
-                prevATR += tempBuffer[today];
-                today++;
-                prevATR /= optInTimePeriod;
-                outReal[outIdx] = prevATR;
-                outIdx++;
-            }
-
-            outBegIdx = startIdx;
-            outNBElement = outIdx;
+            average = Math.FusedMultiplyAdd(beta, average, alpha * TrueRangeAt(high, low, close, today));
+            output[today - startIdx] = average;
         }
 
-        return retCode;
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
+        return Success;
+    }
+
+    // Wilder's smoothing, average += (range - average) / period, seeded with a simple average from the first bar.
+    private static double AverageRangeAt(double[] high, double[] low, double[] close, int first, int bar, int period)
+    {
+        double alpha = 1.0 / period;
+        double sum = 0.0;
+        for (int i = 0; i < period; i++)
+        {
+            sum += TrueRangeAt(high, low, close, first + i);
+        }
+
+        double average = sum / period;
+        for (int today = first + period; today <= bar; today++)
+        {
+            average = Math.FusedMultiplyAdd(1.0 - alpha, average, alpha * TrueRangeAt(high, low, close, today));
+        }
+
+        return average;
+    }
+
+    internal static double TrueRangeAt(double[] high, double[] low, double[] close, int bar)
+    {
+        double previous = close[bar - 1];
+        double range = high[bar] - low[bar];
+        double up = Math.Abs(previous - high[bar]);
+        double down = Math.Abs(previous - low[bar]);
+
+        // Without a branch: which of the three wins is a coin toss that no processor predicts.
+        return TaLibCore.MaxGt(down, TaLibCore.MaxGt(up, range));
     }
 
     /// <summary>

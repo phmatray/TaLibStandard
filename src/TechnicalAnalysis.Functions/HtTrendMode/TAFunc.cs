@@ -81,7 +81,7 @@ public static partial class TAFunc
         int smoothPrice_Idx = 0;
         int maxIdx_smoothPrice = 49;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx)
         );
         if (validation != Success)
         {
@@ -99,12 +99,9 @@ public static partial class TAFunc
         double iTrend2 = iTrend3;
         double iTrend1 = iTrend2;
         int daysInTrend = 0;
-        double dcPhase = 0.0;
-        double prevDCPhase = dcPhase;
+        double dcPhase;
         double sine = 0.0;
-        double prevSine = sine;
         double leadSine = 0.0;
-        double prevLeadSine = leadSine;
         double tempReal = Math.Atan(1.0);
         double rad2Deg = 45.0 / tempReal;
         double deg2Rad = 1.0 / rad2Deg;
@@ -148,7 +145,6 @@ public static partial class TAFunc
             periodWMASum += tempReal * 4.0;
             trailingWMAValue = inReal[trailingWMAIdx];
             trailingWMAIdx++;
-            smoothedValue = periodWMASum * 0.1;
             periodWMASum -= periodWMASub;
             i--;
         }
@@ -161,7 +157,7 @@ public static partial class TAFunc
         detrender_Even[0] = 0.0;
         detrender_Even[1] = 0.0;
         detrender_Even[2] = 0.0;
-        double detrender = 0.0;
+        double detrender;
         double prev_detrender_Odd = 0.0;
         double prev_detrender_Even = 0.0;
         double prev_detrender_input_Odd = 0.0;
@@ -182,7 +178,7 @@ public static partial class TAFunc
         jI_Even[0] = 0.0;
         jI_Even[1] = 0.0;
         jI_Even[2] = 0.0;
-        double jI = 0.0;
+        double jI;
         double prev_jI_Odd = 0.0;
         double prev_jI_Even = 0.0;
         double prev_jI_input_Odd = 0.0;
@@ -193,7 +189,7 @@ public static partial class TAFunc
         jQ_Even[0] = 0.0;
         jQ_Even[1] = 0.0;
         jQ_Even[2] = 0.0;
-        double jQ = 0.0;
+        double jQ;
         double prev_jQ_Odd = 0.0;
         double prev_jQ_Even = 0.0;
         double prev_jQ_input_Odd = 0.0;
@@ -238,7 +234,7 @@ public static partial class TAFunc
             smoothedValue = periodWMASum * 0.1;
             periodWMASum -= periodWMASub;
             smoothPrice[smoothPrice_Idx] = smoothedValue;
-            double q1 = 0.0;
+            double q1;
             if (today % 2 == 0)
             {
                 hilbertTempReal = A * smoothedValue;
@@ -363,7 +359,7 @@ public static partial class TAFunc
 
             period = (0.2 * period) + (0.8 * tempReal);
             smoothPeriod = (0.33 * period) + (0.67 * smoothPeriod);
-            prevDCPhase = dcPhase;
+            double prevDCPhase = dcPhase;
             double dcPeriod = smoothPeriod + 0.5;
             int dcPeriodInt = (int)dcPeriod;
             double realPart = 0.0;
@@ -417,8 +413,8 @@ public static partial class TAFunc
                 dcPhase -= 360.0;
             }
 
-            prevSine = sine;
-            prevLeadSine = leadSine;
+            double prevSine = sine;
+            double prevLeadSine = leadSine;
             sine = Math.Sin(dcPhase * deg2Rad);
             leadSine = Math.Sin((dcPhase + 45.0) * deg2Rad);
             dcPeriod = smoothPeriod + 0.5;

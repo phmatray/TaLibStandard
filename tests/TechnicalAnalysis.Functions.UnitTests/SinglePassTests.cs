@@ -1,0 +1,54 @@
+// Copyright (c) 2023 Philippe Matray. All rights reserved.
+// This file is part of TaLibStandard.
+// TaLibStandard is licensed under the GNU General Public License v3.0.
+// See the LICENSE file in the project root for the full license text.
+// For more information, visit https://github.com/phmatray/TaLibStandard.
+
+namespace TechnicalAnalysis.Functions.UnitTests;
+
+public class SinglePassTests
+{
+    private static readonly double[] s_close = [100, 101, 99, 103, 104, 102, 105, 107, 106, 108, 110, 109, 111, 115, 112, 113];
+
+    [Fact]
+    public void Macd_WithASignalOfOneBar_IsItsOwnSignal()
+    {
+        MacdResult macd = TAMath.Macd(0, s_close.Length - 1, s_close, 3, 6, 1);
+
+        // As TA-Lib 0.8.4. It used to throw: the lookback of a one-bar average was -1.
+        macd.BegIdx.ShouldBe(5);
+        macd.BegIdx.ShouldBe(TAFunc.MacdLookback(3, 6, 1));
+        macd.NBElement.ShouldBe(11);
+        macd.MacdValue[2].ShouldBe(1.714286, 1e-6);
+        macd.MacdSignal.ShouldBe(macd.MacdValue);
+    }
+
+    [Fact]
+    public void Trix_OfOneBar_IsTheRateOfChange()
+    {
+        TrixResult trix = TAMath.Trix(0, s_close.Length - 1, s_close, 1);
+
+        trix.BegIdx.ShouldBe(1);
+        trix.NBElement.ShouldBe(15);
+        trix.Real[0].ShouldBe(1.0, 1e-9);
+    }
+
+    [Theory]
+    [InlineData(5)]
+    [InlineData(20)]
+    public void Variance_KeepsItsDigits_AfterASpike(int period)
+    {
+        Random random = new(1);
+        double[] values = [.. Enumerable.Range(0, 20_000).Select(i => (i % 997 == 500 ? 1e7 : 100) + random.NextDouble())];
+
+        VarianceResult actual = TAMath.Variance(0, values.Length - 1, values, period, 1);
+
+        for (int i = 0; i < actual.NBElement; i++)
+        {
+            double[] window = values[i..(i + period)];
+            double mean = window.Average();
+            double expected = window.Sum(x => (x - mean) * (x - mean)) / period;
+            actual.Real[i].ShouldBe(expected, expected * 1e-6);
+        }
+    }
+}

@@ -41,18 +41,18 @@ public static partial class TAFunc
         ref int[] outMinIdx,
         ref int[] outMaxIdx)
     {
-        double[]? inRealLocal = inReal;
-        int optInTimePeriodLocal = optInTimePeriod;
-        int[]? outMaxIdxLocal = outMaxIdx;
-        int[]? outMinIdxLocal = outMinIdx;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => inRealLocal == null || outMinIdxLocal == null || outMaxIdxLocal == null ? BadParam : Success,
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod)
         );
         if (validation != Success)
         {
             return validation;
+        }
+
+        if (inReal == null || outMinIdx == null || outMaxIdx == null)
+        {
+            return BadParam;
         }
 
         int nbInitialElementNeeded = optInTimePeriod - 1;

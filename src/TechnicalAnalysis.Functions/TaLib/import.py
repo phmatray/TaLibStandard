@@ -140,7 +140,7 @@ def static(code):
     return code.replace("static static", "static")
 
 
-wanted, queue = {}, [f"{camel(f)}{part}" for f in FUNCTIONS for part in ("Impl", "Lookback")]
+wanted, queue = {}, [f"{camel(f)}{part}" for f in FUNCTIONS for part in ("Impl", "Lookback")] + ["KeepIfGt"]  # Adx has a use for it
 while queue:
     name = queue.pop()
     if name in wanted or name in OWN:

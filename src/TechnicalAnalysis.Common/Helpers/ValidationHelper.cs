@@ -192,6 +192,28 @@ public static class ValidationHelper
     }
 
     /// <summary>
+    /// Returns the first failure among the results of validations already run, or <see cref="Success"/>.
+    /// </summary>
+    /// <param name="results">The results, in order of priority.</param>
+    /// <returns>The first result that is not a success, or <see cref="Success"/>.</returns>
+    /// <remarks>
+    /// To be preferred over the overload that takes functions: their closures move the caller's
+    /// parameters to the heap, where every iteration of the calculation then has to read them.
+    /// </remarks>
+    public static RetCode ValidateAll(params ReadOnlySpan<RetCode> results)
+    {
+        foreach (RetCode result in results)
+        {
+            if (result != Success)
+            {
+                return result;
+            }
+        }
+
+        return Success;
+    }
+
+    /// <summary>
     /// Adjusts the start index based on lookback period and validates the calculation range.
     /// </summary>
     /// <param name="lookbackTotal">The total lookback period required.</param>

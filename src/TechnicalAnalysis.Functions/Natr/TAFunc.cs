@@ -54,18 +54,10 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        int outNbElement1 = 0;
-        int outBegIdx1 = 0;
-        double[] prevATRTemp = new double[1];
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, inCloseLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal, 1)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, inClose, outReal),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod, 1)
         );
         if (validation != Success)
         {
@@ -90,77 +82,25 @@ public static partial class TAFunc
             return TrueRange(startIdx, endIdx, inHigh, inLow, inClose, ref outBegIdx, ref outNBElement, ref outReal);
         }
 
-        double[] tempBuffer = new double[lookbackTotal + (endIdx - startIdx) + 1];
-        RetCode retCode = TrueRange(
-            startIdx - lookbackTotal + 1,
-            endIdx,
-            inHigh,
-            inLow,
-            inClose,
-            ref outBegIdx1,
-            ref outNbElement1,
-            ref tempBuffer);
-            
-        if (retCode == Success)
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] close = inClose;
+        double[] output = outReal;
+        double alpha = 1.0 / optInTimePeriod;
+        double beta = 1.0 - alpha;
+        double average = AverageRangeAt(high, low, close, startIdx - lookbackTotal + 1, startIdx, optInTimePeriod);
+        double price = close[startIdx];
+        output[0] = SafeDiv(average, price) * 100.0;
+        for (int today = startIdx + 1; today <= endIdx; today++)
         {
-            retCode = TA_INT_SMA(
-                optInTimePeriod - 1,
-                optInTimePeriod - 1,
-                tempBuffer,
-                optInTimePeriod,
-                ref outBegIdx1,
-                ref outNbElement1,
-                prevATRTemp);
-            if (retCode != Success)
-            {
-                return retCode;
-            }
-
-            double prevATR = prevATRTemp[0];
-            int today = optInTimePeriod;
-            int outIdx = (int)TACore.Globals.UnstablePeriod[FuncUnstId.Natr];
-            while (true)
-            {
-                if (outIdx == 0)
-                {
-                    break;
-                }
-
-                prevATR *= optInTimePeriod - 1;
-                prevATR += tempBuffer[today];
-                today++;
-                prevATR /= optInTimePeriod;
-                outIdx--;
-            }
-
-            outIdx = 1;
-            double tempValue = inClose[startIdx];
-            outReal[0] = SafeDiv(prevATR, tempValue) * 100.0;
-
-            int nbATR = endIdx - startIdx + 1;
-            while (true)
-            {
-                nbATR--;
-                if (nbATR == 0)
-                {
-                    break;
-                }
-
-                prevATR *= optInTimePeriod - 1;
-                prevATR += tempBuffer[today];
-                today++;
-                prevATR /= optInTimePeriod;
-                tempValue = inClose[startIdx + outIdx];
-                outReal[outIdx] = SafeDiv(prevATR, tempValue) * 100.0;
-
-                outIdx++;
-            }
-
-            outBegIdx = startIdx;
-            outNBElement = outIdx;
+            average = Math.FusedMultiplyAdd(beta, average, alpha * TrueRangeAt(high, low, close, today));
+            price = close[today];
+            output[today - startIdx] = SafeDiv(average, price) * 100.0;
         }
 
-        return retCode;
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
+        return Success;
     }
 
     /// <summary>

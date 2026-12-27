@@ -45,13 +45,9 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, inCloseLocal, outRealLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, inClose, outReal)
         );
         if (validation != Success)
         {
@@ -70,37 +66,18 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        while (true)
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] close = inClose;
+        double[] output = outReal;
+        int first = startIdx;
+        int last = endIdx;
+        for (int today = first; today <= last; today++)
         {
-            if (today > endIdx)
-            {
-                break;
-            }
-
-            double tempLT = inLow[today];
-            double tempHT = inHigh[today];
-            double tempCY = inClose[today - 1];
-            double greatest = tempHT - tempLT;
-            double val2 = Math.Abs(tempCY - tempHT);
-            if (val2 > greatest)
-            {
-                greatest = val2;
-            }
-
-            double val3 = Math.Abs(tempCY - tempLT);
-            if (val3 > greatest)
-            {
-                greatest = val3;
-            }
-
-            outReal[outIdx] = greatest;
-            outIdx++;
-            today++;
+            output[today - first] = TrueRangeAt(high, low, close, today);
         }
 
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         outBegIdx = startIdx;
         return Success;
     }

@@ -8085,6 +8085,19 @@ internal static partial class TaLibCore
 
    }
 
+    internal static double KeepIfGt(double a, double b, double x)
+    {
+        if (Sse2.IsSupported)
+        {
+            return Sse2.And(Sse2.CompareScalarLessThan(Lo128(b), Lo128(a)), Lo128(x)).ToScalar();
+        }
+        if (AdvSimd.Arm64.IsSupported)
+        {
+            return AdvSimd.And(AdvSimd.Arm64.CompareGreaterThanScalar(Lo64(a), Lo64(b)), Lo64(x)).ToScalar();
+        }
+        return a > b ? x : 0.0;
+    }
+
    internal static RetCode KstImpl( int startIdx,
                              int endIdx,
                              ReadOnlySpan<double> inReal,

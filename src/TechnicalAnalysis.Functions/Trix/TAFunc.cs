@@ -64,7 +64,7 @@ public static partial class TAFunc
             return validationResult;
         }
 
-        int emaLookback = EmaLookback(optInTimePeriod);
+        int emaLookback = EmaLookbackOf(optInTimePeriod);
         int rocLookback = RocRLookback(1);
         int totalLookback = (emaLookback * 3) + rocLookback;
         if (startIdx < totalLookback)
@@ -155,6 +155,6 @@ public static partial class TAFunc
     /// <returns>The number of historical data points required before the first valid TRIX value can be calculated, or -1 if parameters are invalid.</returns>
     public static int TrixLookback(int optInTimePeriod)
     {
-        return optInTimePeriod is < 1 or > 100000 ? -1 : (EmaLookback(optInTimePeriod) * 3) + RocRLookback(1);
+        return optInTimePeriod is < 1 or > 100000 ? -1 : (EmaLookbackOf(optInTimePeriod) * 3) + RocRLookback(1);
     }
 }

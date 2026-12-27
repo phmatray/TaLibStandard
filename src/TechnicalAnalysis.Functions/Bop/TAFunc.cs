@@ -51,14 +51,9 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] inOpenLocal = inOpen;
-        double[] outRealLocal = outReal;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inOpenLocal, inHighLocal, inLowLocal, inCloseLocal, outRealLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inOpen, inHigh, inLow, inClose, outReal)
         );
         if (validation != Success)
         {

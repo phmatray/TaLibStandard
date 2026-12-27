@@ -37,27 +37,15 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double[] inCloseLocal = inClose;
-        double[] inHighLocal = inHigh;
-        double[] inLowLocal = inLow;
-        double[] outRealLocal = outReal;
-        int optInTimePeriodLocal = optInTimePeriod;
         RetCode validation = ValidationHelper.ValidateAll(
-            () => ValidationHelper.ValidateIndexRange(startIdx, endIdx),
-            () => ValidationHelper.ValidateArrays(inHighLocal, inLowLocal, inCloseLocal, outRealLocal),
-            () => ValidationHelper.ValidatePeriodRange(optInTimePeriodLocal)
+            ValidationHelper.ValidateIndexRange(startIdx, endIdx),
+            ValidationHelper.ValidateArrays(inHigh, inLow, inClose, outReal),
+            ValidationHelper.ValidatePeriodRange(optInTimePeriod)
         );
         if (validation != Success)
         {
             return validation;
         }
-
-        double tempReal;
-        double tempReal2;
-        double diffM;
-        double diffP;
-        double plusDI;
-        double minusDI;
 
         int lookbackTotal = (optInTimePeriod * 2) + (int)TACore.Globals.UnstablePeriod[FuncUnstId.Adx] - 1;
         if (startIdx < lookbackTotal)
@@ -72,204 +60,41 @@ public static partial class TAFunc
             return Success;
         }
 
-        int today = startIdx;
-        outBegIdx = today;
-        double prevMinusDM = 0.0;
-        double prevPlusDM = 0.0;
-        double prevTR = 0.0;
-        today = startIdx - lookbackTotal;
-        double prevHigh = inHigh[today];
-        double prevLow = inLow[today];
-        double prevClose = inClose[today];
-        // The reference implementation seeds with `while (i-- > 0)`, which executes the body
-        // exactly `i` times. Translating it as `while (true) { i--; if (i <= 0) break; ... }`
-        // executes it `i - 1` times, which leaves `today` short of startIdx and makes the tail
-        // loop emit that many extra values: outBegIdx + outNBElement then overruns the input.
-        int i = optInTimePeriod - 1;
-        while (i > 0)
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] close = inClose;
+        double[] output = outReal;
+        int first = startIdx;
+        int last = endIdx;
+        double alpha = 1.0 / optInTimePeriod;
+        int today = first - lookbackTotal + optInTimePeriod;
+        DirectionalMovement movement = DirectionalMovement.At(high, low, close, first - lookbackTotal + 1, today - 1, optInTimePeriod);
+
+        double sum = 0.0;
+        for (int i = 0; i < optInTimePeriod; i++)
         {
-            i--;
+            movement.Add(high, low, close, today, 1.0 - alpha);
+            sum += movement.Index(0.0);
             today++;
-            tempReal = inHigh[today];
-            diffP = tempReal - prevHigh;
-            prevHigh = tempReal;
-            tempReal = inLow[today];
-            diffM = prevLow - tempReal;
-            prevLow = tempReal;
-            if (diffM > 0.0 && diffP < diffM)
-            {
-                prevMinusDM += diffM;
-            }
-            else if (diffP > 0.0 && diffP > diffM)
-            {
-                prevPlusDM += diffP;
-            }
-
-            tempReal = prevHigh - prevLow;
-            tempReal2 = Math.Abs(prevHigh - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            tempReal2 = Math.Abs(prevLow - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            prevTR += tempReal;
-            prevClose = inClose[today];
         }
 
-        double sumDX = 0.0;
-        i = optInTimePeriod;
-        while (i > 0)
+        double average = sum / optInTimePeriod;
+        for (; today <= first; today++)
         {
-            i--;
-            today++;
-            tempReal = inHigh[today];
-            diffP = tempReal - prevHigh;
-            prevHigh = tempReal;
-            tempReal = inLow[today];
-            diffM = prevLow - tempReal;
-            prevLow = tempReal;
-            prevMinusDM -= prevMinusDM / optInTimePeriod;
-            prevPlusDM -= prevPlusDM / optInTimePeriod;
-            if (diffM > 0.0 && diffP < diffM)
-            {
-                prevMinusDM += diffM;
-            }
-            else if (diffP > 0.0 && diffP > diffM)
-            {
-                prevPlusDM += diffP;
-            }
-
-            tempReal = prevHigh - prevLow;
-            tempReal2 = Math.Abs(prevHigh - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            tempReal2 = Math.Abs(prevLow - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
-            prevClose = inClose[today];
-            minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
-            plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
-            tempReal = minusDI + plusDI;
-            sumDX += 100.0 * SafeDiv(Math.Abs(minusDI - plusDI), tempReal);
+            movement.Add(high, low, close, today, 1.0 - alpha);
+            average += (movement.Index(average) - average) * alpha;
         }
 
-        double prevADX = sumDX / optInTimePeriod;
-        i = (int)TACore.Globals.UnstablePeriod[FuncUnstId.Adx];
-        while (i > 0)
+        output[0] = average;
+        for (; today <= last; today++)
         {
-            i--;
-            today++;
-            tempReal = inHigh[today];
-            diffP = tempReal - prevHigh;
-            prevHigh = tempReal;
-            tempReal = inLow[today];
-            diffM = prevLow - tempReal;
-            prevLow = tempReal;
-            prevMinusDM -= prevMinusDM / optInTimePeriod;
-            prevPlusDM -= prevPlusDM / optInTimePeriod;
-            if (diffM > 0.0 && diffP < diffM)
-            {
-                prevMinusDM += diffM;
-            }
-            else if (diffP > 0.0 && diffP > diffM)
-            {
-                prevPlusDM += diffP;
-            }
-
-            tempReal = prevHigh - prevLow;
-            tempReal2 = Math.Abs(prevHigh - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            tempReal2 = Math.Abs(prevLow - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
-            prevClose = inClose[today];
-            minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
-            plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
-            tempReal = minusDI + plusDI;
-            if (!IsZero(tempReal))
-            {
-                tempReal = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
-                prevADX = ((prevADX * (optInTimePeriod - 1)) + tempReal) / optInTimePeriod;
-            }
+            movement.Add(high, low, close, today, 1.0 - alpha);
+            average += (movement.Index(average) - average) * alpha;
+            output[today - first] = average;
         }
 
-        outReal[0] = prevADX;
-        int outIdx = 1;
-        while (true)
-        {
-            if (today >= endIdx)
-            {
-                break;
-            }
-
-            today++;
-            tempReal = inHigh[today];
-            diffP = tempReal - prevHigh;
-            prevHigh = tempReal;
-            tempReal = inLow[today];
-            diffM = prevLow - tempReal;
-            prevLow = tempReal;
-            prevMinusDM -= prevMinusDM / optInTimePeriod;
-            prevPlusDM -= prevPlusDM / optInTimePeriod;
-            if (diffM > 0.0 && diffP < diffM)
-            {
-                prevMinusDM += diffM;
-            }
-            else if (diffP > 0.0 && diffP > diffM)
-            {
-                prevPlusDM += diffP;
-            }
-
-            tempReal = prevHigh - prevLow;
-            tempReal2 = Math.Abs(prevHigh - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            tempReal2 = Math.Abs(prevLow - prevClose);
-            if (tempReal2 > tempReal)
-            {
-                tempReal = tempReal2;
-            }
-
-            prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
-            prevClose = inClose[today];
-            minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
-            plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
-            tempReal = minusDI + plusDI;
-            if (!IsZero(tempReal))
-            {
-                tempReal = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
-                prevADX = ((prevADX * (optInTimePeriod - 1)) + tempReal) / optInTimePeriod;
-            }
-
-            outReal[outIdx] = prevADX;
-            outIdx++;
-        }
-
-        outNBElement = outIdx;
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 
