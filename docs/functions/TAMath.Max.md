@@ -5,8 +5,40 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Max\(double\[\], int\)](TAMath.Max.md#TechnicalAnalysis.Functions.TAMath.Max(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Max\(double\[\], int\)') | Calculates the highest value over a specified time period \(MAX\)\. |
 | [Max\(int, int, double\[\], int\)](TAMath.Max.md#TechnicalAnalysis.Functions.TAMath.Max(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Max\(int, int, double\[\], int\)') | Calculates the highest value over a specified time period \(MAX\)\. |
 | [Max\(int, int, float\[\], int\)](TAMath.Max.md#TechnicalAnalysis.Functions.TAMath.Max(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Max\(int, int, float\[\], int\)') | Calculates the highest value over a specified time period \(MAX\) using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Max(double[],int)'></a>
+
+## TAMath\.Max\(double\[\], int\) Method
+
+Calculates the highest value over a specified time period \(MAX\)\.
+
+```csharp
+public static TechnicalAnalysis.Functions.MaxResult Max(double[] real, int timePeriod=30);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Max(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Input array of real values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Max(double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to look back for finding the maximum value\.
+
+#### Returns
+[MaxResult](MaxResult.md 'TechnicalAnalysis\.Functions\.MaxResult')  
+A MaxResult containing the maximum values over each rolling window\.
+
+### Remarks
+The MAX function identifies the highest value within a moving window of the specified time period\.
+This is useful for identifying resistance levels and tracking the upper boundaries of price movements\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Max(int,int,double[],int)'></a>
 

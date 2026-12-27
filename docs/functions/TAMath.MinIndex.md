@@ -5,8 +5,41 @@
 
 | Overloads | |
 | :--- | :--- |
+| [MinIndex\(double\[\], int\)](TAMath.MinIndex.md#TechnicalAnalysis.Functions.TAMath.MinIndex(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.MinIndex\(double\[\], int\)') | Calculates the index of the lowest value over a specified time period \(MININDEX\)\. |
 | [MinIndex\(int, int, double\[\], int\)](TAMath.MinIndex.md#TechnicalAnalysis.Functions.TAMath.MinIndex(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.MinIndex\(int, int, double\[\], int\)') | Calculates the index of the lowest value over a specified time period \(MININDEX\)\. |
 | [MinIndex\(int, int, float\[\], int\)](TAMath.MinIndex.md#TechnicalAnalysis.Functions.TAMath.MinIndex(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.MinIndex\(int, int, float\[\], int\)') | Calculates the index of the lowest value over a specified time period \(MININDEX\) using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.MinIndex(double[],int)'></a>
+
+## TAMath\.MinIndex\(double\[\], int\) Method
+
+Calculates the index of the lowest value over a specified time period \(MININDEX\)\.
+
+```csharp
+public static TechnicalAnalysis.Functions.MinIndexResult MinIndex(double[] real, int timePeriod=30);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.MinIndex(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Input array of real values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.MinIndex(double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to look back for finding the minimum value\.
+
+#### Returns
+[MinIndexResult](MinIndexResult.md 'TechnicalAnalysis\.Functions\.MinIndexResult')  
+A MinIndexResult containing the indices of minimum values over each rolling window\.
+
+### Remarks
+The MININDEX function returns the index \(position\) of the lowest value within a moving window
+of the specified time period\. This is useful for identifying exactly when minimum values occurred
+in the data series\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.MinIndex(int,int,double[],int)'></a>
 

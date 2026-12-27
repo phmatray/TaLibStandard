@@ -28,3 +28,7 @@ Implements [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api
 | [BegIdx](IndicatorResult.BegIdx.md 'TechnicalAnalysis\.Common\.IndicatorResult\.BegIdx') | Gets the beginning index of the calculated output series\. |
 | [NBElement](IndicatorResult.NBElement.md 'TechnicalAnalysis\.Common\.IndicatorResult\.NBElement') | Gets the number of elements in the calculated output series\. |
 | [RetCode](IndicatorResult.RetCode.md 'TechnicalAnalysis\.Common\.IndicatorResult\.RetCode') | Gets the return code indicating the status of the indicator calculation\. |
+
+| Methods | |
+| :--- | :--- |
+| [Align\(double\[\]\)](IndicatorResult.Align(double[]).md 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(double\[\]\)') | Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\. |

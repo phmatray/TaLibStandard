@@ -5,8 +5,36 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Floor\(double\[\]\)](TAMath.Floor.md#TechnicalAnalysis.Functions.TAMath.Floor(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Floor\(double\[\]\)') | Calculates the vector floor function for each element in the input array\. |
 | [Floor\(int, int, double\[\]\)](TAMath.Floor.md#TechnicalAnalysis.Functions.TAMath.Floor(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Floor\(int, int, double\[\]\)') | Calculates the vector floor function for each element in the input array\. |
 | [Floor\(int, int, float\[\]\)](TAMath.Floor.md#TechnicalAnalysis.Functions.TAMath.Floor(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Floor\(int, int, float\[\]\)') | Calculates the vector floor function for each element in the input array\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Floor(double[])'></a>
+
+## TAMath\.Floor\(double\[\]\) Method
+
+Calculates the vector floor function for each element in the input array\.
+
+```csharp
+public static TechnicalAnalysis.Functions.FloorResult Floor(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Floor(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of real values to calculate the floor for\.
+
+#### Returns
+[FloorResult](FloorResult.md 'TechnicalAnalysis\.Functions\.FloorResult')  
+A [FloorResult](FloorResult.md 'TechnicalAnalysis\.Functions\.FloorResult') containing the calculated floor values, 
+along with the starting index of the result and the number of elements generated\.
+
+### Remarks
+The floor function returns the largest integer less than or equal to each value in the input array\.
+For example, floor\(2\.8\) returns 2\.0, and floor\(\-2\.3\) returns \-3\.0\.
+This is useful for rounding down values to the nearest integer in technical analysis calculations\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Floor(int,int,double[])'></a>
 

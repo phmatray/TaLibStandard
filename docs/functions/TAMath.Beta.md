@@ -5,8 +5,49 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Beta\(double\[\], double\[\], int\)](TAMath.Beta.md#TechnicalAnalysis.Functions.TAMath.Beta(double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Beta\(double\[\], double\[\], int\)') | Calculates the Beta coefficient between two price series\. |
 | [Beta\(int, int, double\[\], double\[\], int\)](TAMath.Beta.md#TechnicalAnalysis.Functions.TAMath.Beta(int,int,double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Beta\(int, int, double\[\], double\[\], int\)') | Calculates the Beta coefficient between two price series\. |
 | [Beta\(int, int, float\[\], float\[\], int\)](TAMath.Beta.md#TechnicalAnalysis.Functions.TAMath.Beta(int,int,float[],float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Beta\(int, int, float\[\], float\[\], int\)') | Calculates the Beta coefficient between two price series using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Beta(double[],double[],int)'></a>
+
+## TAMath\.Beta\(double\[\], double\[\], int\) Method
+
+Calculates the Beta coefficient between two price series\.
+
+```csharp
+public static TechnicalAnalysis.Functions.BetaResult Beta(double[] real0, double[] real1, int timePeriod=5);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Beta(double[],double[],int).real0'></a>
+
+`real0` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of prices for the first security \(typically the security being analyzed\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Beta(double[],double[],int).real1'></a>
+
+`real1` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of prices for the second security \(typically the market benchmark\)\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Beta(double[],double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to use in the calculation\.
+
+#### Returns
+[BetaResult](BetaResult.md 'TechnicalAnalysis\.Functions\.BetaResult')  
+A [BetaResult](BetaResult.md 'TechnicalAnalysis\.Functions\.BetaResult') object containing the calculated beta values
+and associated metadata\.
+
+### Remarks
+Beta measures the volatility or systematic risk of a security or portfolio compared to the market as a whole\.
+It is calculated as the covariance between the returns of the security and the market divided by the variance
+of the market returns\. A beta of 1 indicates the security moves with the market, greater than 1 indicates
+higher volatility than the market, and less than 1 indicates lower volatility\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Beta(int,int,double[],double[],int)'></a>
 

@@ -5,8 +5,36 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Sin\(double\[\]\)](TAMath.Sin.md#TechnicalAnalysis.Functions.TAMath.Sin(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Sin\(double\[\]\)') | Calculates the trigonometric sine for each element in the input array\. |
 | [Sin\(int, int, double\[\]\)](TAMath.Sin.md#TechnicalAnalysis.Functions.TAMath.Sin(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Sin\(int, int, double\[\]\)') | Calculates the trigonometric sine for each element in the input array\. |
 | [Sin\(int, int, float\[\]\)](TAMath.Sin.md#TechnicalAnalysis.Functions.TAMath.Sin(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Sin\(int, int, float\[\]\)') | Calculates the trigonometric sine for each element in the input array\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Sin(double[])'></a>
+
+## TAMath\.Sin\(double\[\]\) Method
+
+Calculates the trigonometric sine for each element in the input array\.
+
+```csharp
+public static TechnicalAnalysis.Functions.SinResult Sin(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Sin(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of real values \(in radians\) to calculate the sine for\.
+
+#### Returns
+[SinResult](SinResult.md 'TechnicalAnalysis\.Functions\.SinResult')  
+A [SinResult](SinResult.md 'TechnicalAnalysis\.Functions\.SinResult') containing the calculated sine values, 
+along with the starting index of the result and the number of elements generated\.
+
+### Remarks
+The sine function takes input values in radians and returns values in the range \[\-1, 1\]\.
+In technical analysis, trigonometric functions are often used in cycle analysis and
+for generating oscillating indicators\. To convert degrees to radians, multiply by π/180\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Sin(int,int,double[])'></a>
 

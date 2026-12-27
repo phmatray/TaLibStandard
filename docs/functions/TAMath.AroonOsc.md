@@ -5,8 +5,47 @@
 
 | Overloads | |
 | :--- | :--- |
+| [AroonOsc\(double\[\], double\[\], int\)](TAMath.AroonOsc.md#TechnicalAnalysis.Functions.TAMath.AroonOsc(double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.AroonOsc\(double\[\], double\[\], int\)') | Calculates the Aroon Oscillator \(AROONOSC\) which measures the strength of a trend and likelihood of continuation\. |
 | [AroonOsc\(int, int, double\[\], double\[\], int\)](TAMath.AroonOsc.md#TechnicalAnalysis.Functions.TAMath.AroonOsc(int,int,double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.AroonOsc\(int, int, double\[\], double\[\], int\)') | Calculates the Aroon Oscillator \(AROONOSC\) which measures the strength of a trend and likelihood of continuation\. |
 | [AroonOsc\(int, int, float\[\], float\[\], int\)](TAMath.AroonOsc.md#TechnicalAnalysis.Functions.TAMath.AroonOsc(int,int,float[],float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.AroonOsc\(int, int, float\[\], float\[\], int\)') | Calculates the Aroon Oscillator \(AROONOSC\) which measures the strength of a trend and likelihood of continuation\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.AroonOsc(double[],double[],int)'></a>
+
+## TAMath\.AroonOsc\(double\[\], double\[\], int\) Method
+
+Calculates the Aroon Oscillator \(AROONOSC\) which measures the strength of a trend and likelihood of continuation\.
+
+```csharp
+public static TechnicalAnalysis.Functions.AroonOscResult AroonOsc(double[] high, double[] low, int timePeriod=14);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.AroonOsc(double[],double[],int).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.AroonOsc(double[],double[],int).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.AroonOsc(double[],double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to use in the calculation \(default: 14\)\.
+
+#### Returns
+[AroonOscResult](AroonOscResult.md 'TechnicalAnalysis\.Functions\.AroonOscResult')  
+An AroonOscResult containing the calculated values and metadata\.
+
+### Remarks
+The Aroon Oscillator is calculated as the difference between Aroon Up and Aroon Down\.
+It oscillates between \-100 and \+100 with zero as the center line\.
+Positive values indicate an upward trend, while negative values indicate a downward trend\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.AroonOsc(int,int,double[],double[],int)'></a>
 

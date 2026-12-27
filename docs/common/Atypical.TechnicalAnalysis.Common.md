@@ -80,6 +80,7 @@
   - **[BegIdx](IndicatorResult.BegIdx.md 'TechnicalAnalysis\.Common\.IndicatorResult\.BegIdx')** `Property` Gets the beginning index of the calculated output series\.
   - **[NBElement](IndicatorResult.NBElement.md 'TechnicalAnalysis\.Common\.IndicatorResult\.NBElement')** `Property` Gets the number of elements in the calculated output series\.
   - **[RetCode](IndicatorResult.RetCode.md 'TechnicalAnalysis\.Common\.IndicatorResult\.RetCode')** `Property` Gets the return code indicating the status of the indicator calculation\.
+  - **[Align\(double\[\]\)](IndicatorResult.Align(double[]).md 'TechnicalAnalysis\.Common\.IndicatorResult\.Align\(double\[\]\)')** `Method` Places an output of this result on the bars of the input: the value of bar `i` is at index `i`\.
 - **[MathHelper](MathHelper.md 'TechnicalAnalysis\.Common\.MathHelper')** `Class` Provides helper methods for mathematical function indicators\.
   - **[ApplyMathFunction\(int, int, double\[\], int, int, double\[\], Func&lt;double,double&gt;\)](MathHelper.ApplyMathFunction(int,int,double[],int,int,double[],Func_double,double_).md 'TechnicalAnalysis\.Common\.MathHelper\.ApplyMathFunction\(int, int, double\[\], int, int, double\[\], System\.Func\<double,double\>\)')** `Method` Applies a mathematical function element\-wise to an input array\.
 - **[MoneyFlow](MoneyFlow.md 'TechnicalAnalysis\.Common\.MoneyFlow')** `Class`

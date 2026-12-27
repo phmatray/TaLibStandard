@@ -185,13 +185,10 @@ using TechnicalAnalysis.Functions;
 
 double[] closingPrices = [.. /* your OHLCV data */];
 
-// RsiResult exposes RetCode, BegIdx, NBElement and the Real[] output array
-RsiResult rsi = TAMath.Rsi(0, closingPrices.Length - 1, closingPrices, timePeriod: 14);
+RsiResult result = TAMath.Rsi(closingPrices, timePeriod: 14);
 
-if (rsi.RetCode == RetCode.Success)
-{
-    double latestRsi = rsi.Real[^1]; // most recent RSI value
-}
+double[] rsi = result.Align(result.Real); // rsi[i] belongs to closingPrices[i], NaN during the warm-up
+double latestRsi = rsi[^1];
 ```
 
 ### Low-level API (`TAFunc`) — original TA-Lib signature
@@ -231,7 +228,7 @@ inputs. See the [full function list](./docs/functions.md) for every available in
 candlestick pattern, and the [Demo.BlazorWasm](./Demo.BlazorWasm) project for a working end-to-end
 example that charts these indicators.
 
-> **One rule to internalise before anything else.** `TAMath` fills its output array from index `0`, not
+> **Without `Align`, one rule matters before anything else.** `TAMath` fills its output array from index `0`, not
 > from the input index it corresponds to. Output element `k` describes **input index `BegIdx + k`**, for
 > `k` in `[0, NBElement)`; everything from `NBElement` onwards is a meaningless zero. Getting this wrong
 > shifts every signal in time, silently. The [getting started guide](./docs/guides/getting-started.md)

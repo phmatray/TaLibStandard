@@ -5,8 +5,43 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Kama\(double\[\], int\)](TAMath.Kama.md#TechnicalAnalysis.Functions.TAMath.Kama(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Kama\(double\[\], int\)') | Calculates the Kaufman Adaptive Moving Average \(KAMA\) for the specified range of data\. |
 | [Kama\(int, int, double\[\], int\)](TAMath.Kama.md#TechnicalAnalysis.Functions.TAMath.Kama(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Kama\(int, int, double\[\], int\)') | Calculates the Kaufman Adaptive Moving Average \(KAMA\) for the specified range of data\. |
 | [Kama\(int, int, float\[\], int\)](TAMath.Kama.md#TechnicalAnalysis.Functions.TAMath.Kama(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Kama\(int, int, float\[\], int\)') | Calculates the Kaufman Adaptive Moving Average \(KAMA\) for float input data\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Kama(double[],int)'></a>
+
+## TAMath\.Kama\(double\[\], int\) Method
+
+Calculates the Kaufman Adaptive Moving Average \(KAMA\) for the specified range of data\.
+
+```csharp
+public static TechnicalAnalysis.Functions.KamaResult Kama(double[] real, int timePeriod=30);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Kama(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The input data array containing price values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Kama(double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to use in the KAMA calculation\. Default is 30\.
+
+#### Returns
+[KamaResult](KamaResult.md 'TechnicalAnalysis\.Functions\.KamaResult')  
+A KamaResult object containing the calculated values and metadata\.
+
+### Remarks
+The Kaufman Adaptive Moving Average \(KAMA\) was developed by Perry Kaufman\. It is designed to
+account for market noise or volatility\. KAMA will closely follow prices when the price swings
+are relatively small and the noise is low\. KAMA will adjust when the price swings widen and
+follow prices from a greater distance\. This trend\-following indicator can be used to identify
+the overall trend, time turning points and filter price movements\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Kama(int,int,double[],int)'></a>
 

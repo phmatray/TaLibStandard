@@ -5,8 +5,55 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Ad\(double\[\], double\[\], double\[\], double\[\]\)](TAMath.Ad.md#TechnicalAnalysis.Functions.TAMath.Ad(double[],double[],double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Ad\(double\[\], double\[\], double\[\], double\[\]\)') | Calculates the Accumulation/Distribution \(A/D\) indicator\. |
 | [Ad\(int, int, double\[\], double\[\], double\[\], double\[\]\)](TAMath.Ad.md#TechnicalAnalysis.Functions.TAMath.Ad(int,int,double[],double[],double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Ad\(int, int, double\[\], double\[\], double\[\], double\[\]\)') | Calculates the Accumulation/Distribution \(A/D\) indicator\. |
 | [Ad\(int, int, float\[\], float\[\], float\[\], float\[\]\)](TAMath.Ad.md#TechnicalAnalysis.Functions.TAMath.Ad(int,int,float[],float[],float[],float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Ad\(int, int, float\[\], float\[\], float\[\], float\[\]\)') | Calculates the Accumulation/Distribution \(A/D\) indicator using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Ad(double[],double[],double[],double[])'></a>
+
+## TAMath\.Ad\(double\[\], double\[\], double\[\], double\[\]\) Method
+
+Calculates the Accumulation/Distribution \(A/D\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.AdResult Ad(double[] high, double[] low, double[] close, double[] volume);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Ad(double[],double[],double[],double[]).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Ad(double[],double[],double[],double[]).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Ad(double[],double[],double[],double[]).close'></a>
+
+`close` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of closing prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Ad(double[],double[],double[],double[]).volume'></a>
+
+`volume` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of trading volumes\.
+
+#### Returns
+[AdResult](AdResult.md 'TechnicalAnalysis\.Functions\.AdResult')  
+An AdResult object containing the calculated values\.
+
+### Remarks
+The Accumulation/Distribution indicator is a cumulative indicator that uses volume and price to assess whether 
+a stock is being accumulated or distributed\. The A/D measure seeks to identify divergences between the stock 
+price and volume flow\. This provides insight into how strong a trend is\. If the price is rising but the 
+indicator is falling, then it suggests that buying volume may not be enough to support the price rise and 
+a price decline could be forthcoming\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Ad(int,int,double[],double[],double[],double[])'></a>
 

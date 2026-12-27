@@ -5,8 +5,37 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Sqrt\(double\[\]\)](TAMath.Sqrt.md#TechnicalAnalysis.Functions.TAMath.Sqrt(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Sqrt\(double\[\]\)') | Calculates the square root for each element in the input array\. |
 | [Sqrt\(int, int, double\[\]\)](TAMath.Sqrt.md#TechnicalAnalysis.Functions.TAMath.Sqrt(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Sqrt\(int, int, double\[\]\)') | Calculates the square root for each element in the input array\. |
 | [Sqrt\(int, int, float\[\]\)](TAMath.Sqrt.md#TechnicalAnalysis.Functions.TAMath.Sqrt(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Sqrt\(int, int, float\[\]\)') | Calculates the square root for each element in the input array\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Sqrt(double[])'></a>
+
+## TAMath\.Sqrt\(double\[\]\) Method
+
+Calculates the square root for each element in the input array\.
+
+```csharp
+public static TechnicalAnalysis.Functions.SqrtResult Sqrt(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Sqrt(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of real values to calculate the square root for\.
+
+#### Returns
+[SqrtResult](SqrtResult.md 'TechnicalAnalysis\.Functions\.SqrtResult')  
+A [SqrtResult](SqrtResult.md 'TechnicalAnalysis\.Functions\.SqrtResult') containing the calculated square root values, 
+along with the starting index of the result and the number of elements generated\.
+
+### Remarks
+The square root function returns the positive square root of each input value\.
+This function is undefined for negative values, which will result in NaN\.
+In technical analysis, square roots are commonly used in volatility calculations,
+such as in the calculation of standard deviation and related indicators\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Sqrt(int,int,double[])'></a>
 

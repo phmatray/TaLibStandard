@@ -5,8 +5,41 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Sum\(double\[\], int\)](TAMath.Sum.md#TechnicalAnalysis.Functions.TAMath.Sum(double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Sum\(double\[\], int\)') | Calculates the summation of values over a specified time period \(SUM\)\. |
 | [Sum\(int, int, double\[\], int\)](TAMath.Sum.md#TechnicalAnalysis.Functions.TAMath.Sum(int,int,double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Sum\(int, int, double\[\], int\)') | Calculates the summation of values over a specified time period \(SUM\)\. |
 | [Sum\(int, int, float\[\], int\)](TAMath.Sum.md#TechnicalAnalysis.Functions.TAMath.Sum(int,int,float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Sum\(int, int, float\[\], int\)') | Calculates the summation of values over a specified time period \(SUM\) using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Sum(double[],int)'></a>
+
+## TAMath\.Sum\(double\[\], int\) Method
+
+Calculates the summation of values over a specified time period \(SUM\)\.
+
+```csharp
+public static TechnicalAnalysis.Functions.SumResult Sum(double[] real, int timePeriod=30);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Sum(double[],int).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Input array of real values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Sum(double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to sum\.
+
+#### Returns
+[SumResult](SumResult.md 'TechnicalAnalysis\.Functions\.SumResult')  
+A SumResult containing the sum values over each rolling window\.
+
+### Remarks
+The SUM function calculates the total sum of values within a moving window of the specified time period\.
+This is a fundamental calculation used in many other indicators and can help identify cumulative trends
+or total volume/value over specific periods\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Sum(int,int,double[],int)'></a>
 

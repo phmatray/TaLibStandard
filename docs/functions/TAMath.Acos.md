@@ -5,8 +5,37 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Acos\(double\[\]\)](TAMath.Acos.md#TechnicalAnalysis.Functions.TAMath.Acos(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Acos\(double\[\]\)') | Calculates the arc cosine \(inverse cosine\) of input values\. |
 | [Acos\(int, int, double\[\]\)](TAMath.Acos.md#TechnicalAnalysis.Functions.TAMath.Acos(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Acos\(int, int, double\[\]\)') | Calculates the arc cosine \(inverse cosine\) of input values\. |
 | [Acos\(int, int, float\[\]\)](TAMath.Acos.md#TechnicalAnalysis.Functions.TAMath.Acos(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Acos\(int, int, float\[\]\)') | Calculates the arc cosine \(inverse cosine\) of input values\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Acos(double[])'></a>
+
+## TAMath\.Acos\(double\[\]\) Method
+
+Calculates the arc cosine \(inverse cosine\) of input values\.
+
+```csharp
+public static TechnicalAnalysis.Functions.AcosResult Acos(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Acos(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Input array of values \(must be between \-1 and 1\)\.
+
+#### Returns
+[AcosResult](AcosResult.md 'TechnicalAnalysis\.Functions\.AcosResult')  
+An AcosResult containing the calculated arc cosine values in radians and calculation metadata\.
+
+### Remarks
+The arc cosine function:
+\- Returns the angle whose cosine is the input value
+\- Input values must be in the range \[\-1, 1\]
+\- Output values are in radians, ranging from 0 to π
+\- Invalid input values \(outside \[\-1, 1\]\) will result in NaN
 
 <a name='TechnicalAnalysis.Functions.TAMath.Acos(int,int,double[])'></a>
 

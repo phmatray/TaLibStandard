@@ -5,8 +5,48 @@
 
 | Overloads | |
 | :--- | :--- |
+| [T3\(double\[\], int, double\)](TAMath.T3.md#TechnicalAnalysis.Functions.TAMath.T3(double[],int,double) 'TechnicalAnalysis\.Functions\.TAMath\.T3\(double\[\], int, double\)') | Calculates the T3 Triple Exponential Moving Average for the specified range of data\. |
 | [T3\(int, int, double\[\], int, double\)](TAMath.T3.md#TechnicalAnalysis.Functions.TAMath.T3(int,int,double[],int,double) 'TechnicalAnalysis\.Functions\.TAMath\.T3\(int, int, double\[\], int, double\)') | Calculates the T3 Triple Exponential Moving Average for the specified range of data\. |
 | [T3\(int, int, float\[\], int, double\)](TAMath.T3.md#TechnicalAnalysis.Functions.TAMath.T3(int,int,float[],int,double) 'TechnicalAnalysis\.Functions\.TAMath\.T3\(int, int, float\[\], int, double\)') | Calculates the T3 Triple Exponential Moving Average for float input data\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.T3(double[],int,double)'></a>
+
+## TAMath\.T3\(double\[\], int, double\) Method
+
+Calculates the T3 Triple Exponential Moving Average for the specified range of data\.
+
+```csharp
+public static TechnicalAnalysis.Functions.T3Result T3(double[] real, int timePeriod=5, double vFactor=0.7);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.T3(double[],int,double).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The input data array containing price values\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.T3(double[],int,double).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to use in the T3 calculation\. Default is 5\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.T3(double[],int,double).vFactor'></a>
+
+`vFactor` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The volume factor \(0\-1\) that controls the smoothing\. Default is 0\.7\.
+
+#### Returns
+[T3Result](T3Result.md 'TechnicalAnalysis\.Functions\.T3Result')  
+A T3Result object containing the calculated values and metadata\.
+
+### Remarks
+The T3 Triple Exponential Moving Average is a type of moving average developed by Tim Tillson\.
+It incorporates multiple exponential moving averages and includes a volume factor to provide
+better smoothing with reduced lag\. The vFactor parameter controls the amount of smoothing,
+where higher values \(closer to 1\) provide more smoothing but may introduce more lag\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.T3(int,int,double[],int,double)'></a>
 

@@ -5,8 +5,35 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Cos\(double\[\]\)](TAMath.Cos.md#TechnicalAnalysis.Functions.TAMath.Cos(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Cos\(double\[\]\)') | Calculates the trigonometric cosine of each element in the input array\. |
 | [Cos\(int, int, double\[\]\)](TAMath.Cos.md#TechnicalAnalysis.Functions.TAMath.Cos(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Cos\(int, int, double\[\]\)') | Calculates the trigonometric cosine of each element in the input array\. |
 | [Cos\(int, int, float\[\]\)](TAMath.Cos.md#TechnicalAnalysis.Functions.TAMath.Cos(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Cos\(int, int, float\[\]\)') | Calculates the trigonometric cosine of each element in the input array\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Cos(double[])'></a>
+
+## TAMath\.Cos\(double\[\]\) Method
+
+Calculates the trigonometric cosine of each element in the input array\.
+
+```csharp
+public static TechnicalAnalysis.Functions.CosResult Cos(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Cos(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The input array of values in radians\.
+
+#### Returns
+[CosResult](CosResult.md 'TechnicalAnalysis\.Functions\.CosResult')  
+A CosResult containing the calculated cosine values\.
+
+### Remarks
+This function computes the cosine for each element in the input array\.
+The input values are expected to be in radians\.
+The output values will be in the range \[\-1, 1\]\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Cos(int,int,double[])'></a>
 

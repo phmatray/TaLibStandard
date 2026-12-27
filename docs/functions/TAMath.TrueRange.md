@@ -5,8 +5,51 @@
 
 | Overloads | |
 | :--- | :--- |
+| [TrueRange\(double\[\], double\[\], double\[\]\)](TAMath.TrueRange.md#TechnicalAnalysis.Functions.TAMath.TrueRange(double[],double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.TrueRange\(double\[\], double\[\], double\[\]\)') | Calculates the True Range \(TRANGE\) indicator\. |
 | [TrueRange\(int, int, double\[\], double\[\], double\[\]\)](TAMath.TrueRange.md#TechnicalAnalysis.Functions.TAMath.TrueRange(int,int,double[],double[],double[]) 'TechnicalAnalysis\.Functions\.TAMath\.TrueRange\(int, int, double\[\], double\[\], double\[\]\)') | Calculates the True Range \(TRANGE\) indicator\. |
 | [TrueRange\(int, int, float\[\], float\[\], float\[\]\)](TAMath.TrueRange.md#TechnicalAnalysis.Functions.TAMath.TrueRange(int,int,float[],float[],float[]) 'TechnicalAnalysis\.Functions\.TAMath\.TrueRange\(int, int, float\[\], float\[\], float\[\]\)') | Calculates the True Range \(TRANGE\) indicator using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.TrueRange(double[],double[],double[])'></a>
+
+## TAMath\.TrueRange\(double\[\], double\[\], double\[\]\) Method
+
+Calculates the True Range \(TRANGE\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.TrueRangeResult TrueRange(double[] high, double[] low, double[] close);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.TrueRange(double[],double[],double[]).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.TrueRange(double[],double[],double[]).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.TrueRange(double[],double[],double[]).close'></a>
+
+`close` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+An array of closing prices\.
+
+#### Returns
+[TrueRangeResult](TrueRangeResult.md 'TechnicalAnalysis\.Functions\.TrueRangeResult')  
+A TrueRangeResult object containing the calculated values\.
+
+### Remarks
+True Range is the greatest of the following:
+\- Current high minus current low
+\- Absolute value of current high minus previous close
+\- Absolute value of current low minus previous close
+
+True Range captures volatility from gaps and limit moves\. It is a component of the Average True Range \(ATR\) indicator\.
+Unlike the traditional range calculation, True Range accounts for gaps between trading sessions\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.TrueRange(int,int,double[],double[],double[])'></a>
 

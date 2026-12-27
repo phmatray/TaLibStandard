@@ -5,8 +5,35 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Atan\(double\[\]\)](TAMath.Atan.md#TechnicalAnalysis.Functions.TAMath.Atan(double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Atan\(double\[\]\)') | Calculates the arctangent \(inverse tangent\) of each element in the input array\. |
 | [Atan\(int, int, double\[\]\)](TAMath.Atan.md#TechnicalAnalysis.Functions.TAMath.Atan(int,int,double[]) 'TechnicalAnalysis\.Functions\.TAMath\.Atan\(int, int, double\[\]\)') | Calculates the arctangent \(inverse tangent\) of each element in the input array\. |
 | [Atan\(int, int, float\[\]\)](TAMath.Atan.md#TechnicalAnalysis.Functions.TAMath.Atan(int,int,float[]) 'TechnicalAnalysis\.Functions\.TAMath\.Atan\(int, int, float\[\]\)') | Calculates the arctangent \(inverse tangent\) of each element in the input array\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Atan(double[])'></a>
+
+## TAMath\.Atan\(double\[\]\) Method
+
+Calculates the arctangent \(inverse tangent\) of each element in the input array\.
+
+```csharp
+public static TechnicalAnalysis.Functions.AtanResult Atan(double[] real);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Atan(double[]).real'></a>
+
+`real` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The input array of values\.
+
+#### Returns
+[AtanResult](AtanResult.md 'TechnicalAnalysis\.Functions\.AtanResult')  
+An AtanResult containing the calculated arctangent values in radians\.
+
+### Remarks
+This function computes the arctangent \(inverse tangent\) for each element in the input array\.
+The input values can be any real number\.
+The output values are in radians in the range \[\-π/2, π/2\]\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Atan(int,int,double[])'></a>
 

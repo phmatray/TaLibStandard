@@ -5,8 +5,65 @@
 
 | Overloads | |
 | :--- | :--- |
+| [Mfi\(double\[\], double\[\], double\[\], double\[\], int\)](TAMath.Mfi.md#TechnicalAnalysis.Functions.TAMath.Mfi(double[],double[],double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Mfi\(double\[\], double\[\], double\[\], double\[\], int\)') | Calculates the Money Flow Index \(MFI\) indicator\. |
 | [Mfi\(int, int, double\[\], double\[\], double\[\], double\[\], int\)](TAMath.Mfi.md#TechnicalAnalysis.Functions.TAMath.Mfi(int,int,double[],double[],double[],double[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Mfi\(int, int, double\[\], double\[\], double\[\], double\[\], int\)') | Calculates the Money Flow Index \(MFI\) indicator\. |
 | [Mfi\(int, int, float\[\], float\[\], float\[\], float\[\], int\)](TAMath.Mfi.md#TechnicalAnalysis.Functions.TAMath.Mfi(int,int,float[],float[],float[],float[],int) 'TechnicalAnalysis\.Functions\.TAMath\.Mfi\(int, int, float\[\], float\[\], float\[\], float\[\], int\)') | Calculates the Money Flow Index \(MFI\) indicator using float arrays\. |
+
+<a name='TechnicalAnalysis.Functions.TAMath.Mfi(double[],double[],double[],double[],int)'></a>
+
+## TAMath\.Mfi\(double\[\], double\[\], double\[\], double\[\], int\) Method
+
+Calculates the Money Flow Index \(MFI\) indicator\.
+
+```csharp
+public static TechnicalAnalysis.Functions.MfiResult Mfi(double[] high, double[] low, double[] close, double[] volume, int timePeriod=14);
+```
+#### Parameters
+
+<a name='TechnicalAnalysis.Functions.TAMath.Mfi(double[],double[],double[],double[],int).high'></a>
+
+`high` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of high prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Mfi(double[],double[],double[],double[],int).low'></a>
+
+`low` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of low prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Mfi(double[],double[],double[],double[],int).close'></a>
+
+`close` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of closing prices\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Mfi(double[],double[],double[],double[],int).volume'></a>
+
+`volume` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+Array of trading volumes\.
+
+<a name='TechnicalAnalysis.Functions.TAMath.Mfi(double[],double[],double[],double[],int).timePeriod'></a>
+
+`timePeriod` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of periods to use in the calculation \(default: 14\)\.
+
+#### Returns
+[MfiResult](MfiResult.md 'TechnicalAnalysis\.Functions\.MfiResult')  
+An MfiResult object containing the calculated MFI values\.
+
+### Remarks
+The Money Flow Index \(MFI\) is a momentum indicator that uses both price and volume data to measure 
+buying and selling pressure\. It is also known as volume\-weighted RSI\. The MFI starts with the typical 
+price for each period\. Money flow is positive when the typical price rises \(buying pressure\) and negative 
+when the typical price declines \(selling pressure\)\. A ratio of positive and negative money flow is then 
+plugged into an RSI formula to create an oscillator that moves between zero and one hundred\.
+
+The MFI is interpreted similarly to the RSI: readings below 20 indicate oversold conditions, while 
+readings above 80 indicate overbought conditions\. Divergences between the indicator and price action 
+are also significant and can signal potential reversals\.
 
 <a name='TechnicalAnalysis.Functions.TAMath.Mfi(int,int,double[],double[],double[],double[],int)'></a>
 
