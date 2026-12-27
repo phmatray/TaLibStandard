@@ -54,5 +54,35 @@ public enum MAType
     /// <summary>
     /// Tilson T3 Moving Average
     /// </summary>
-    T3
+    T3,
+
+    /// <summary>
+    /// Hull Moving Average
+    /// </summary>
+    Hma = 9,
+
+    /// <summary>
+    /// Zero-Lag Exponential Moving Average
+    /// </summary>
+    Zlema = 12,
+
+    /// <summary>
+    /// Wilder's Smoothed Moving Average
+    /// </summary>
+    Rma = 13,
+
+    /// <summary>
+    /// Variable Index Dynamic Average
+    /// </summary>
+    Vidya = 14,
+
+    /// <summary>
+    /// Arnaud Legoux Moving Average
+    /// </summary>
+    Alma = 15,
+
+    /// <summary>
+    /// Super Smoother Filter
+    /// </summary>
+    Ssf = 16
 }

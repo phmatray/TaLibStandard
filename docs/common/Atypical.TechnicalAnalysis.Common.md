@@ -153,15 +153,21 @@
   - **[StochRsi](FuncUnstId.md#TechnicalAnalysis.Common.FuncUnstId.StochRsi 'TechnicalAnalysis\.Common\.FuncUnstId\.StochRsi')** `Field`
   - **[T3](FuncUnstId.md#TechnicalAnalysis.Common.FuncUnstId.T3 'TechnicalAnalysis\.Common\.FuncUnstId\.T3')** `Field`
 - **[MAType](MAType.md 'TechnicalAnalysis\.Common\.MAType')** `Enum` Moving Average Type
+  - **[Alma](MAType.md#TechnicalAnalysis.Common.MAType.Alma 'TechnicalAnalysis\.Common\.MAType\.Alma')** `Field` Arnaud Legoux Moving Average
   - **[Dema](MAType.md#TechnicalAnalysis.Common.MAType.Dema 'TechnicalAnalysis\.Common\.MAType\.Dema')** `Field` Double Exponential Moving Average
   - **[Ema](MAType.md#TechnicalAnalysis.Common.MAType.Ema 'TechnicalAnalysis\.Common\.MAType\.Ema')** `Field` Exponential Moving Average
+  - **[Hma](MAType.md#TechnicalAnalysis.Common.MAType.Hma 'TechnicalAnalysis\.Common\.MAType\.Hma')** `Field` Hull Moving Average
   - **[Kama](MAType.md#TechnicalAnalysis.Common.MAType.Kama 'TechnicalAnalysis\.Common\.MAType\.Kama')** `Field` Kaufman's Adaptive Moving Average
   - **[Mama](MAType.md#TechnicalAnalysis.Common.MAType.Mama 'TechnicalAnalysis\.Common\.MAType\.Mama')** `Field` MESA Adaptive Moving Average
+  - **[Rma](MAType.md#TechnicalAnalysis.Common.MAType.Rma 'TechnicalAnalysis\.Common\.MAType\.Rma')** `Field` Wilder's Smoothed Moving Average
   - **[Sma](MAType.md#TechnicalAnalysis.Common.MAType.Sma 'TechnicalAnalysis\.Common\.MAType\.Sma')** `Field` Simple Moving Average
+  - **[Ssf](MAType.md#TechnicalAnalysis.Common.MAType.Ssf 'TechnicalAnalysis\.Common\.MAType\.Ssf')** `Field` Super Smoother Filter
   - **[T3](MAType.md#TechnicalAnalysis.Common.MAType.T3 'TechnicalAnalysis\.Common\.MAType\.T3')** `Field` Tilson T3 Moving Average
   - **[Tema](MAType.md#TechnicalAnalysis.Common.MAType.Tema 'TechnicalAnalysis\.Common\.MAType\.Tema')** `Field` Triple Exponential Moving Average
   - **[Trima](MAType.md#TechnicalAnalysis.Common.MAType.Trima 'TechnicalAnalysis\.Common\.MAType\.Trima')** `Field` Triangular Moving Average
+  - **[Vidya](MAType.md#TechnicalAnalysis.Common.MAType.Vidya 'TechnicalAnalysis\.Common\.MAType\.Vidya')** `Field` Variable Index Dynamic Average
   - **[Wma](MAType.md#TechnicalAnalysis.Common.MAType.Wma 'TechnicalAnalysis\.Common\.MAType\.Wma')** `Field` Weight Moving Average
+  - **[Zlema](MAType.md#TechnicalAnalysis.Common.MAType.Zlema 'TechnicalAnalysis\.Common\.MAType\.Zlema')** `Field` Zero\-Lag Exponential Moving Average
 - **[RangeType](RangeType.md 'TechnicalAnalysis\.Common\.RangeType')** `Enum` Represents the different types of price ranges\.
   - **[HighLow](RangeType.md#TechnicalAnalysis.Common.RangeType.HighLow 'TechnicalAnalysis\.Common\.RangeType\.HighLow')** `Field` Represents the range between the highest and lowest prices of a candlestick\.
   - **[RealBody](RangeType.md#TechnicalAnalysis.Common.RangeType.RealBody 'TechnicalAnalysis\.Common\.RangeType\.RealBody')** `Field` Represents the range between the open and close prices of a candlestick\.

@@ -55,7 +55,7 @@ A modern and robust C# Technical Analysis library based on the original open-sou
 
 ## 📚 Introduction
 
-TaLibStandard is a modern interpretation of the widely used [TA-Lib](https://ta-lib.org), reimagined in C# 14. It is designed to be reliable, efficient, and user-friendly for developers performing financial market analysis. The addition of .NET's Generic Math feature allows for a richer, more flexible library that can handle a variety of number types.
+TaLibStandard is a modern interpretation of the widely used [TA-Lib](https://ta-lib.org), reimagined in C# 14. It is designed to be reliable, efficient, and user-friendly for developers performing financial market analysis. It has the 250 functions of TA-Lib 0.8.4: 189 indicators, from moving averages to SuperTrend, Ichimoku and Keltner channels, and 61 candlestick patterns. The addition of .NET's Generic Math feature allows for a richer, more flexible library that can handle a variety of number types.
 
 ## 🎯 Goal
 
@@ -117,7 +117,7 @@ A wrong indicator looks like a right one, so the numbers are guarded in three wa
 | Guard | What it establishes | Where it applies |
 |---|---|---|
 | **Proof** | For every input, not only the tested ones: no index out of range, the loops end, and the result is the one the contract defines, from the bars of its window only | The core of `Max`, `Min`, `MinMax`, `MaxIndex`, `MinIndex`, `MinMaxIndex`, `LinearReg`, `LinearRegSlope`, `LinearRegAngle`, `LinearRegIntercept` and `Tsf` |
-| **Reference** | The values of TA-Lib 0.8.4, on four markets chosen for the hard cases (flat, tiny and gridded prices, rare patterns) | Every function that TA-Lib also has |
+| **Reference** | The values of TA-Lib 0.8.4, on four markets chosen for the hard cases (flat, tiny and gridded prices, rare patterns), and with every type of moving average | All 250 functions but `ZigZag`, which here follows another algorithm |
 | **No look-ahead** | A value does not change when later bars arrive | The same functions, on the same markets |
 
 The proofs are made by [Probatum](https://atypical-consulting.github.io/Probatum/), a C# compiler with contracts, from
@@ -127,9 +127,13 @@ the core, which validates the arguments and fills the output. You need nothing t
 
 Version 3.0.0 and earlier return wrong numbers, with `RetCode.Success`, for `Atr`, the EMA family (`Ema`,
 `Macd`, `MacdExt`, `MacdFix`, `Dema`, `Tema`, `T3`, `Apo`, `Ppo`, `Trix`), `Rsi` on a flat series, the linear
-regressions, `Tsf`, `Kama` and seven candlestick patterns. The next version fixes them: upgrade.
-Every ported function is now compared with TA-Lib 0.8.4 in the tests
-([`Golden`](./tests/TechnicalAnalysis.Functions.UnitTests/Golden)).
+regressions, `Tsf`, `Kama`, `BollingerBands` around a long `Mama`, and seven candlestick patterns. The next version fixes them: upgrade.
+The comparison with TA-Lib is in
+[`Golden`](./tests/TechnicalAnalysis.Functions.UnitTests/Golden).
+
+91 of the functions are TA-Lib's own C#, imported by
+[a script](./src/TechnicalAnalysis.Functions/TaLib/import.py) under its BSD license
+([notice](./THIRD-PARTY-NOTICES.txt)); the others are written here.
 
 ## 📥 Installation
 
@@ -346,4 +350,5 @@ var rsiResult = TAFunc.Rsi(0, closePrices.Length - 1, closePrices, 14,
 
 ## 📜 License
 
-GNU General Public License v3.0 or later.
+GNU General Public License v3.0 or later. Parts come from TA-Lib, under the BSD license: see
+[THIRD-PARTY-NOTICES.txt](./THIRD-PARTY-NOTICES.txt).

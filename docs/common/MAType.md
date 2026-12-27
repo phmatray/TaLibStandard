@@ -63,3 +63,39 @@ MESA Adaptive Moving Average
 `T3` 8
 
 Tilson T3 Moving Average
+
+<a name='TechnicalAnalysis.Common.MAType.Hma'></a>
+
+`Hma` 9
+
+Hull Moving Average
+
+<a name='TechnicalAnalysis.Common.MAType.Zlema'></a>
+
+`Zlema` 12
+
+Zero\-Lag Exponential Moving Average
+
+<a name='TechnicalAnalysis.Common.MAType.Rma'></a>
+
+`Rma` 13
+
+Wilder's Smoothed Moving Average
+
+<a name='TechnicalAnalysis.Common.MAType.Vidya'></a>
+
+`Vidya` 14
+
+Variable Index Dynamic Average
+
+<a name='TechnicalAnalysis.Common.MAType.Alma'></a>
+
+`Alma` 15
+
+Arnaud Legoux Moving Average
+
+<a name='TechnicalAnalysis.Common.MAType.Ssf'></a>
+
+`Ssf` 16
+
+Super Smoother Filter

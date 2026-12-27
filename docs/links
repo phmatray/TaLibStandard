@@ -379,6 +379,279 @@ M:TechnicalAnalysis.Functions.TAMath.Sum(System.Int32,System.Int32,System.Double
 M:TechnicalAnalysis.Functions.TAMath.Sum(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Sum.md#TechnicalAnalysis.Functions.TAMath.Sum(int,int,float[],int)|Sum(int, int, float[], int)
 M:TechnicalAnalysis.Functions.TAMath.T3(System.Int32,System.Int32,System.Double[],System.Int32,System.Double)|TAMath.T3.md#TechnicalAnalysis.Functions.TAMath.T3(int,int,double[],int,double)|T3(int, int, double[], int, double)
 M:TechnicalAnalysis.Functions.TAMath.T3(System.Int32,System.Int32,System.Single[],System.Int32,System.Double)|TAMath.T3.md#TechnicalAnalysis.Functions.TAMath.T3(int,int,float[],int,double)|T3(int, int, float[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Ac(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Ac.md#TechnicalAnalysis.Functions.TAMath.Ac(int,int,double[],double[],int,int,int)|Ac(int, int, double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ac(System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Ac.md#TechnicalAnalysis.Functions.TAMath.Ac(double[],double[],int,int,int)|Ac(double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ac(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.Ac.md#TechnicalAnalysis.Functions.TAMath.Ac(int,int,float[],float[],int,int,int)|Ac(int, int, float[], float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.AccBands(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.AccBands.md#TechnicalAnalysis.Functions.TAMath.AccBands(int,int,double[],double[],double[],int)|AccBands(int, int, double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.AccBands(System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.AccBands.md#TechnicalAnalysis.Functions.TAMath.AccBands(double[],double[],double[],int)|AccBands(double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.AccBands(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32)|TAMath.AccBands.md#TechnicalAnalysis.Functions.TAMath.AccBands(int,int,float[],float[],float[],int)|AccBands(int, int, float[], float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Adr(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.Adr.md#TechnicalAnalysis.Functions.TAMath.Adr(int,int,double[],double[],int)|Adr(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Adr(System.Double[],System.Double[],System.Int32)|TAMath.Adr.md#TechnicalAnalysis.Functions.TAMath.Adr(double[],double[],int)|Adr(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Adr(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.Adr.md#TechnicalAnalysis.Functions.TAMath.Adr(int,int,float[],float[],int)|Adr(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Alligator(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Alligator.md#TechnicalAnalysis.Functions.TAMath.Alligator(int,int,double[],double[],int,int,int,int,int,int)|Alligator(int, int, double[], double[], int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Alligator(System.Double[],System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Alligator.md#TechnicalAnalysis.Functions.TAMath.Alligator(double[],double[],int,int,int,int,int,int)|Alligator(double[], double[], int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Alligator(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Alligator.md#TechnicalAnalysis.Functions.TAMath.Alligator(int,int,float[],float[],int,int,int,int,int,int)|Alligator(int, int, float[], float[], int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Alma(System.Int32,System.Int32,System.Double[],System.Int32,System.Double,System.Double)|TAMath.Alma.md#TechnicalAnalysis.Functions.TAMath.Alma(int,int,double[],int,double,double)|Alma(int, int, double[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Alma(System.Double[],System.Int32,System.Double,System.Double)|TAMath.Alma.md#TechnicalAnalysis.Functions.TAMath.Alma(double[],int,double,double)|Alma(double[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Alma(System.Int32,System.Int32,System.Single[],System.Int32,System.Double,System.Double)|TAMath.Alma.md#TechnicalAnalysis.Functions.TAMath.Alma(int,int,float[],int,double,double)|Alma(int, int, float[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Ao(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Ao.md#TechnicalAnalysis.Functions.TAMath.Ao(int,int,double[],double[],int,int)|Ao(int, int, double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ao(System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Ao.md#TechnicalAnalysis.Functions.TAMath.Ao(double[],double[],int,int)|Ao(double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ao(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32)|TAMath.Ao.md#TechnicalAnalysis.Functions.TAMath.Ao(int,int,float[],float[],int,int)|Ao(int, int, float[], float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Asi(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[],System.Double)|TAMath.Asi.md#TechnicalAnalysis.Functions.TAMath.Asi(int,int,double[],double[],double[],double[],double)|Asi(int, int, double[], double[], double[], double[], double)
+M:TechnicalAnalysis.Functions.TAMath.Asi(System.Double[],System.Double[],System.Double[],System.Double[],System.Double)|TAMath.Asi.md#TechnicalAnalysis.Functions.TAMath.Asi(double[],double[],double[],double[],double)|Asi(double[], double[], double[], double[], double)
+M:TechnicalAnalysis.Functions.TAMath.Asi(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Single[],System.Double)|TAMath.Asi.md#TechnicalAnalysis.Functions.TAMath.Asi(int,int,float[],float[],float[],float[],double)|Asi(int, int, float[], float[], float[], float[], double)
+M:TechnicalAnalysis.Functions.TAMath.AvgDev(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.AvgDev.md#TechnicalAnalysis.Functions.TAMath.AvgDev(int,int,double[],int)|AvgDev(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.AvgDev(System.Double[],System.Int32)|TAMath.AvgDev.md#TechnicalAnalysis.Functions.TAMath.AvgDev(double[],int)|AvgDev(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.AvgDev(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.AvgDev.md#TechnicalAnalysis.Functions.TAMath.AvgDev(int,int,float[],int)|AvgDev(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Bbw(System.Int32,System.Int32,System.Double[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.Bbw.md#TechnicalAnalysis.Functions.TAMath.Bbw(int,int,double[],int,double,double,TechnicalAnalysis.Common.MAType)|Bbw(int, int, double[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Bbw(System.Double[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.Bbw.md#TechnicalAnalysis.Functions.TAMath.Bbw(double[],int,double,double,TechnicalAnalysis.Common.MAType)|Bbw(double[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Bbw(System.Int32,System.Int32,System.Single[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.Bbw.md#TechnicalAnalysis.Functions.TAMath.Bbw(int,int,float[],int,double,double,TechnicalAnalysis.Common.MAType)|Bbw(int, int, float[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Ce(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.Ce.md#TechnicalAnalysis.Functions.TAMath.Ce(int,int,double[],double[],double[],int,double)|Ce(int, int, double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Ce(System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.Ce.md#TechnicalAnalysis.Functions.TAMath.Ce(double[],double[],double[],int,double)|Ce(double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Ce(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Double)|TAMath.Ce.md#TechnicalAnalysis.Functions.TAMath.Ce(int,int,float[],float[],float[],int,double)|Ce(int, int, float[], float[], float[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Cg(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Cg.md#TechnicalAnalysis.Functions.TAMath.Cg(int,int,double[],int)|Cg(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cg(System.Double[],System.Int32)|TAMath.Cg.md#TechnicalAnalysis.Functions.TAMath.Cg(double[],int)|Cg(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cg(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Cg.md#TechnicalAnalysis.Functions.TAMath.Cg(int,int,float[],int)|Cg(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Chop(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Chop.md#TechnicalAnalysis.Functions.TAMath.Chop(int,int,double[],double[],double[],int)|Chop(int, int, double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Chop(System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Chop.md#TechnicalAnalysis.Functions.TAMath.Chop(double[],double[],double[],int)|Chop(double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Chop(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32)|TAMath.Chop.md#TechnicalAnalysis.Functions.TAMath.Chop(int,int,float[],float[],float[],int)|Chop(int, int, float[], float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.ChopTr(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.ChopTr.md#TechnicalAnalysis.Functions.TAMath.ChopTr(int,int,double[],double[],double[],int)|ChopTr(int, int, double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.ChopTr(System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.ChopTr.md#TechnicalAnalysis.Functions.TAMath.ChopTr(double[],double[],double[],int)|ChopTr(double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.ChopTr(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32)|TAMath.ChopTr.md#TechnicalAnalysis.Functions.TAMath.ChopTr(int,int,float[],float[],float[],int)|ChopTr(int, int, float[], float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cksp(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Double,System.Int32)|TAMath.Cksp.md#TechnicalAnalysis.Functions.TAMath.Cksp(int,int,double[],double[],double[],int,double,int)|Cksp(int, int, double[], double[], double[], int, double, int)
+M:TechnicalAnalysis.Functions.TAMath.Cksp(System.Double[],System.Double[],System.Double[],System.Int32,System.Double,System.Int32)|TAMath.Cksp.md#TechnicalAnalysis.Functions.TAMath.Cksp(double[],double[],double[],int,double,int)|Cksp(double[], double[], double[], int, double, int)
+M:TechnicalAnalysis.Functions.TAMath.Cksp(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Double,System.Int32)|TAMath.Cksp.md#TechnicalAnalysis.Functions.TAMath.Cksp(int,int,float[],float[],float[],int,double,int)|Cksp(int, int, float[], float[], float[], int, double, int)
+M:TechnicalAnalysis.Functions.TAMath.Cmf(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Cmf.md#TechnicalAnalysis.Functions.TAMath.Cmf(int,int,double[],double[],double[],double[],int)|Cmf(int, int, double[], double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cmf(System.Double[],System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Cmf.md#TechnicalAnalysis.Functions.TAMath.Cmf(double[],double[],double[],double[],int)|Cmf(double[], double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cmf(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Single[],System.Int32)|TAMath.Cmf.md#TechnicalAnalysis.Functions.TAMath.Cmf(int,int,float[],float[],float[],float[],int)|Cmf(int, int, float[], float[], float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cmou(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Cmou.md#TechnicalAnalysis.Functions.TAMath.Cmou(int,int,double[],int)|Cmou(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cmou(System.Double[],System.Int32)|TAMath.Cmou.md#TechnicalAnalysis.Functions.TAMath.Cmou(double[],int)|Cmou(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cmou(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Cmou.md#TechnicalAnalysis.Functions.TAMath.Cmou(int,int,float[],int)|Cmou(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Coppock(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Coppock.md#TechnicalAnalysis.Functions.TAMath.Coppock(int,int,double[],int,int,int)|Coppock(int, int, double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Coppock(System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Coppock.md#TechnicalAnalysis.Functions.TAMath.Coppock(double[],int,int,int)|Coppock(double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Coppock(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.Coppock.md#TechnicalAnalysis.Functions.TAMath.Coppock(int,int,float[],int,int,int)|Coppock(int, int, float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Cpr(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|TAMath.Cpr.md#TechnicalAnalysis.Functions.TAMath.Cpr(int,int,double[],double[],double[])|Cpr(int, int, double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Cpr(System.Double[],System.Double[],System.Double[])|TAMath.Cpr.md#TechnicalAnalysis.Functions.TAMath.Cpr(double[],double[],double[])|Cpr(double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Cpr(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[])|TAMath.Cpr.md#TechnicalAnalysis.Functions.TAMath.Cpr(int,int,float[],float[],float[])|Cpr(int, int, float[], float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.Crsi(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Crsi.md#TechnicalAnalysis.Functions.TAMath.Crsi(int,int,double[],int,int,int)|Crsi(int, int, double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Crsi(System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Crsi.md#TechnicalAnalysis.Functions.TAMath.Crsi(double[],int,int,int)|Crsi(double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Crsi(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.Crsi.md#TechnicalAnalysis.Functions.TAMath.Crsi(int,int,float[],int,int,int)|Crsi(int, int, float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Cti(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Cti.md#TechnicalAnalysis.Functions.TAMath.Cti(int,int,double[],int)|Cti(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cti(System.Double[],System.Int32)|TAMath.Cti.md#TechnicalAnalysis.Functions.TAMath.Cti(double[],int)|Cti(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Cti(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Cti.md#TechnicalAnalysis.Functions.TAMath.Cti(int,int,float[],int)|Cti(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.CumSum(System.Int32,System.Int32,System.Double[])|TAMath.CumSum.md#TechnicalAnalysis.Functions.TAMath.CumSum(int,int,double[])|CumSum(int, int, double[])
+M:TechnicalAnalysis.Functions.TAMath.CumSum(System.Double[])|TAMath.CumSum.md#TechnicalAnalysis.Functions.TAMath.CumSum(double[])|CumSum(double[])
+M:TechnicalAnalysis.Functions.TAMath.CumSum(System.Int32,System.Int32,System.Single[])|TAMath.CumSum.md#TechnicalAnalysis.Functions.TAMath.CumSum(int,int,float[])|CumSum(int, int, float[])
+M:TechnicalAnalysis.Functions.TAMath.Cvi(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Cvi.md#TechnicalAnalysis.Functions.TAMath.Cvi(int,int,double[],double[],int,int)|Cvi(int, int, double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Cvi(System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Cvi.md#TechnicalAnalysis.Functions.TAMath.Cvi(double[],double[],int,int)|Cvi(double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Cvi(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32)|TAMath.Cvi.md#TechnicalAnalysis.Functions.TAMath.Cvi(int,int,float[],float[],int,int)|Cvi(int, int, float[], float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Donchian(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.Donchian.md#TechnicalAnalysis.Functions.TAMath.Donchian(int,int,double[],double[],int)|Donchian(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Donchian(System.Double[],System.Double[],System.Int32)|TAMath.Donchian.md#TechnicalAnalysis.Functions.TAMath.Donchian(double[],double[],int)|Donchian(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Donchian(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.Donchian.md#TechnicalAnalysis.Functions.TAMath.Donchian(int,int,float[],float[],int)|Donchian(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Dosc(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Dosc.md#TechnicalAnalysis.Functions.TAMath.Dosc(int,int,double[],int,int,int,int)|Dosc(int, int, double[], int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Dosc(System.Double[],System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Dosc.md#TechnicalAnalysis.Functions.TAMath.Dosc(double[],int,int,int,int)|Dosc(double[], int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Dosc(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Dosc.md#TechnicalAnalysis.Functions.TAMath.Dosc(int,int,float[],int,int,int,int)|Dosc(int, int, float[], int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Dpo(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Dpo.md#TechnicalAnalysis.Functions.TAMath.Dpo(int,int,double[],int)|Dpo(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Dpo(System.Double[],System.Int32)|TAMath.Dpo.md#TechnicalAnalysis.Functions.TAMath.Dpo(double[],int)|Dpo(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Dpo(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Dpo.md#TechnicalAnalysis.Functions.TAMath.Dpo(int,int,float[],int)|Dpo(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Efi(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.Efi.md#TechnicalAnalysis.Functions.TAMath.Efi(int,int,double[],double[],int)|Efi(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Efi(System.Double[],System.Double[],System.Int32)|TAMath.Efi.md#TechnicalAnalysis.Functions.TAMath.Efi(double[],double[],int)|Efi(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Efi(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.Efi.md#TechnicalAnalysis.Functions.TAMath.Efi(int,int,float[],float[],int)|Efi(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Emv(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.Emv.md#TechnicalAnalysis.Functions.TAMath.Emv(int,int,double[],double[],double[],int,double)|Emv(int, int, double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Emv(System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.Emv.md#TechnicalAnalysis.Functions.TAMath.Emv(double[],double[],double[],int,double)|Emv(double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Emv(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Double)|TAMath.Emv.md#TechnicalAnalysis.Functions.TAMath.Emv(int,int,float[],float[],float[],int,double)|Emv(int, int, float[], float[], float[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Er(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Er.md#TechnicalAnalysis.Functions.TAMath.Er(int,int,double[],int)|Er(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Er(System.Double[],System.Int32)|TAMath.Er.md#TechnicalAnalysis.Functions.TAMath.Er(double[],int)|Er(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Er(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Er.md#TechnicalAnalysis.Functions.TAMath.Er(int,int,float[],int)|Er(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Eri(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Eri.md#TechnicalAnalysis.Functions.TAMath.Eri(int,int,double[],double[],double[],int)|Eri(int, int, double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Eri(System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Eri.md#TechnicalAnalysis.Functions.TAMath.Eri(double[],double[],double[],int)|Eri(double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Eri(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32)|TAMath.Eri.md#TechnicalAnalysis.Functions.TAMath.Eri(int,int,float[],float[],float[],int)|Eri(int, int, float[], float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Fisher(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.Fisher.md#TechnicalAnalysis.Functions.TAMath.Fisher(int,int,double[],double[],int)|Fisher(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Fisher(System.Double[],System.Double[],System.Int32)|TAMath.Fisher.md#TechnicalAnalysis.Functions.TAMath.Fisher(double[],double[],int)|Fisher(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Fisher(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.Fisher.md#TechnicalAnalysis.Functions.TAMath.Fisher(int,int,float[],float[],int)|Fisher(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Fosc(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Fosc.md#TechnicalAnalysis.Functions.TAMath.Fosc(int,int,double[],int)|Fosc(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Fosc(System.Double[],System.Int32)|TAMath.Fosc.md#TechnicalAnalysis.Functions.TAMath.Fosc(double[],int)|Fosc(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Fosc(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Fosc.md#TechnicalAnalysis.Functions.TAMath.Fosc(int,int,float[],int)|Fosc(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Fractal(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Fractal.md#TechnicalAnalysis.Functions.TAMath.Fractal(int,int,double[],double[],int,int)|Fractal(int, int, double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Fractal(System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Fractal.md#TechnicalAnalysis.Functions.TAMath.Fractal(double[],double[],int,int)|Fractal(double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Fractal(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32)|TAMath.Fractal.md#TechnicalAnalysis.Functions.TAMath.Fractal(int,int,float[],float[],int,int)|Fractal(int, int, float[], float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Frama(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.Frama.md#TechnicalAnalysis.Functions.TAMath.Frama(int,int,double[],double[],int)|Frama(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Frama(System.Double[],System.Double[],System.Int32)|TAMath.Frama.md#TechnicalAnalysis.Functions.TAMath.Frama(double[],double[],int)|Frama(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Frama(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.Frama.md#TechnicalAnalysis.Functions.TAMath.Frama(int,int,float[],float[],int)|Frama(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Gator(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Gator.md#TechnicalAnalysis.Functions.TAMath.Gator(int,int,double[],double[],int,int,int,int,int,int)|Gator(int, int, double[], double[], int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Gator(System.Double[],System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Gator.md#TechnicalAnalysis.Functions.TAMath.Gator(double[],double[],int,int,int,int,int,int)|Gator(double[], double[], int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Gator(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Gator.md#TechnicalAnalysis.Functions.TAMath.Gator(int,int,float[],float[],int,int,int,int,int,int)|Gator(int, int, float[], float[], int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ha(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[])|TAMath.Ha.md#TechnicalAnalysis.Functions.TAMath.Ha(int,int,double[],double[],double[],double[])|Ha(int, int, double[], double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Ha(System.Double[],System.Double[],System.Double[],System.Double[])|TAMath.Ha.md#TechnicalAnalysis.Functions.TAMath.Ha(double[],double[],double[],double[])|Ha(double[], double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Ha(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Single[])|TAMath.Ha.md#TechnicalAnalysis.Functions.TAMath.Ha(int,int,float[],float[],float[],float[])|Ha(int, int, float[], float[], float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.Hma(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Hma.md#TechnicalAnalysis.Functions.TAMath.Hma(int,int,double[],int)|Hma(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Hma(System.Double[],System.Int32)|TAMath.Hma.md#TechnicalAnalysis.Functions.TAMath.Hma(double[],int)|Hma(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Hma(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Hma.md#TechnicalAnalysis.Functions.TAMath.Hma(int,int,float[],int)|Hma(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Ibs(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|TAMath.Ibs.md#TechnicalAnalysis.Functions.TAMath.Ibs(int,int,double[],double[],double[])|Ibs(int, int, double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Ibs(System.Double[],System.Double[],System.Double[])|TAMath.Ibs.md#TechnicalAnalysis.Functions.TAMath.Ibs(double[],double[],double[])|Ibs(double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Ibs(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[])|TAMath.Ibs.md#TechnicalAnalysis.Functions.TAMath.Ibs(int,int,float[],float[],float[])|Ibs(int, int, float[], float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.Ichimoku(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Ichimoku.md#TechnicalAnalysis.Functions.TAMath.Ichimoku(int,int,double[],double[],int,int,int)|Ichimoku(int, int, double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ichimoku(System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Ichimoku.md#TechnicalAnalysis.Functions.TAMath.Ichimoku(double[],double[],int,int,int)|Ichimoku(double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ichimoku(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.Ichimoku.md#TechnicalAnalysis.Functions.TAMath.Ichimoku(int,int,float[],float[],int,int,int)|Ichimoku(int, int, float[], float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Imi(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.Imi.md#TechnicalAnalysis.Functions.TAMath.Imi(int,int,double[],double[],int)|Imi(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Imi(System.Double[],System.Double[],System.Int32)|TAMath.Imi.md#TechnicalAnalysis.Functions.TAMath.Imi(double[],double[],int)|Imi(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Imi(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.Imi.md#TechnicalAnalysis.Functions.TAMath.Imi(int,int,float[],float[],int)|Imi(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Kc(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Double)|TAMath.Kc.md#TechnicalAnalysis.Functions.TAMath.Kc(int,int,double[],double[],double[],int,int,double)|Kc(int, int, double[], double[], double[], int, int, double)
+M:TechnicalAnalysis.Functions.TAMath.Kc(System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Double)|TAMath.Kc.md#TechnicalAnalysis.Functions.TAMath.Kc(double[],double[],double[],int,int,double)|Kc(double[], double[], double[], int, int, double)
+M:TechnicalAnalysis.Functions.TAMath.Kc(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Int32,System.Double)|TAMath.Kc.md#TechnicalAnalysis.Functions.TAMath.Kc(int,int,float[],float[],float[],int,int,double)|Kc(int, int, float[], float[], float[], int, int, double)
+M:TechnicalAnalysis.Functions.TAMath.Kdj(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,TechnicalAnalysis.Common.MAType,System.Int32,TechnicalAnalysis.Common.MAType)|TAMath.Kdj.md#TechnicalAnalysis.Functions.TAMath.Kdj(int,int,double[],double[],double[],int,int,TechnicalAnalysis.Common.MAType,int,TechnicalAnalysis.Common.MAType)|Kdj(int, int, double[], double[], double[], int, int, MAType, int, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Kdj(System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,TechnicalAnalysis.Common.MAType,System.Int32,TechnicalAnalysis.Common.MAType)|TAMath.Kdj.md#TechnicalAnalysis.Functions.TAMath.Kdj(double[],double[],double[],int,int,TechnicalAnalysis.Common.MAType,int,TechnicalAnalysis.Common.MAType)|Kdj(double[], double[], double[], int, int, MAType, int, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Kdj(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Int32,TechnicalAnalysis.Common.MAType,System.Int32,TechnicalAnalysis.Common.MAType)|TAMath.Kdj.md#TechnicalAnalysis.Functions.TAMath.Kdj(int,int,float[],float[],float[],int,int,TechnicalAnalysis.Common.MAType,int,TechnicalAnalysis.Common.MAType)|Kdj(int, int, float[], float[], float[], int, int, MAType, int, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Kst(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Kst.md#TechnicalAnalysis.Functions.TAMath.Kst(int,int,double[],int,int,int,int,int,int,int,int,int)|Kst(int, int, double[], int, int, int, int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Kst(System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Kst.md#TechnicalAnalysis.Functions.TAMath.Kst(double[],int,int,int,int,int,int,int,int,int)|Kst(double[], int, int, int, int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Kst(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Kst.md#TechnicalAnalysis.Functions.TAMath.Kst(int,int,float[],int,int,int,int,int,int,int,int,int)|Kst(int, int, float[], int, int, int, int, int, int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.KstExt(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,TechnicalAnalysis.Common.MAType,TechnicalAnalysis.Common.MAType)|TAMath.KstExt.md#TechnicalAnalysis.Functions.TAMath.KstExt(int,int,double[],int,int,int,int,int,int,int,int,int,TechnicalAnalysis.Common.MAType,TechnicalAnalysis.Common.MAType)|KstExt(int, int, double[], int, int, int, int, int, int, int, int, int, MAType, MAType)
+M:TechnicalAnalysis.Functions.TAMath.KstExt(System.Double[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,TechnicalAnalysis.Common.MAType,TechnicalAnalysis.Common.MAType)|TAMath.KstExt.md#TechnicalAnalysis.Functions.TAMath.KstExt(double[],int,int,int,int,int,int,int,int,int,TechnicalAnalysis.Common.MAType,TechnicalAnalysis.Common.MAType)|KstExt(double[], int, int, int, int, int, int, int, int, int, MAType, MAType)
+M:TechnicalAnalysis.Functions.TAMath.KstExt(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,System.Int32,TechnicalAnalysis.Common.MAType,TechnicalAnalysis.Common.MAType)|TAMath.KstExt.md#TechnicalAnalysis.Functions.TAMath.KstExt(int,int,float[],int,int,int,int,int,int,int,int,int,TechnicalAnalysis.Common.MAType,TechnicalAnalysis.Common.MAType)|KstExt(int, int, float[], int, int, int, int, int, int, int, int, int, MAType, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Kurtosis(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Kurtosis.md#TechnicalAnalysis.Functions.TAMath.Kurtosis(int,int,double[],int)|Kurtosis(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Kurtosis(System.Double[],System.Int32)|TAMath.Kurtosis.md#TechnicalAnalysis.Functions.TAMath.Kurtosis(double[],int)|Kurtosis(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Kurtosis(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Kurtosis.md#TechnicalAnalysis.Functions.TAMath.Kurtosis(int,int,float[],int)|Kurtosis(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Kvo(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Kvo.md#TechnicalAnalysis.Functions.TAMath.Kvo(int,int,double[],double[],double[],double[],int,int,int)|Kvo(int, int, double[], double[], double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Kvo(System.Double[],System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Kvo.md#TechnicalAnalysis.Functions.TAMath.Kvo(double[],double[],double[],double[],int,int,int)|Kvo(double[], double[], double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Kvo(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.Kvo.md#TechnicalAnalysis.Functions.TAMath.Kvo(int,int,float[],float[],float[],float[],int,int,int)|Kvo(int, int, float[], float[], float[], float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Macdv(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Macdv.md#TechnicalAnalysis.Functions.TAMath.Macdv(int,int,double[],double[],double[],int,int,int)|Macdv(int, int, double[], double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Macdv(System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Macdv.md#TechnicalAnalysis.Functions.TAMath.Macdv(double[],double[],double[],int,int,int)|Macdv(double[], double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Macdv(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.Macdv.md#TechnicalAnalysis.Functions.TAMath.Macdv(int,int,float[],float[],float[],int,int,int)|Macdv(int, int, float[], float[], float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.MaEnv(System.Int32,System.Int32,System.Double[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.MaEnv.md#TechnicalAnalysis.Functions.TAMath.MaEnv(int,int,double[],int,double,double,TechnicalAnalysis.Common.MAType)|MaEnv(int, int, double[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.MaEnv(System.Double[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.MaEnv.md#TechnicalAnalysis.Functions.TAMath.MaEnv(double[],int,double,double,TechnicalAnalysis.Common.MAType)|MaEnv(double[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.MaEnv(System.Int32,System.Int32,System.Single[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.MaEnv.md#TechnicalAnalysis.Functions.TAMath.MaEnv(int,int,float[],int,double,double,TechnicalAnalysis.Common.MAType)|MaEnv(int, int, float[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.MarketFi(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|TAMath.MarketFi.md#TechnicalAnalysis.Functions.TAMath.MarketFi(int,int,double[],double[],double[])|MarketFi(int, int, double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.MarketFi(System.Double[],System.Double[],System.Double[])|TAMath.MarketFi.md#TechnicalAnalysis.Functions.TAMath.MarketFi(double[],double[],double[])|MarketFi(double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.MarketFi(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[])|TAMath.MarketFi.md#TechnicalAnalysis.Functions.TAMath.MarketFi(int,int,float[],float[],float[])|MarketFi(int, int, float[], float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.Massi(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Massi.md#TechnicalAnalysis.Functions.TAMath.Massi(int,int,double[],double[],int,int)|Massi(int, int, double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Massi(System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Massi.md#TechnicalAnalysis.Functions.TAMath.Massi(double[],double[],int,int)|Massi(double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Massi(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32)|TAMath.Massi.md#TechnicalAnalysis.Functions.TAMath.Massi(int,int,float[],float[],int,int)|Massi(int, int, float[], float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Mcgd(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Mcgd.md#TechnicalAnalysis.Functions.TAMath.Mcgd(int,int,double[],int)|Mcgd(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Mcgd(System.Double[],System.Int32)|TAMath.Mcgd.md#TechnicalAnalysis.Functions.TAMath.Mcgd(double[],int)|Mcgd(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Mcgd(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Mcgd.md#TechnicalAnalysis.Functions.TAMath.Mcgd(int,int,float[],int)|Mcgd(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Median(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Median.md#TechnicalAnalysis.Functions.TAMath.Median(int,int,double[],int)|Median(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Median(System.Double[],System.Int32)|TAMath.Median.md#TechnicalAnalysis.Functions.TAMath.Median(double[],int)|Median(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Median(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Median.md#TechnicalAnalysis.Functions.TAMath.Median(int,int,float[],int)|Median(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Nvi(System.Int32,System.Int32,System.Double[],System.Double[])|TAMath.Nvi.md#TechnicalAnalysis.Functions.TAMath.Nvi(int,int,double[],double[])|Nvi(int, int, double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Nvi(System.Double[],System.Double[])|TAMath.Nvi.md#TechnicalAnalysis.Functions.TAMath.Nvi(double[],double[])|Nvi(double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Nvi(System.Int32,System.Int32,System.Single[],System.Single[])|TAMath.Nvi.md#TechnicalAnalysis.Functions.TAMath.Nvi(int,int,float[],float[])|Nvi(int, int, float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.PercentB(System.Int32,System.Int32,System.Double[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.PercentB.md#TechnicalAnalysis.Functions.TAMath.PercentB(int,int,double[],int,double,double,TechnicalAnalysis.Common.MAType)|PercentB(int, int, double[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.PercentB(System.Double[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.PercentB.md#TechnicalAnalysis.Functions.TAMath.PercentB(double[],int,double,double,TechnicalAnalysis.Common.MAType)|PercentB(double[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.PercentB(System.Int32,System.Int32,System.Single[],System.Int32,System.Double,System.Double,TechnicalAnalysis.Common.MAType)|TAMath.PercentB.md#TechnicalAnalysis.Functions.TAMath.PercentB(int,int,float[],int,double,double,TechnicalAnalysis.Common.MAType)|PercentB(int, int, float[], int, double, double, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Percentile(System.Int32,System.Int32,System.Double[],System.Int32,System.Double)|TAMath.Percentile.md#TechnicalAnalysis.Functions.TAMath.Percentile(int,int,double[],int,double)|Percentile(int, int, double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Percentile(System.Double[],System.Int32,System.Double)|TAMath.Percentile.md#TechnicalAnalysis.Functions.TAMath.Percentile(double[],int,double)|Percentile(double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Percentile(System.Int32,System.Int32,System.Single[],System.Int32,System.Double)|TAMath.Percentile.md#TechnicalAnalysis.Functions.TAMath.Percentile(int,int,float[],int,double)|Percentile(int, int, float[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.PercentRank(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.PercentRank.md#TechnicalAnalysis.Functions.TAMath.PercentRank(int,int,double[],int)|PercentRank(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.PercentRank(System.Double[],System.Int32)|TAMath.PercentRank.md#TechnicalAnalysis.Functions.TAMath.PercentRank(double[],int)|PercentRank(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.PercentRank(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.PercentRank.md#TechnicalAnalysis.Functions.TAMath.PercentRank(int,int,float[],int)|PercentRank(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Pso(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Pso.md#TechnicalAnalysis.Functions.TAMath.Pso(int,int,double[],double[],double[],int,int)|Pso(int, int, double[], double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Pso(System.Double[],System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Pso.md#TechnicalAnalysis.Functions.TAMath.Pso(double[],double[],double[],int,int)|Pso(double[], double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Pso(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Int32)|TAMath.Pso.md#TechnicalAnalysis.Functions.TAMath.Pso(int,int,float[],float[],float[],int,int)|Pso(int, int, float[], float[], float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Psy(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Psy.md#TechnicalAnalysis.Functions.TAMath.Psy(int,int,double[],int)|Psy(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Psy(System.Double[],System.Int32)|TAMath.Psy.md#TechnicalAnalysis.Functions.TAMath.Psy(double[],int)|Psy(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Psy(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Psy.md#TechnicalAnalysis.Functions.TAMath.Psy(int,int,float[],int)|Psy(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Pvi(System.Int32,System.Int32,System.Double[],System.Double[])|TAMath.Pvi.md#TechnicalAnalysis.Functions.TAMath.Pvi(int,int,double[],double[])|Pvi(int, int, double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Pvi(System.Double[],System.Double[])|TAMath.Pvi.md#TechnicalAnalysis.Functions.TAMath.Pvi(double[],double[])|Pvi(double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Pvi(System.Int32,System.Int32,System.Single[],System.Single[])|TAMath.Pvi.md#TechnicalAnalysis.Functions.TAMath.Pvi(int,int,float[],float[])|Pvi(int, int, float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.Pvo(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32,TechnicalAnalysis.Common.MAType)|TAMath.Pvo.md#TechnicalAnalysis.Functions.TAMath.Pvo(int,int,double[],int,int,TechnicalAnalysis.Common.MAType)|Pvo(int, int, double[], int, int, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Pvo(System.Double[],System.Int32,System.Int32,TechnicalAnalysis.Common.MAType)|TAMath.Pvo.md#TechnicalAnalysis.Functions.TAMath.Pvo(double[],int,int,TechnicalAnalysis.Common.MAType)|Pvo(double[], int, int, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Pvo(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32,TechnicalAnalysis.Common.MAType)|TAMath.Pvo.md#TechnicalAnalysis.Functions.TAMath.Pvo(int,int,float[],int,int,TechnicalAnalysis.Common.MAType)|Pvo(int, int, float[], int, int, MAType)
+M:TechnicalAnalysis.Functions.TAMath.Pvt(System.Int32,System.Int32,System.Double[],System.Double[])|TAMath.Pvt.md#TechnicalAnalysis.Functions.TAMath.Pvt(int,int,double[],double[])|Pvt(int, int, double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Pvt(System.Double[],System.Double[])|TAMath.Pvt.md#TechnicalAnalysis.Functions.TAMath.Pvt(double[],double[])|Pvt(double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Pvt(System.Int32,System.Int32,System.Single[],System.Single[])|TAMath.Pvt.md#TechnicalAnalysis.Functions.TAMath.Pvt(int,int,float[],float[])|Pvt(int, int, float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.QStick(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.QStick.md#TechnicalAnalysis.Functions.TAMath.QStick(int,int,double[],double[],int)|QStick(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.QStick(System.Double[],System.Double[],System.Int32)|TAMath.QStick.md#TechnicalAnalysis.Functions.TAMath.QStick(double[],double[],int)|QStick(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.QStick(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.QStick.md#TechnicalAnalysis.Functions.TAMath.QStick(int,int,float[],float[],int)|QStick(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Rma(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Rma.md#TechnicalAnalysis.Functions.TAMath.Rma(int,int,double[],int)|Rma(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Rma(System.Double[],System.Int32)|TAMath.Rma.md#TechnicalAnalysis.Functions.TAMath.Rma(double[],int)|Rma(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Rma(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Rma.md#TechnicalAnalysis.Functions.TAMath.Rma(int,int,float[],int)|Rma(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.RogersSatchell(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.RogersSatchell.md#TechnicalAnalysis.Functions.TAMath.RogersSatchell(int,int,double[],double[],double[],double[],int,double)|RogersSatchell(int, int, double[], double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.RogersSatchell(System.Double[],System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.RogersSatchell.md#TechnicalAnalysis.Functions.TAMath.RogersSatchell(double[],double[],double[],double[],int,double)|RogersSatchell(double[], double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.RogersSatchell(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Single[],System.Int32,System.Double)|TAMath.RogersSatchell.md#TechnicalAnalysis.Functions.TAMath.RogersSatchell(int,int,float[],float[],float[],float[],int,double)|RogersSatchell(int, int, float[], float[], float[], float[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Rvi(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32)|TAMath.Rvi.md#TechnicalAnalysis.Functions.TAMath.Rvi(int,int,double[],int,int)|Rvi(int, int, double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Rvi(System.Double[],System.Int32,System.Int32)|TAMath.Rvi.md#TechnicalAnalysis.Functions.TAMath.Rvi(double[],int,int)|Rvi(double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Rvi(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32)|TAMath.Rvi.md#TechnicalAnalysis.Functions.TAMath.Rvi(int,int,float[],int,int)|Rvi(int, int, float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Rvir(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Rvir.md#TechnicalAnalysis.Functions.TAMath.Rvir(int,int,double[],double[],int,int)|Rvir(int, int, double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Rvir(System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.Rvir.md#TechnicalAnalysis.Functions.TAMath.Rvir(double[],double[],int,int)|Rvir(double[], double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Rvir(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32,System.Int32)|TAMath.Rvir.md#TechnicalAnalysis.Functions.TAMath.Rvir(int,int,float[],float[],int,int)|Rvir(int, int, float[], float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Rvol(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Rvol.md#TechnicalAnalysis.Functions.TAMath.Rvol(int,int,double[],int)|Rvol(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Rvol(System.Double[],System.Int32)|TAMath.Rvol.md#TechnicalAnalysis.Functions.TAMath.Rvol(double[],int)|Rvol(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Rvol(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Rvol.md#TechnicalAnalysis.Functions.TAMath.Rvol(int,int,float[],int)|Rvol(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Sharpe(System.Int32,System.Int32,System.Double[],System.Int32,System.Double,System.Double)|TAMath.Sharpe.md#TechnicalAnalysis.Functions.TAMath.Sharpe(int,int,double[],int,double,double)|Sharpe(int, int, double[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Sharpe(System.Double[],System.Int32,System.Double,System.Double)|TAMath.Sharpe.md#TechnicalAnalysis.Functions.TAMath.Sharpe(double[],int,double,double)|Sharpe(double[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Sharpe(System.Int32,System.Int32,System.Single[],System.Int32,System.Double,System.Double)|TAMath.Sharpe.md#TechnicalAnalysis.Functions.TAMath.Sharpe(int,int,float[],int,double,double)|Sharpe(int, int, float[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Si(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[],System.Double)|TAMath.Si.md#TechnicalAnalysis.Functions.TAMath.Si(int,int,double[],double[],double[],double[],double)|Si(int, int, double[], double[], double[], double[], double)
+M:TechnicalAnalysis.Functions.TAMath.Si(System.Double[],System.Double[],System.Double[],System.Double[],System.Double)|TAMath.Si.md#TechnicalAnalysis.Functions.TAMath.Si(double[],double[],double[],double[],double)|Si(double[], double[], double[], double[], double)
+M:TechnicalAnalysis.Functions.TAMath.Si(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Single[],System.Double)|TAMath.Si.md#TechnicalAnalysis.Functions.TAMath.Si(int,int,float[],float[],float[],float[],double)|Si(int, int, float[], float[], float[], float[], double)
+M:TechnicalAnalysis.Functions.TAMath.Skew(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Skew.md#TechnicalAnalysis.Functions.TAMath.Skew(int,int,double[],int)|Skew(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Skew(System.Double[],System.Int32)|TAMath.Skew.md#TechnicalAnalysis.Functions.TAMath.Skew(double[],int)|Skew(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Skew(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Skew.md#TechnicalAnalysis.Functions.TAMath.Skew(int,int,float[],int)|Skew(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Smi(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Smi.md#TechnicalAnalysis.Functions.TAMath.Smi(int,int,double[],double[],double[],int,int,int,int)|Smi(int, int, double[], double[], double[], int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Smi(System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Smi.md#TechnicalAnalysis.Functions.TAMath.Smi(double[],double[],double[],int,int,int,int)|Smi(double[], double[], double[], int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Smi(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Int32,System.Int32,System.Int32)|TAMath.Smi.md#TechnicalAnalysis.Functions.TAMath.Smi(int,int,float[],float[],float[],int,int,int,int)|Smi(int, int, float[], float[], float[], int, int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Sortino(System.Int32,System.Int32,System.Double[],System.Int32,System.Double,System.Double)|TAMath.Sortino.md#TechnicalAnalysis.Functions.TAMath.Sortino(int,int,double[],int,double,double)|Sortino(int, int, double[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Sortino(System.Double[],System.Int32,System.Double,System.Double)|TAMath.Sortino.md#TechnicalAnalysis.Functions.TAMath.Sortino(double[],int,double,double)|Sortino(double[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Sortino(System.Int32,System.Int32,System.Single[],System.Int32,System.Double,System.Double)|TAMath.Sortino.md#TechnicalAnalysis.Functions.TAMath.Sortino(int,int,float[],int,double,double)|Sortino(int, int, float[], int, double, double)
+M:TechnicalAnalysis.Functions.TAMath.SqzMom(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Double,System.Int32,System.Double,System.Double,System.Double)|TAMath.SqzMom.md#TechnicalAnalysis.Functions.TAMath.SqzMom(int,int,double[],double[],double[],int,double,int,double,double,double)|SqzMom(int, int, double[], double[], double[], int, double, int, double, double, double)
+M:TechnicalAnalysis.Functions.TAMath.SqzMom(System.Double[],System.Double[],System.Double[],System.Int32,System.Double,System.Int32,System.Double,System.Double,System.Double)|TAMath.SqzMom.md#TechnicalAnalysis.Functions.TAMath.SqzMom(double[],double[],double[],int,double,int,double,double,double)|SqzMom(double[], double[], double[], int, double, int, double, double, double)
+M:TechnicalAnalysis.Functions.TAMath.SqzMom(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Double,System.Int32,System.Double,System.Double,System.Double)|TAMath.SqzMom.md#TechnicalAnalysis.Functions.TAMath.SqzMom(int,int,float[],float[],float[],int,double,int,double,double,double)|SqzMom(int, int, float[], float[], float[], int, double, int, double, double, double)
+M:TechnicalAnalysis.Functions.TAMath.Ssf(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Ssf.md#TechnicalAnalysis.Functions.TAMath.Ssf(int,int,double[],int)|Ssf(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Ssf(System.Double[],System.Int32)|TAMath.Ssf.md#TechnicalAnalysis.Functions.TAMath.Ssf(double[],int)|Ssf(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Ssf(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Ssf.md#TechnicalAnalysis.Functions.TAMath.Ssf(int,int,float[],int)|Ssf(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Stc(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Stc.md#TechnicalAnalysis.Functions.TAMath.Stc(int,int,double[],int,int,int)|Stc(int, int, double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Stc(System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.Stc.md#TechnicalAnalysis.Functions.TAMath.Stc(double[],int,int,int)|Stc(double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Stc(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.Stc.md#TechnicalAnalysis.Functions.TAMath.Stc(int,int,float[],int,int,int)|Stc(int, int, float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Supertrend(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.Supertrend.md#TechnicalAnalysis.Functions.TAMath.Supertrend(int,int,double[],double[],double[],int,double)|Supertrend(int, int, double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Supertrend(System.Double[],System.Double[],System.Double[],System.Int32,System.Double)|TAMath.Supertrend.md#TechnicalAnalysis.Functions.TAMath.Supertrend(double[],double[],double[],int,double)|Supertrend(double[], double[], double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Supertrend(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Double)|TAMath.Supertrend.md#TechnicalAnalysis.Functions.TAMath.Supertrend(int,int,float[],float[],float[],int,double)|Supertrend(int, int, float[], float[], float[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.Tsi(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32)|TAMath.Tsi.md#TechnicalAnalysis.Functions.TAMath.Tsi(int,int,double[],int,int)|Tsi(int, int, double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Tsi(System.Double[],System.Int32,System.Int32)|TAMath.Tsi.md#TechnicalAnalysis.Functions.TAMath.Tsi(double[],int,int)|Tsi(double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Tsi(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32)|TAMath.Tsi.md#TechnicalAnalysis.Functions.TAMath.Tsi(int,int,float[],int,int)|Tsi(int, int, float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Ulcer(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Ulcer.md#TechnicalAnalysis.Functions.TAMath.Ulcer(int,int,double[],int)|Ulcer(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Ulcer(System.Double[],System.Int32)|TAMath.Ulcer.md#TechnicalAnalysis.Functions.TAMath.Ulcer(double[],int)|Ulcer(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Ulcer(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Ulcer.md#TechnicalAnalysis.Functions.TAMath.Ulcer(int,int,float[],int)|Ulcer(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.UlcerRoll(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.UlcerRoll.md#TechnicalAnalysis.Functions.TAMath.UlcerRoll(int,int,double[],int)|UlcerRoll(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.UlcerRoll(System.Double[],System.Int32)|TAMath.UlcerRoll.md#TechnicalAnalysis.Functions.TAMath.UlcerRoll(double[],int)|UlcerRoll(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.UlcerRoll(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.UlcerRoll.md#TechnicalAnalysis.Functions.TAMath.UlcerRoll(int,int,float[],int)|UlcerRoll(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Swak2Php(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Swak2Php.md#TechnicalAnalysis.Functions.TAMath.Swak2Php(int,int,double[],int)|Swak2Php(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Swak2Php(System.Double[],System.Int32)|TAMath.Swak2Php.md#TechnicalAnalysis.Functions.TAMath.Swak2Php(double[],int)|Swak2Php(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Swak2Php(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Swak2Php.md#TechnicalAnalysis.Functions.TAMath.Swak2Php(int,int,float[],int)|Swak2Php(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakBp(System.Int32,System.Int32,System.Double[],System.Int32,System.Double)|TAMath.SwakBp.md#TechnicalAnalysis.Functions.TAMath.SwakBp(int,int,double[],int,double)|SwakBp(int, int, double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.SwakBp(System.Double[],System.Int32,System.Double)|TAMath.SwakBp.md#TechnicalAnalysis.Functions.TAMath.SwakBp(double[],int,double)|SwakBp(double[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.SwakBp(System.Int32,System.Int32,System.Single[],System.Int32,System.Double)|TAMath.SwakBp.md#TechnicalAnalysis.Functions.TAMath.SwakBp(int,int,float[],int,double)|SwakBp(int, int, float[], int, double)
+M:TechnicalAnalysis.Functions.TAMath.SwakButter(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.SwakButter.md#TechnicalAnalysis.Functions.TAMath.SwakButter(int,int,double[],int)|SwakButter(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakButter(System.Double[],System.Int32)|TAMath.SwakButter.md#TechnicalAnalysis.Functions.TAMath.SwakButter(double[],int)|SwakButter(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakButter(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.SwakButter.md#TechnicalAnalysis.Functions.TAMath.SwakButter(int,int,float[],int)|SwakButter(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakGauss(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.SwakGauss.md#TechnicalAnalysis.Functions.TAMath.SwakGauss(int,int,double[],int)|SwakGauss(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakGauss(System.Double[],System.Int32)|TAMath.SwakGauss.md#TechnicalAnalysis.Functions.TAMath.SwakGauss(double[],int)|SwakGauss(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakGauss(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.SwakGauss.md#TechnicalAnalysis.Functions.TAMath.SwakGauss(int,int,float[],int)|SwakGauss(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakHp(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.SwakHp.md#TechnicalAnalysis.Functions.TAMath.SwakHp(int,int,double[],int)|SwakHp(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakHp(System.Double[],System.Int32)|TAMath.SwakHp.md#TechnicalAnalysis.Functions.TAMath.SwakHp(double[],int)|SwakHp(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.SwakHp(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.SwakHp.md#TechnicalAnalysis.Functions.TAMath.SwakHp(int,int,float[],int)|SwakHp(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vhf(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Vhf.md#TechnicalAnalysis.Functions.TAMath.Vhf(int,int,double[],int)|Vhf(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vhf(System.Double[],System.Int32)|TAMath.Vhf.md#TechnicalAnalysis.Functions.TAMath.Vhf(double[],int)|Vhf(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vhf(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Vhf.md#TechnicalAnalysis.Functions.TAMath.Vhf(int,int,float[],int)|Vhf(int, int, float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vidya(System.Int32,System.Int32,System.Double[],System.Int32,System.Int32)|TAMath.Vidya.md#TechnicalAnalysis.Functions.TAMath.Vidya(int,int,double[],int,int)|Vidya(int, int, double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Vidya(System.Double[],System.Int32,System.Int32)|TAMath.Vidya.md#TechnicalAnalysis.Functions.TAMath.Vidya(double[],int,int)|Vidya(double[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Vidya(System.Int32,System.Int32,System.Single[],System.Int32,System.Int32)|TAMath.Vidya.md#TechnicalAnalysis.Functions.TAMath.Vidya(int,int,float[],int,int)|Vidya(int, int, float[], int, int)
+M:TechnicalAnalysis.Functions.TAMath.Vortex(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Vortex.md#TechnicalAnalysis.Functions.TAMath.Vortex(int,int,double[],double[],double[],int)|Vortex(int, int, double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vortex(System.Double[],System.Double[],System.Double[],System.Int32)|TAMath.Vortex.md#TechnicalAnalysis.Functions.TAMath.Vortex(double[],double[],double[],int)|Vortex(double[], double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vortex(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32)|TAMath.Vortex.md#TechnicalAnalysis.Functions.TAMath.Vortex(int,int,float[],float[],float[],int)|Vortex(int, int, float[], float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vwap(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[])|TAMath.Vwap.md#TechnicalAnalysis.Functions.TAMath.Vwap(int,int,double[],double[],double[],double[])|Vwap(int, int, double[], double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Vwap(System.Double[],System.Double[],System.Double[],System.Double[])|TAMath.Vwap.md#TechnicalAnalysis.Functions.TAMath.Vwap(double[],double[],double[],double[])|Vwap(double[], double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Vwap(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Single[])|TAMath.Vwap.md#TechnicalAnalysis.Functions.TAMath.Vwap(int,int,float[],float[],float[],float[])|Vwap(int, int, float[], float[], float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.Vwma(System.Int32,System.Int32,System.Double[],System.Double[],System.Int32)|TAMath.Vwma.md#TechnicalAnalysis.Functions.TAMath.Vwma(int,int,double[],double[],int)|Vwma(int, int, double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vwma(System.Double[],System.Double[],System.Int32)|TAMath.Vwma.md#TechnicalAnalysis.Functions.TAMath.Vwma(double[],double[],int)|Vwma(double[], double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Vwma(System.Int32,System.Int32,System.Single[],System.Single[],System.Int32)|TAMath.Vwma.md#TechnicalAnalysis.Functions.TAMath.Vwma(int,int,float[],float[],int)|Vwma(int, int, float[], float[], int)
+M:TechnicalAnalysis.Functions.TAMath.Wad(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|TAMath.Wad.md#TechnicalAnalysis.Functions.TAMath.Wad(int,int,double[],double[],double[])|Wad(int, int, double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Wad(System.Double[],System.Double[],System.Double[])|TAMath.Wad.md#TechnicalAnalysis.Functions.TAMath.Wad(double[],double[],double[])|Wad(double[], double[], double[])
+M:TechnicalAnalysis.Functions.TAMath.Wad(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[])|TAMath.Wad.md#TechnicalAnalysis.Functions.TAMath.Wad(int,int,float[],float[],float[])|Wad(int, int, float[], float[], float[])
+M:TechnicalAnalysis.Functions.TAMath.WaveTrend(System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.WaveTrend.md#TechnicalAnalysis.Functions.TAMath.WaveTrend(int,int,double[],double[],double[],int,int,int)|WaveTrend(int, int, double[], double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.WaveTrend(System.Double[],System.Double[],System.Double[],System.Int32,System.Int32,System.Int32)|TAMath.WaveTrend.md#TechnicalAnalysis.Functions.TAMath.WaveTrend(double[],double[],double[],int,int,int)|WaveTrend(double[], double[], double[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.WaveTrend(System.Int32,System.Int32,System.Single[],System.Single[],System.Single[],System.Int32,System.Int32,System.Int32)|TAMath.WaveTrend.md#TechnicalAnalysis.Functions.TAMath.WaveTrend(int,int,float[],float[],float[],int,int,int)|WaveTrend(int, int, float[], float[], float[], int, int, int)
+M:TechnicalAnalysis.Functions.TAMath.Zlema(System.Int32,System.Int32,System.Double[],System.Int32)|TAMath.Zlema.md#TechnicalAnalysis.Functions.TAMath.Zlema(int,int,double[],int)|Zlema(int, int, double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Zlema(System.Double[],System.Int32)|TAMath.Zlema.md#TechnicalAnalysis.Functions.TAMath.Zlema(double[],int)|Zlema(double[], int)
+M:TechnicalAnalysis.Functions.TAMath.Zlema(System.Int32,System.Int32,System.Single[],System.Int32)|TAMath.Zlema.md#TechnicalAnalysis.Functions.TAMath.Zlema(int,int,float[],int)|Zlema(int, int, float[], int)
 M:TechnicalAnalysis.Functions.TAMath.Acos(System.Double[])|TAMath.Acos.md#TechnicalAnalysis.Functions.TAMath.Acos(double[])|Acos(double[])
 M:TechnicalAnalysis.Functions.TAMath.Ad(System.Double[],System.Double[],System.Double[],System.Double[])|TAMath.Ad.md#TechnicalAnalysis.Functions.TAMath.Ad(double[],double[],double[],double[])|Ad(double[], double[], double[], double[])
 M:TechnicalAnalysis.Functions.TAMath.AdOsc(System.Double[],System.Double[],System.Double[],System.Double[],System.Int32,System.Int32)|TAMath.AdOsc.md#TechnicalAnalysis.Functions.TAMath.AdOsc(double[],double[],double[],double[],int,int)|AdOsc(double[], double[], double[], double[], int, int)
@@ -711,6 +984,315 @@ M:TechnicalAnalysis.Functions.SumResult.#ctor(TechnicalAnalysis.Common.RetCode,S
 T:TechnicalAnalysis.Functions.SumResult|SumResult.md|SumResult
 M:TechnicalAnalysis.Functions.T3Result.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|T3Result.T3Result(RetCode,int,int,double[]).md|T3Result(RetCode, int, int, double[])
 T:TechnicalAnalysis.Functions.T3Result|T3Result.md|T3Result
+P:TechnicalAnalysis.Functions.AcResult.Real|AcResult.Real.md|Real
+M:TechnicalAnalysis.Functions.AcResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|AcResult.AcResult(RetCode,int,int,double[]).md|AcResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.AcResult|AcResult.md|AcResult
+P:TechnicalAnalysis.Functions.AccBandsResult.RealUpperBand|AccBandsResult.RealUpperBand.md|RealUpperBand
+P:TechnicalAnalysis.Functions.AccBandsResult.RealMiddleBand|AccBandsResult.RealMiddleBand.md|RealMiddleBand
+P:TechnicalAnalysis.Functions.AccBandsResult.RealLowerBand|AccBandsResult.RealLowerBand.md|RealLowerBand
+M:TechnicalAnalysis.Functions.AccBandsResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|AccBandsResult.AccBandsResult(RetCode,int,int,double[],double[],double[]).md|AccBandsResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.AccBandsResult|AccBandsResult.md|AccBandsResult
+P:TechnicalAnalysis.Functions.AdrResult.Real|AdrResult.Real.md|Real
+M:TechnicalAnalysis.Functions.AdrResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|AdrResult.AdrResult(RetCode,int,int,double[]).md|AdrResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.AdrResult|AdrResult.md|AdrResult
+P:TechnicalAnalysis.Functions.AlligatorResult.Jaw|AlligatorResult.Jaw.md|Jaw
+P:TechnicalAnalysis.Functions.AlligatorResult.Teeth|AlligatorResult.Teeth.md|Teeth
+P:TechnicalAnalysis.Functions.AlligatorResult.Lips|AlligatorResult.Lips.md|Lips
+M:TechnicalAnalysis.Functions.AlligatorResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|AlligatorResult.AlligatorResult(RetCode,int,int,double[],double[],double[]).md|AlligatorResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.AlligatorResult|AlligatorResult.md|AlligatorResult
+P:TechnicalAnalysis.Functions.AlmaResult.Real|AlmaResult.Real.md|Real
+M:TechnicalAnalysis.Functions.AlmaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|AlmaResult.AlmaResult(RetCode,int,int,double[]).md|AlmaResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.AlmaResult|AlmaResult.md|AlmaResult
+P:TechnicalAnalysis.Functions.AoResult.Real|AoResult.Real.md|Real
+M:TechnicalAnalysis.Functions.AoResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|AoResult.AoResult(RetCode,int,int,double[]).md|AoResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.AoResult|AoResult.md|AoResult
+P:TechnicalAnalysis.Functions.AsiResult.Real|AsiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.AsiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|AsiResult.AsiResult(RetCode,int,int,double[]).md|AsiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.AsiResult|AsiResult.md|AsiResult
+P:TechnicalAnalysis.Functions.AvgDevResult.Real|AvgDevResult.Real.md|Real
+M:TechnicalAnalysis.Functions.AvgDevResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|AvgDevResult.AvgDevResult(RetCode,int,int,double[]).md|AvgDevResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.AvgDevResult|AvgDevResult.md|AvgDevResult
+P:TechnicalAnalysis.Functions.BbwResult.Real|BbwResult.Real.md|Real
+M:TechnicalAnalysis.Functions.BbwResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|BbwResult.BbwResult(RetCode,int,int,double[]).md|BbwResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.BbwResult|BbwResult.md|BbwResult
+P:TechnicalAnalysis.Functions.CeResult.RealLong|CeResult.RealLong.md|RealLong
+P:TechnicalAnalysis.Functions.CeResult.RealShort|CeResult.RealShort.md|RealShort
+M:TechnicalAnalysis.Functions.CeResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|CeResult.CeResult(RetCode,int,int,double[],double[]).md|CeResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.CeResult|CeResult.md|CeResult
+P:TechnicalAnalysis.Functions.CgResult.Real|CgResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CgResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CgResult.CgResult(RetCode,int,int,double[]).md|CgResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CgResult|CgResult.md|CgResult
+P:TechnicalAnalysis.Functions.ChopResult.Real|ChopResult.Real.md|Real
+M:TechnicalAnalysis.Functions.ChopResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|ChopResult.ChopResult(RetCode,int,int,double[]).md|ChopResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.ChopResult|ChopResult.md|ChopResult
+P:TechnicalAnalysis.Functions.ChopTrResult.Real|ChopTrResult.Real.md|Real
+M:TechnicalAnalysis.Functions.ChopTrResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|ChopTrResult.ChopTrResult(RetCode,int,int,double[]).md|ChopTrResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.ChopTrResult|ChopTrResult.md|ChopTrResult
+P:TechnicalAnalysis.Functions.CkspResult.HighStop|CkspResult.HighStop.md|HighStop
+P:TechnicalAnalysis.Functions.CkspResult.LowStop|CkspResult.LowStop.md|LowStop
+M:TechnicalAnalysis.Functions.CkspResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|CkspResult.CkspResult(RetCode,int,int,double[],double[]).md|CkspResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.CkspResult|CkspResult.md|CkspResult
+P:TechnicalAnalysis.Functions.CmfResult.Real|CmfResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CmfResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CmfResult.CmfResult(RetCode,int,int,double[]).md|CmfResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CmfResult|CmfResult.md|CmfResult
+P:TechnicalAnalysis.Functions.CmouResult.Real|CmouResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CmouResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CmouResult.CmouResult(RetCode,int,int,double[]).md|CmouResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CmouResult|CmouResult.md|CmouResult
+P:TechnicalAnalysis.Functions.CoppockResult.Real|CoppockResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CoppockResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CoppockResult.CoppockResult(RetCode,int,int,double[]).md|CoppockResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CoppockResult|CoppockResult.md|CoppockResult
+P:TechnicalAnalysis.Functions.CprResult.RealUpperBand|CprResult.RealUpperBand.md|RealUpperBand
+P:TechnicalAnalysis.Functions.CprResult.RealMiddleBand|CprResult.RealMiddleBand.md|RealMiddleBand
+P:TechnicalAnalysis.Functions.CprResult.RealLowerBand|CprResult.RealLowerBand.md|RealLowerBand
+M:TechnicalAnalysis.Functions.CprResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|CprResult.CprResult(RetCode,int,int,double[],double[],double[]).md|CprResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.CprResult|CprResult.md|CprResult
+P:TechnicalAnalysis.Functions.CrsiResult.Real|CrsiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CrsiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CrsiResult.CrsiResult(RetCode,int,int,double[]).md|CrsiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CrsiResult|CrsiResult.md|CrsiResult
+P:TechnicalAnalysis.Functions.CtiResult.Real|CtiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CtiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CtiResult.CtiResult(RetCode,int,int,double[]).md|CtiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CtiResult|CtiResult.md|CtiResult
+P:TechnicalAnalysis.Functions.CumSumResult.Real|CumSumResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CumSumResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CumSumResult.CumSumResult(RetCode,int,int,double[]).md|CumSumResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CumSumResult|CumSumResult.md|CumSumResult
+P:TechnicalAnalysis.Functions.CviResult.Real|CviResult.Real.md|Real
+M:TechnicalAnalysis.Functions.CviResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|CviResult.CviResult(RetCode,int,int,double[]).md|CviResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.CviResult|CviResult.md|CviResult
+P:TechnicalAnalysis.Functions.DonchianResult.RealUpperBand|DonchianResult.RealUpperBand.md|RealUpperBand
+P:TechnicalAnalysis.Functions.DonchianResult.RealMiddleBand|DonchianResult.RealMiddleBand.md|RealMiddleBand
+P:TechnicalAnalysis.Functions.DonchianResult.RealLowerBand|DonchianResult.RealLowerBand.md|RealLowerBand
+M:TechnicalAnalysis.Functions.DonchianResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|DonchianResult.DonchianResult(RetCode,int,int,double[],double[],double[]).md|DonchianResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.DonchianResult|DonchianResult.md|DonchianResult
+P:TechnicalAnalysis.Functions.DoscResult.Real|DoscResult.Real.md|Real
+M:TechnicalAnalysis.Functions.DoscResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|DoscResult.DoscResult(RetCode,int,int,double[]).md|DoscResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.DoscResult|DoscResult.md|DoscResult
+P:TechnicalAnalysis.Functions.DpoResult.Real|DpoResult.Real.md|Real
+M:TechnicalAnalysis.Functions.DpoResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|DpoResult.DpoResult(RetCode,int,int,double[]).md|DpoResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.DpoResult|DpoResult.md|DpoResult
+P:TechnicalAnalysis.Functions.EfiResult.Real|EfiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.EfiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|EfiResult.EfiResult(RetCode,int,int,double[]).md|EfiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.EfiResult|EfiResult.md|EfiResult
+P:TechnicalAnalysis.Functions.EmvResult.Real|EmvResult.Real.md|Real
+M:TechnicalAnalysis.Functions.EmvResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|EmvResult.EmvResult(RetCode,int,int,double[]).md|EmvResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.EmvResult|EmvResult.md|EmvResult
+P:TechnicalAnalysis.Functions.ErResult.Real|ErResult.Real.md|Real
+M:TechnicalAnalysis.Functions.ErResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|ErResult.ErResult(RetCode,int,int,double[]).md|ErResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.ErResult|ErResult.md|ErResult
+P:TechnicalAnalysis.Functions.EriResult.BullPower|EriResult.BullPower.md|BullPower
+P:TechnicalAnalysis.Functions.EriResult.BearPower|EriResult.BearPower.md|BearPower
+M:TechnicalAnalysis.Functions.EriResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|EriResult.EriResult(RetCode,int,int,double[],double[]).md|EriResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.EriResult|EriResult.md|EriResult
+P:TechnicalAnalysis.Functions.FisherResult.FisherValue|FisherResult.FisherValue.md|FisherValue
+P:TechnicalAnalysis.Functions.FisherResult.Trigger|FisherResult.Trigger.md|Trigger
+M:TechnicalAnalysis.Functions.FisherResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|FisherResult.FisherResult(RetCode,int,int,double[],double[]).md|FisherResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.FisherResult|FisherResult.md|FisherResult
+P:TechnicalAnalysis.Functions.FoscResult.Real|FoscResult.Real.md|Real
+M:TechnicalAnalysis.Functions.FoscResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|FoscResult.FoscResult(RetCode,int,int,double[]).md|FoscResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.FoscResult|FoscResult.md|FoscResult
+P:TechnicalAnalysis.Functions.FractalResult.SwingHigh|FractalResult.SwingHigh.md|SwingHigh
+P:TechnicalAnalysis.Functions.FractalResult.SwingLow|FractalResult.SwingLow.md|SwingLow
+M:TechnicalAnalysis.Functions.FractalResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Int32[],System.Int32[])|FractalResult.FractalResult(RetCode,int,int,int[],int[]).md|FractalResult(RetCode, int, int, int[], int[])
+T:TechnicalAnalysis.Functions.FractalResult|FractalResult.md|FractalResult
+P:TechnicalAnalysis.Functions.FramaResult.Real|FramaResult.Real.md|Real
+M:TechnicalAnalysis.Functions.FramaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|FramaResult.FramaResult(RetCode,int,int,double[]).md|FramaResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.FramaResult|FramaResult.md|FramaResult
+P:TechnicalAnalysis.Functions.GatorResult.Upper|GatorResult.Upper.md|Upper
+P:TechnicalAnalysis.Functions.GatorResult.Lower|GatorResult.Lower.md|Lower
+M:TechnicalAnalysis.Functions.GatorResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|GatorResult.GatorResult(RetCode,int,int,double[],double[]).md|GatorResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.GatorResult|GatorResult.md|GatorResult
+P:TechnicalAnalysis.Functions.HaResult.HAOpen|HaResult.HAOpen.md|HAOpen
+P:TechnicalAnalysis.Functions.HaResult.HAHigh|HaResult.HAHigh.md|HAHigh
+P:TechnicalAnalysis.Functions.HaResult.HALow|HaResult.HALow.md|HALow
+P:TechnicalAnalysis.Functions.HaResult.HAClose|HaResult.HAClose.md|HAClose
+M:TechnicalAnalysis.Functions.HaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[])|HaResult.HaResult(RetCode,int,int,double[],double[],double[],double[]).md|HaResult(RetCode, int, int, double[], double[], double[], double[])
+T:TechnicalAnalysis.Functions.HaResult|HaResult.md|HaResult
+P:TechnicalAnalysis.Functions.HmaResult.Real|HmaResult.Real.md|Real
+M:TechnicalAnalysis.Functions.HmaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|HmaResult.HmaResult(RetCode,int,int,double[]).md|HmaResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.HmaResult|HmaResult.md|HmaResult
+P:TechnicalAnalysis.Functions.IbsResult.Real|IbsResult.Real.md|Real
+M:TechnicalAnalysis.Functions.IbsResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|IbsResult.IbsResult(RetCode,int,int,double[]).md|IbsResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.IbsResult|IbsResult.md|IbsResult
+P:TechnicalAnalysis.Functions.IchimokuResult.TenkanSen|IchimokuResult.TenkanSen.md|TenkanSen
+P:TechnicalAnalysis.Functions.IchimokuResult.KijunSen|IchimokuResult.KijunSen.md|KijunSen
+P:TechnicalAnalysis.Functions.IchimokuResult.SenkouSpanA|IchimokuResult.SenkouSpanA.md|SenkouSpanA
+P:TechnicalAnalysis.Functions.IchimokuResult.SenkouSpanB|IchimokuResult.SenkouSpanB.md|SenkouSpanB
+M:TechnicalAnalysis.Functions.IchimokuResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[],System.Double[])|IchimokuResult.IchimokuResult(RetCode,int,int,double[],double[],double[],double[]).md|IchimokuResult(RetCode, int, int, double[], double[], double[], double[])
+T:TechnicalAnalysis.Functions.IchimokuResult|IchimokuResult.md|IchimokuResult
+P:TechnicalAnalysis.Functions.ImiResult.Real|ImiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.ImiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|ImiResult.ImiResult(RetCode,int,int,double[]).md|ImiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.ImiResult|ImiResult.md|ImiResult
+P:TechnicalAnalysis.Functions.KcResult.RealUpperBand|KcResult.RealUpperBand.md|RealUpperBand
+P:TechnicalAnalysis.Functions.KcResult.RealMiddleBand|KcResult.RealMiddleBand.md|RealMiddleBand
+P:TechnicalAnalysis.Functions.KcResult.RealLowerBand|KcResult.RealLowerBand.md|RealLowerBand
+M:TechnicalAnalysis.Functions.KcResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|KcResult.KcResult(RetCode,int,int,double[],double[],double[]).md|KcResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.KcResult|KcResult.md|KcResult
+P:TechnicalAnalysis.Functions.KdjResult.K|KdjResult.K.md|K
+P:TechnicalAnalysis.Functions.KdjResult.D|KdjResult.D.md|D
+P:TechnicalAnalysis.Functions.KdjResult.J|KdjResult.J.md|J
+M:TechnicalAnalysis.Functions.KdjResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|KdjResult.KdjResult(RetCode,int,int,double[],double[],double[]).md|KdjResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.KdjResult|KdjResult.md|KdjResult
+P:TechnicalAnalysis.Functions.KstResult.KST|KstResult.KST.md|KST
+P:TechnicalAnalysis.Functions.KstResult.KSTSignal|KstResult.KSTSignal.md|KSTSignal
+M:TechnicalAnalysis.Functions.KstResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|KstResult.KstResult(RetCode,int,int,double[],double[]).md|KstResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.KstResult|KstResult.md|KstResult
+P:TechnicalAnalysis.Functions.KstExtResult.KST|KstExtResult.KST.md|KST
+P:TechnicalAnalysis.Functions.KstExtResult.KSTSignal|KstExtResult.KSTSignal.md|KSTSignal
+M:TechnicalAnalysis.Functions.KstExtResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|KstExtResult.KstExtResult(RetCode,int,int,double[],double[]).md|KstExtResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.KstExtResult|KstExtResult.md|KstExtResult
+P:TechnicalAnalysis.Functions.KurtosisResult.Real|KurtosisResult.Real.md|Real
+M:TechnicalAnalysis.Functions.KurtosisResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|KurtosisResult.KurtosisResult(RetCode,int,int,double[]).md|KurtosisResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.KurtosisResult|KurtosisResult.md|KurtosisResult
+P:TechnicalAnalysis.Functions.KvoResult.KVO|KvoResult.KVO.md|KVO
+P:TechnicalAnalysis.Functions.KvoResult.KVOSignal|KvoResult.KVOSignal.md|KVOSignal
+M:TechnicalAnalysis.Functions.KvoResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|KvoResult.KvoResult(RetCode,int,int,double[],double[]).md|KvoResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.KvoResult|KvoResult.md|KvoResult
+P:TechnicalAnalysis.Functions.MacdvResult.MACDV|MacdvResult.MACDV.md|MACDV
+P:TechnicalAnalysis.Functions.MacdvResult.MACDVSignal|MacdvResult.MACDVSignal.md|MACDVSignal
+P:TechnicalAnalysis.Functions.MacdvResult.MACDVHist|MacdvResult.MACDVHist.md|MACDVHist
+M:TechnicalAnalysis.Functions.MacdvResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|MacdvResult.MacdvResult(RetCode,int,int,double[],double[],double[]).md|MacdvResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.MacdvResult|MacdvResult.md|MacdvResult
+P:TechnicalAnalysis.Functions.MaEnvResult.RealUpperBand|MaEnvResult.RealUpperBand.md|RealUpperBand
+P:TechnicalAnalysis.Functions.MaEnvResult.RealMiddleBand|MaEnvResult.RealMiddleBand.md|RealMiddleBand
+P:TechnicalAnalysis.Functions.MaEnvResult.RealLowerBand|MaEnvResult.RealLowerBand.md|RealLowerBand
+M:TechnicalAnalysis.Functions.MaEnvResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[],System.Double[])|MaEnvResult.MaEnvResult(RetCode,int,int,double[],double[],double[]).md|MaEnvResult(RetCode, int, int, double[], double[], double[])
+T:TechnicalAnalysis.Functions.MaEnvResult|MaEnvResult.md|MaEnvResult
+P:TechnicalAnalysis.Functions.MarketFiResult.Real|MarketFiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.MarketFiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|MarketFiResult.MarketFiResult(RetCode,int,int,double[]).md|MarketFiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.MarketFiResult|MarketFiResult.md|MarketFiResult
+P:TechnicalAnalysis.Functions.MassiResult.Real|MassiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.MassiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|MassiResult.MassiResult(RetCode,int,int,double[]).md|MassiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.MassiResult|MassiResult.md|MassiResult
+P:TechnicalAnalysis.Functions.McgdResult.Real|McgdResult.Real.md|Real
+M:TechnicalAnalysis.Functions.McgdResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|McgdResult.McgdResult(RetCode,int,int,double[]).md|McgdResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.McgdResult|McgdResult.md|McgdResult
+P:TechnicalAnalysis.Functions.MedianResult.Real|MedianResult.Real.md|Real
+M:TechnicalAnalysis.Functions.MedianResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|MedianResult.MedianResult(RetCode,int,int,double[]).md|MedianResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.MedianResult|MedianResult.md|MedianResult
+P:TechnicalAnalysis.Functions.NviResult.Real|NviResult.Real.md|Real
+M:TechnicalAnalysis.Functions.NviResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|NviResult.NviResult(RetCode,int,int,double[]).md|NviResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.NviResult|NviResult.md|NviResult
+P:TechnicalAnalysis.Functions.PercentBResult.Real|PercentBResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PercentBResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PercentBResult.PercentBResult(RetCode,int,int,double[]).md|PercentBResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PercentBResult|PercentBResult.md|PercentBResult
+P:TechnicalAnalysis.Functions.PercentileResult.Real|PercentileResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PercentileResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PercentileResult.PercentileResult(RetCode,int,int,double[]).md|PercentileResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PercentileResult|PercentileResult.md|PercentileResult
+P:TechnicalAnalysis.Functions.PercentRankResult.Real|PercentRankResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PercentRankResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PercentRankResult.PercentRankResult(RetCode,int,int,double[]).md|PercentRankResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PercentRankResult|PercentRankResult.md|PercentRankResult
+P:TechnicalAnalysis.Functions.PsoResult.Real|PsoResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PsoResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PsoResult.PsoResult(RetCode,int,int,double[]).md|PsoResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PsoResult|PsoResult.md|PsoResult
+P:TechnicalAnalysis.Functions.PsyResult.Real|PsyResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PsyResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PsyResult.PsyResult(RetCode,int,int,double[]).md|PsyResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PsyResult|PsyResult.md|PsyResult
+P:TechnicalAnalysis.Functions.PviResult.Real|PviResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PviResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PviResult.PviResult(RetCode,int,int,double[]).md|PviResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PviResult|PviResult.md|PviResult
+P:TechnicalAnalysis.Functions.PvoResult.Real|PvoResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PvoResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PvoResult.PvoResult(RetCode,int,int,double[]).md|PvoResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PvoResult|PvoResult.md|PvoResult
+P:TechnicalAnalysis.Functions.PvtResult.Real|PvtResult.Real.md|Real
+M:TechnicalAnalysis.Functions.PvtResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|PvtResult.PvtResult(RetCode,int,int,double[]).md|PvtResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.PvtResult|PvtResult.md|PvtResult
+P:TechnicalAnalysis.Functions.QStickResult.Real|QStickResult.Real.md|Real
+M:TechnicalAnalysis.Functions.QStickResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|QStickResult.QStickResult(RetCode,int,int,double[]).md|QStickResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.QStickResult|QStickResult.md|QStickResult
+P:TechnicalAnalysis.Functions.RmaResult.Real|RmaResult.Real.md|Real
+M:TechnicalAnalysis.Functions.RmaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|RmaResult.RmaResult(RetCode,int,int,double[]).md|RmaResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.RmaResult|RmaResult.md|RmaResult
+P:TechnicalAnalysis.Functions.RogersSatchellResult.Real|RogersSatchellResult.Real.md|Real
+M:TechnicalAnalysis.Functions.RogersSatchellResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|RogersSatchellResult.RogersSatchellResult(RetCode,int,int,double[]).md|RogersSatchellResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.RogersSatchellResult|RogersSatchellResult.md|RogersSatchellResult
+P:TechnicalAnalysis.Functions.RviResult.Real|RviResult.Real.md|Real
+M:TechnicalAnalysis.Functions.RviResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|RviResult.RviResult(RetCode,int,int,double[]).md|RviResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.RviResult|RviResult.md|RviResult
+P:TechnicalAnalysis.Functions.RvirResult.Real|RvirResult.Real.md|Real
+M:TechnicalAnalysis.Functions.RvirResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|RvirResult.RvirResult(RetCode,int,int,double[]).md|RvirResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.RvirResult|RvirResult.md|RvirResult
+P:TechnicalAnalysis.Functions.RvolResult.Real|RvolResult.Real.md|Real
+M:TechnicalAnalysis.Functions.RvolResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|RvolResult.RvolResult(RetCode,int,int,double[]).md|RvolResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.RvolResult|RvolResult.md|RvolResult
+P:TechnicalAnalysis.Functions.SharpeResult.Real|SharpeResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SharpeResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SharpeResult.SharpeResult(RetCode,int,int,double[]).md|SharpeResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SharpeResult|SharpeResult.md|SharpeResult
+P:TechnicalAnalysis.Functions.SiResult.Real|SiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SiResult.SiResult(RetCode,int,int,double[]).md|SiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SiResult|SiResult.md|SiResult
+P:TechnicalAnalysis.Functions.SkewResult.Real|SkewResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SkewResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SkewResult.SkewResult(RetCode,int,int,double[]).md|SkewResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SkewResult|SkewResult.md|SkewResult
+P:TechnicalAnalysis.Functions.SmiResult.SMI|SmiResult.SMI.md|SMI
+P:TechnicalAnalysis.Functions.SmiResult.SMISignal|SmiResult.SMISignal.md|SMISignal
+M:TechnicalAnalysis.Functions.SmiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|SmiResult.SmiResult(RetCode,int,int,double[],double[]).md|SmiResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.SmiResult|SmiResult.md|SmiResult
+P:TechnicalAnalysis.Functions.SortinoResult.Real|SortinoResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SortinoResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SortinoResult.SortinoResult(RetCode,int,int,double[]).md|SortinoResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SortinoResult|SortinoResult.md|SortinoResult
+P:TechnicalAnalysis.Functions.SqzMomResult.Momentum|SqzMomResult.Momentum.md|Momentum
+P:TechnicalAnalysis.Functions.SqzMomResult.Squeeze|SqzMomResult.Squeeze.md|Squeeze
+M:TechnicalAnalysis.Functions.SqzMomResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Int32[])|SqzMomResult.SqzMomResult(RetCode,int,int,double[],int[]).md|SqzMomResult(RetCode, int, int, double[], int[])
+T:TechnicalAnalysis.Functions.SqzMomResult|SqzMomResult.md|SqzMomResult
+P:TechnicalAnalysis.Functions.SsfResult.Real|SsfResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SsfResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SsfResult.SsfResult(RetCode,int,int,double[]).md|SsfResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SsfResult|SsfResult.md|SsfResult
+P:TechnicalAnalysis.Functions.StcResult.Real|StcResult.Real.md|Real
+M:TechnicalAnalysis.Functions.StcResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|StcResult.StcResult(RetCode,int,int,double[]).md|StcResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.StcResult|StcResult.md|StcResult
+P:TechnicalAnalysis.Functions.SupertrendResult.SupertrendValue|SupertrendResult.SupertrendValue.md|SupertrendValue
+P:TechnicalAnalysis.Functions.SupertrendResult.Trend|SupertrendResult.Trend.md|Trend
+M:TechnicalAnalysis.Functions.SupertrendResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Int32[])|SupertrendResult.SupertrendResult(RetCode,int,int,double[],int[]).md|SupertrendResult(RetCode, int, int, double[], int[])
+T:TechnicalAnalysis.Functions.SupertrendResult|SupertrendResult.md|SupertrendResult
+P:TechnicalAnalysis.Functions.TsiResult.Real|TsiResult.Real.md|Real
+M:TechnicalAnalysis.Functions.TsiResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|TsiResult.TsiResult(RetCode,int,int,double[]).md|TsiResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.TsiResult|TsiResult.md|TsiResult
+P:TechnicalAnalysis.Functions.UlcerResult.Real|UlcerResult.Real.md|Real
+M:TechnicalAnalysis.Functions.UlcerResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|UlcerResult.UlcerResult(RetCode,int,int,double[]).md|UlcerResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.UlcerResult|UlcerResult.md|UlcerResult
+P:TechnicalAnalysis.Functions.UlcerRollResult.Real|UlcerRollResult.Real.md|Real
+M:TechnicalAnalysis.Functions.UlcerRollResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|UlcerRollResult.UlcerRollResult(RetCode,int,int,double[]).md|UlcerRollResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.UlcerRollResult|UlcerRollResult.md|UlcerRollResult
+P:TechnicalAnalysis.Functions.Swak2PhpResult.Real|Swak2PhpResult.Real.md|Real
+M:TechnicalAnalysis.Functions.Swak2PhpResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|Swak2PhpResult.Swak2PhpResult(RetCode,int,int,double[]).md|Swak2PhpResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.Swak2PhpResult|Swak2PhpResult.md|Swak2PhpResult
+P:TechnicalAnalysis.Functions.SwakBpResult.Real|SwakBpResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SwakBpResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SwakBpResult.SwakBpResult(RetCode,int,int,double[]).md|SwakBpResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SwakBpResult|SwakBpResult.md|SwakBpResult
+P:TechnicalAnalysis.Functions.SwakButterResult.Real|SwakButterResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SwakButterResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SwakButterResult.SwakButterResult(RetCode,int,int,double[]).md|SwakButterResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SwakButterResult|SwakButterResult.md|SwakButterResult
+P:TechnicalAnalysis.Functions.SwakGaussResult.Real|SwakGaussResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SwakGaussResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SwakGaussResult.SwakGaussResult(RetCode,int,int,double[]).md|SwakGaussResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SwakGaussResult|SwakGaussResult.md|SwakGaussResult
+P:TechnicalAnalysis.Functions.SwakHpResult.Real|SwakHpResult.Real.md|Real
+M:TechnicalAnalysis.Functions.SwakHpResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|SwakHpResult.SwakHpResult(RetCode,int,int,double[]).md|SwakHpResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.SwakHpResult|SwakHpResult.md|SwakHpResult
+P:TechnicalAnalysis.Functions.VhfResult.Real|VhfResult.Real.md|Real
+M:TechnicalAnalysis.Functions.VhfResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|VhfResult.VhfResult(RetCode,int,int,double[]).md|VhfResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.VhfResult|VhfResult.md|VhfResult
+P:TechnicalAnalysis.Functions.VidyaResult.Real|VidyaResult.Real.md|Real
+M:TechnicalAnalysis.Functions.VidyaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|VidyaResult.VidyaResult(RetCode,int,int,double[]).md|VidyaResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.VidyaResult|VidyaResult.md|VidyaResult
+P:TechnicalAnalysis.Functions.VortexResult.PlusVI|VortexResult.PlusVI.md|PlusVI
+P:TechnicalAnalysis.Functions.VortexResult.MinusVI|VortexResult.MinusVI.md|MinusVI
+M:TechnicalAnalysis.Functions.VortexResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|VortexResult.VortexResult(RetCode,int,int,double[],double[]).md|VortexResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.VortexResult|VortexResult.md|VortexResult
+P:TechnicalAnalysis.Functions.VwapResult.Real|VwapResult.Real.md|Real
+M:TechnicalAnalysis.Functions.VwapResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|VwapResult.VwapResult(RetCode,int,int,double[]).md|VwapResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.VwapResult|VwapResult.md|VwapResult
+P:TechnicalAnalysis.Functions.VwmaResult.Real|VwmaResult.Real.md|Real
+M:TechnicalAnalysis.Functions.VwmaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|VwmaResult.VwmaResult(RetCode,int,int,double[]).md|VwmaResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.VwmaResult|VwmaResult.md|VwmaResult
+P:TechnicalAnalysis.Functions.WadResult.Real|WadResult.Real.md|Real
+M:TechnicalAnalysis.Functions.WadResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|WadResult.WadResult(RetCode,int,int,double[]).md|WadResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.WadResult|WadResult.md|WadResult
+P:TechnicalAnalysis.Functions.WaveTrendResult.WT1|WaveTrendResult.WT1.md|WT1
+P:TechnicalAnalysis.Functions.WaveTrendResult.WT2|WaveTrendResult.WT2.md|WT2
+M:TechnicalAnalysis.Functions.WaveTrendResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[],System.Double[])|WaveTrendResult.WaveTrendResult(RetCode,int,int,double[],double[]).md|WaveTrendResult(RetCode, int, int, double[], double[])
+T:TechnicalAnalysis.Functions.WaveTrendResult|WaveTrendResult.md|WaveTrendResult
+P:TechnicalAnalysis.Functions.ZlemaResult.Real|ZlemaResult.Real.md|Real
+M:TechnicalAnalysis.Functions.ZlemaResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|ZlemaResult.ZlemaResult(RetCode,int,int,double[]).md|ZlemaResult(RetCode, int, int, double[])
+T:TechnicalAnalysis.Functions.ZlemaResult|ZlemaResult.md|ZlemaResult
 M:TechnicalAnalysis.Functions.TanResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|TanResult.TanResult(RetCode,int,int,double[]).md|TanResult(RetCode, int, int, double[])
 T:TechnicalAnalysis.Functions.TanResult|TanResult.md|TanResult
 M:TechnicalAnalysis.Functions.TanhResult.#ctor(TechnicalAnalysis.Common.RetCode,System.Int32,System.Int32,System.Double[])|TanhResult.TanhResult(RetCode,int,int,double[]).md|TanhResult(RetCode, int, int, double[])
@@ -823,6 +1405,97 @@ T:TechnicalAnalysis.Functions.ZigZagResult|ZigZagResult.md|ZigZagResult
 ?:TechnicalAnalysis.Functions.TAMath.Sub|TAMath.Sub.md|Sub
 ?:TechnicalAnalysis.Functions.TAMath.Sum|TAMath.Sum.md|Sum
 ?:TechnicalAnalysis.Functions.TAMath.T3|TAMath.T3.md|T3
+?:TechnicalAnalysis.Functions.TAMath.Ac|TAMath.Ac.md|Ac
+?:TechnicalAnalysis.Functions.TAMath.AccBands|TAMath.AccBands.md|AccBands
+?:TechnicalAnalysis.Functions.TAMath.Adr|TAMath.Adr.md|Adr
+?:TechnicalAnalysis.Functions.TAMath.Alligator|TAMath.Alligator.md|Alligator
+?:TechnicalAnalysis.Functions.TAMath.Alma|TAMath.Alma.md|Alma
+?:TechnicalAnalysis.Functions.TAMath.Ao|TAMath.Ao.md|Ao
+?:TechnicalAnalysis.Functions.TAMath.Asi|TAMath.Asi.md|Asi
+?:TechnicalAnalysis.Functions.TAMath.AvgDev|TAMath.AvgDev.md|AvgDev
+?:TechnicalAnalysis.Functions.TAMath.Bbw|TAMath.Bbw.md|Bbw
+?:TechnicalAnalysis.Functions.TAMath.Ce|TAMath.Ce.md|Ce
+?:TechnicalAnalysis.Functions.TAMath.Cg|TAMath.Cg.md|Cg
+?:TechnicalAnalysis.Functions.TAMath.Chop|TAMath.Chop.md|Chop
+?:TechnicalAnalysis.Functions.TAMath.ChopTr|TAMath.ChopTr.md|ChopTr
+?:TechnicalAnalysis.Functions.TAMath.Cksp|TAMath.Cksp.md|Cksp
+?:TechnicalAnalysis.Functions.TAMath.Cmf|TAMath.Cmf.md|Cmf
+?:TechnicalAnalysis.Functions.TAMath.Cmou|TAMath.Cmou.md|Cmou
+?:TechnicalAnalysis.Functions.TAMath.Coppock|TAMath.Coppock.md|Coppock
+?:TechnicalAnalysis.Functions.TAMath.Cpr|TAMath.Cpr.md|Cpr
+?:TechnicalAnalysis.Functions.TAMath.Crsi|TAMath.Crsi.md|Crsi
+?:TechnicalAnalysis.Functions.TAMath.Cti|TAMath.Cti.md|Cti
+?:TechnicalAnalysis.Functions.TAMath.CumSum|TAMath.CumSum.md|CumSum
+?:TechnicalAnalysis.Functions.TAMath.Cvi|TAMath.Cvi.md|Cvi
+?:TechnicalAnalysis.Functions.TAMath.Donchian|TAMath.Donchian.md|Donchian
+?:TechnicalAnalysis.Functions.TAMath.Dosc|TAMath.Dosc.md|Dosc
+?:TechnicalAnalysis.Functions.TAMath.Dpo|TAMath.Dpo.md|Dpo
+?:TechnicalAnalysis.Functions.TAMath.Efi|TAMath.Efi.md|Efi
+?:TechnicalAnalysis.Functions.TAMath.Emv|TAMath.Emv.md|Emv
+?:TechnicalAnalysis.Functions.TAMath.Er|TAMath.Er.md|Er
+?:TechnicalAnalysis.Functions.TAMath.Eri|TAMath.Eri.md|Eri
+?:TechnicalAnalysis.Functions.TAMath.Fisher|TAMath.Fisher.md|Fisher
+?:TechnicalAnalysis.Functions.TAMath.Fosc|TAMath.Fosc.md|Fosc
+?:TechnicalAnalysis.Functions.TAMath.Fractal|TAMath.Fractal.md|Fractal
+?:TechnicalAnalysis.Functions.TAMath.Frama|TAMath.Frama.md|Frama
+?:TechnicalAnalysis.Functions.TAMath.Gator|TAMath.Gator.md|Gator
+?:TechnicalAnalysis.Functions.TAMath.Ha|TAMath.Ha.md|Ha
+?:TechnicalAnalysis.Functions.TAMath.Hma|TAMath.Hma.md|Hma
+?:TechnicalAnalysis.Functions.TAMath.Ibs|TAMath.Ibs.md|Ibs
+?:TechnicalAnalysis.Functions.TAMath.Ichimoku|TAMath.Ichimoku.md|Ichimoku
+?:TechnicalAnalysis.Functions.TAMath.Imi|TAMath.Imi.md|Imi
+?:TechnicalAnalysis.Functions.TAMath.Kc|TAMath.Kc.md|Kc
+?:TechnicalAnalysis.Functions.TAMath.Kdj|TAMath.Kdj.md|Kdj
+?:TechnicalAnalysis.Functions.TAMath.Kst|TAMath.Kst.md|Kst
+?:TechnicalAnalysis.Functions.TAMath.KstExt|TAMath.KstExt.md|KstExt
+?:TechnicalAnalysis.Functions.TAMath.Kurtosis|TAMath.Kurtosis.md|Kurtosis
+?:TechnicalAnalysis.Functions.TAMath.Kvo|TAMath.Kvo.md|Kvo
+?:TechnicalAnalysis.Functions.TAMath.Macdv|TAMath.Macdv.md|Macdv
+?:TechnicalAnalysis.Functions.TAMath.MaEnv|TAMath.MaEnv.md|MaEnv
+?:TechnicalAnalysis.Functions.TAMath.MarketFi|TAMath.MarketFi.md|MarketFi
+?:TechnicalAnalysis.Functions.TAMath.Massi|TAMath.Massi.md|Massi
+?:TechnicalAnalysis.Functions.TAMath.Mcgd|TAMath.Mcgd.md|Mcgd
+?:TechnicalAnalysis.Functions.TAMath.Median|TAMath.Median.md|Median
+?:TechnicalAnalysis.Functions.TAMath.Nvi|TAMath.Nvi.md|Nvi
+?:TechnicalAnalysis.Functions.TAMath.PercentB|TAMath.PercentB.md|PercentB
+?:TechnicalAnalysis.Functions.TAMath.Percentile|TAMath.Percentile.md|Percentile
+?:TechnicalAnalysis.Functions.TAMath.PercentRank|TAMath.PercentRank.md|PercentRank
+?:TechnicalAnalysis.Functions.TAMath.Pso|TAMath.Pso.md|Pso
+?:TechnicalAnalysis.Functions.TAMath.Psy|TAMath.Psy.md|Psy
+?:TechnicalAnalysis.Functions.TAMath.Pvi|TAMath.Pvi.md|Pvi
+?:TechnicalAnalysis.Functions.TAMath.Pvo|TAMath.Pvo.md|Pvo
+?:TechnicalAnalysis.Functions.TAMath.Pvt|TAMath.Pvt.md|Pvt
+?:TechnicalAnalysis.Functions.TAMath.QStick|TAMath.QStick.md|QStick
+?:TechnicalAnalysis.Functions.TAMath.Rma|TAMath.Rma.md|Rma
+?:TechnicalAnalysis.Functions.TAMath.RogersSatchell|TAMath.RogersSatchell.md|RogersSatchell
+?:TechnicalAnalysis.Functions.TAMath.Rvi|TAMath.Rvi.md|Rvi
+?:TechnicalAnalysis.Functions.TAMath.Rvir|TAMath.Rvir.md|Rvir
+?:TechnicalAnalysis.Functions.TAMath.Rvol|TAMath.Rvol.md|Rvol
+?:TechnicalAnalysis.Functions.TAMath.Sharpe|TAMath.Sharpe.md|Sharpe
+?:TechnicalAnalysis.Functions.TAMath.Si|TAMath.Si.md|Si
+?:TechnicalAnalysis.Functions.TAMath.Skew|TAMath.Skew.md|Skew
+?:TechnicalAnalysis.Functions.TAMath.Smi|TAMath.Smi.md|Smi
+?:TechnicalAnalysis.Functions.TAMath.Sortino|TAMath.Sortino.md|Sortino
+?:TechnicalAnalysis.Functions.TAMath.SqzMom|TAMath.SqzMom.md|SqzMom
+?:TechnicalAnalysis.Functions.TAMath.Ssf|TAMath.Ssf.md|Ssf
+?:TechnicalAnalysis.Functions.TAMath.Stc|TAMath.Stc.md|Stc
+?:TechnicalAnalysis.Functions.TAMath.Supertrend|TAMath.Supertrend.md|Supertrend
+?:TechnicalAnalysis.Functions.TAMath.Tsi|TAMath.Tsi.md|Tsi
+?:TechnicalAnalysis.Functions.TAMath.Ulcer|TAMath.Ulcer.md|Ulcer
+?:TechnicalAnalysis.Functions.TAMath.UlcerRoll|TAMath.UlcerRoll.md|UlcerRoll
+?:TechnicalAnalysis.Functions.TAMath.Swak2Php|TAMath.Swak2Php.md|Swak2Php
+?:TechnicalAnalysis.Functions.TAMath.SwakBp|TAMath.SwakBp.md|SwakBp
+?:TechnicalAnalysis.Functions.TAMath.SwakButter|TAMath.SwakButter.md|SwakButter
+?:TechnicalAnalysis.Functions.TAMath.SwakGauss|TAMath.SwakGauss.md|SwakGauss
+?:TechnicalAnalysis.Functions.TAMath.SwakHp|TAMath.SwakHp.md|SwakHp
+?:TechnicalAnalysis.Functions.TAMath.Vhf|TAMath.Vhf.md|Vhf
+?:TechnicalAnalysis.Functions.TAMath.Vidya|TAMath.Vidya.md|Vidya
+?:TechnicalAnalysis.Functions.TAMath.Vortex|TAMath.Vortex.md|Vortex
+?:TechnicalAnalysis.Functions.TAMath.Vwap|TAMath.Vwap.md|Vwap
+?:TechnicalAnalysis.Functions.TAMath.Vwma|TAMath.Vwma.md|Vwma
+?:TechnicalAnalysis.Functions.TAMath.Wad|TAMath.Wad.md|Wad
+?:TechnicalAnalysis.Functions.TAMath.WaveTrend|TAMath.WaveTrend.md|WaveTrend
+?:TechnicalAnalysis.Functions.TAMath.Zlema|TAMath.Zlema.md|Zlema
 ?:TechnicalAnalysis.Functions.TAMath.Tan|TAMath.Tan.md|Tan
 ?:TechnicalAnalysis.Functions.TAMath.Tanh|TAMath.Tanh.md|Tanh
 ?:TechnicalAnalysis.Functions.TAMath.Tema|TAMath.Tema.md|Tema

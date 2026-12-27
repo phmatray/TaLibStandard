@@ -111,12 +111,14 @@ public class TaLibGoldenTests
     }
 
     [Fact]
-    public void EveryFunctionHasReferenceValues()
+    public void EveryFunctionOfTaLibIsHere()
     {
         HashSet<string> covered = [.. s_golden.GetProperty("cases").EnumerateArray()
             .Select(test => test.GetProperty("function").GetString()!.ToUpperInvariant())];
+        HashSet<string> ours = [.. s_methods.Select(group => group.Key.ToUpperInvariant())];
 
-        s_methods.Select(group => group.Key).Where(name => !covered.Contains(name.ToUpperInvariant())).ShouldBeEmpty();
+        ours.Except(covered).ShouldBeEmpty("functions without reference values");
+        covered.Except(ours).ShouldBeEmpty("functions of TA-Lib that this library lacks");
     }
 
     private static object Call(string function, double[][] inputs, double[] options)
@@ -156,7 +158,7 @@ public class TaLibGoldenTests
         => bar >= 19 && price.AsSpan(bar - 19, 20).IndexOfAnyExcept(price[bar]) < 0;
 
     private static void Compare(
-        JsonElement expected, double[] actual, IndicatorResult result, int bars, Func<int, bool> undefined, string name)
+        JsonElement expected, double[] actual, IndicatorResult result, int bars, Func<int, bool> skip, string name)
     {
         bool sparse = expected.EnumerateObject().All(pair => !pair.Value.GetRawText().Contains('.'));
         Dictionary<int, double> values = expected.EnumerateObject()
@@ -166,12 +168,14 @@ public class TaLibGoldenTests
         (result.BegIdx + result.NBElement).ShouldBe(bars, $"{name}: the last value belongs to the last bar");
         if (!sparse)
         {
-            result.BegIdx.ShouldBe(values.Keys.Min(), $"{name}: first bar with a value");
+            // TA-Lib gives NaN or an infinity where a value is undefined, such as the kurtosis of a price that does not move.
+            int undefined = actual.TakeWhile(value => !double.IsFinite(value)).Count();
+            (result.BegIdx + undefined).ShouldBe(values.Keys.Min(), $"{name}: first bar with a value");
         }
 
         for (int bar = result.BegIdx; bar < bars; bar++)
         {
-            if (undefined(bar))
+            if (skip(bar))
             {
                 continue;
             }

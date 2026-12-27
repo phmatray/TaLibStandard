@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Functions.TaLib;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -196,6 +198,10 @@ public static partial class TAFunc
                         ref outNBElement,
                         ref outReal);
 
+                case MAType.Hma or MAType.Zlema or MAType.Rma or MAType.Vidya or MAType.Alma or MAType.Ssf:
+                    return TaLibCore.MaImpl(
+                        startIdx, endIdx, inReal, optInTimePeriod, optInMAType, out outBegIdx, out outNBElement, outReal);
+
                 default:
                     return BadParam;
             }
@@ -278,6 +284,8 @@ public static partial class TAFunc
                     MAType.Kama => KamaLookback(optInTimePeriod),
                     MAType.Mama => MamaLookback(0.5, 0.05),
                     MAType.T3 => T3Lookback(optInTimePeriod, 0.7),
+                    MAType.Hma or MAType.Zlema or MAType.Rma or MAType.Vidya or MAType.Alma or MAType.Ssf
+                        => TaLibCore.MaLookback(optInTimePeriod, optInMAType),
                     _ => throw new ArgumentOutOfRangeException(nameof(optInMAType), optInMAType, null)
                 }
                 : 0;

@@ -17,6 +17,11 @@
     <ProjectReference Include="..\TechnicalAnalysis.Proved\TechnicalAnalysis.Proved.csproj" PrivateAssets="all" />
   </ItemGroup>
 
+  <!-- The license of TA-Lib asks for its text wherever its code goes. -->
+  <ItemGroup>
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+
   <!-- The proved calculations are internal: their assembly travels in this package, not in one of its own. -->
   <PropertyGroup>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);PackProvedAssembly</TargetsForTfmSpecificBuildOutput>
