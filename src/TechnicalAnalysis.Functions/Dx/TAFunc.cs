@@ -185,10 +185,10 @@ public static partial class TAFunc
             prevClose = inClose[today];
         }
 
-        minusDI = 100.0 * (prevMinusDM / prevTR);
-        plusDI = 100.0 * (prevPlusDM / prevTR);
+        minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
+        plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
         tempReal = minusDI + plusDI;
-        outReal[0] = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
+        outReal[0] = 100.0 * SafeDiv(Math.Abs(minusDI - plusDI), tempReal);
 
         int outIdx = 1;
         while (true)
@@ -231,10 +231,10 @@ public static partial class TAFunc
 
             prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
             prevClose = inClose[today];
-            minusDI = 100.0 * (prevMinusDM / prevTR);
-            plusDI = 100.0 * (prevPlusDM / prevTR);
+            minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
+            plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
             tempReal = minusDI + plusDI;
-            outReal[outIdx] = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
+            outReal[outIdx] = IsZero(tempReal) ? outReal[outIdx - 1] : 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
 
             outIdx++;
         }

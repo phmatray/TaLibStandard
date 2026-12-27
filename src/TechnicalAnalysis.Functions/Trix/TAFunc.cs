@@ -85,7 +85,7 @@ public static partial class TAFunc
 
         double k = 2.0 / (optInTimePeriod + 1);
         RetCode retCode = TA_INT_EMA(
-            startIdx - totalLookback,
+            startIdx - totalLookback + emaLookback,
             endIdx,
             inReal,
             optInTimePeriod,

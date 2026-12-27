@@ -92,14 +92,8 @@ public static partial class TAFunc
             double sumXY = 0.0;
             double sumY = 0.0;
             int i = optInTimePeriod;
-            while (true)
+            while (i-- > 0)
             {
-                i--;
-                if (i == 0)
-                {
-                    break;
-                }
-
                 double tempValue1 = inReal[today - i];
                 sumY += tempValue1;
                 sumXY += i * tempValue1;

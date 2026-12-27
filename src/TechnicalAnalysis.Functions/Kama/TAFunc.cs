@@ -78,14 +78,8 @@ public static partial class TAFunc
         int today = startIdx - lookbackTotal;
         int trailingIdx = today;
         int i = optInTimePeriod;
-        while (true)
+        while (i-- > 0)
         {
-            i--;
-            if (i <= 0)
-            {
-                break;
-            }
-
             tempReal = inReal[today];
             today++;
             tempReal -= inReal[today];
@@ -98,7 +92,7 @@ public static partial class TAFunc
         trailingIdx++;
         double periodRoc = tempReal - tempReal2;
         double trailingValue = tempReal2;
-        tempReal = sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
+        tempReal = sumRoc1 <= 0.0 || sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
 
         tempReal = (tempReal * ConstDiff) + ConstMax;
         tempReal *= tempReal;
@@ -118,7 +112,7 @@ public static partial class TAFunc
             sumRoc1 -= Math.Abs(trailingValue - tempReal2);
             sumRoc1 += Math.Abs(tempReal - inReal[today - 1]);
             trailingValue = tempReal2;
-            tempReal = sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
+            tempReal = sumRoc1 <= 0.0 || sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
 
             tempReal = (tempReal * ConstDiff) + ConstMax;
             tempReal *= tempReal;
@@ -143,7 +137,7 @@ public static partial class TAFunc
             sumRoc1 -= Math.Abs(trailingValue - tempReal2);
             sumRoc1 += Math.Abs(tempReal - inReal[today - 1]);
             trailingValue = tempReal2;
-            tempReal = sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
+            tempReal = sumRoc1 <= 0.0 || sumRoc1 <= periodRoc ? 1.0 : Math.Abs(periodRoc / sumRoc1);
 
             tempReal = (tempReal * ConstDiff) + ConstMax;
             tempReal *= tempReal;

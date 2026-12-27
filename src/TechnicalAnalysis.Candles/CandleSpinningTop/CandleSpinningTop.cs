@@ -31,6 +31,9 @@ public class CandleSpinningTop<T>(in T[] open, in T[] high, in T[] low, in T[] c
         // Initialize output variables 
         (int outBegIdx, int outNBElement, int[] outInteger) = PrepareOutput(startIdx, endIdx);
             
+        // An instance can be computed more than once: start from a clean state.
+        _bodyPeriodTotal = T.Zero;
+
         // Validations
         ValidateIndices(ref startIdx, ref endIdx);
         ValidatePriceArrays();

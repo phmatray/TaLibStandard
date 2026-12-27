@@ -115,7 +115,7 @@ public static partial class TAFunc
             }
 
             double tempReal = lastValue - theAverage;
-            if (tempReal != 0.0 && tempReal2 != 0.0)
+            if (!IsZero(tempReal) && !IsZero(tempReal2))
             {
                 outReal[outIdx] = tempReal / (0.015 * (tempReal2 / optInTimePeriod));
                 outIdx++;

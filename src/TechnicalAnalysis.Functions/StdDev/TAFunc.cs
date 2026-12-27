@@ -72,7 +72,7 @@ public static partial class TAFunc
             for (i = 0; i < outNBElement; i++)
             {
                 tempReal = outReal[i];
-                outReal[i] = tempReal >= 1E-08 ? Math.Sqrt(tempReal) : 0.0;
+                outReal[i] = tempReal > 0.0 ? Math.Sqrt(tempReal) : 0.0;
             }
         }
         else
@@ -80,7 +80,7 @@ public static partial class TAFunc
             for (i = 0; i < outNBElement; i++)
             {
                 tempReal = outReal[i];
-                outReal[i] = tempReal >= 1E-08 ? Math.Sqrt(tempReal) * optInNbDev : 0.0;
+                outReal[i] = tempReal > 0.0 ? Math.Sqrt(tempReal) * optInNbDev : 0.0;
             }
         }
 

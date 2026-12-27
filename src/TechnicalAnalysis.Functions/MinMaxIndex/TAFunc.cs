@@ -82,10 +82,10 @@ public static partial class TAFunc
             
             if (highestIdx < trailingIdx)
             {
-                highestIdx = trailingIdx;
-                highest = inReal[highestIdx];
-                i = highestIdx;
-                while (i <= today)
+                highestIdx = today;
+                highest = tmpHigh;
+                i = today;
+                while (--i >= trailingIdx)
                 {
                     tmpHigh = inReal[i];
                     if (tmpHigh > highest)
@@ -93,7 +93,6 @@ public static partial class TAFunc
                         highestIdx = i;
                         highest = tmpHigh;
                     }
-                    i++;
                 }
             }
             else if (tmpHigh >= highest)
@@ -104,10 +103,10 @@ public static partial class TAFunc
 
             if (lowestIdx < trailingIdx)
             {
-                lowestIdx = trailingIdx;
-                lowest = inReal[lowestIdx];
-                i = lowestIdx;
-                while (i <= today)
+                lowestIdx = today;
+                lowest = tmpLow;
+                i = today;
+                while (--i >= trailingIdx)
                 {
                     tmpLow = inReal[i];
                     if (tmpLow < lowest)
@@ -115,7 +114,6 @@ public static partial class TAFunc
                         lowestIdx = i;
                         lowest = tmpLow;
                     }
-                    i++;
                 }
             }
             else if (tmpLow <= lowest)

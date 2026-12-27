@@ -160,10 +160,10 @@ public static partial class TAFunc
 
             prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
             prevClose = inClose[today];
-            minusDI = 100.0 * (prevMinusDM / prevTR);
-            plusDI = 100.0 * (prevPlusDM / prevTR);
+            minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
+            plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
             tempReal = minusDI + plusDI;
-            sumDX += 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
+            sumDX += 100.0 * SafeDiv(Math.Abs(minusDI - plusDI), tempReal);
         }
 
         double prevADX = sumDX / optInTimePeriod;
@@ -204,11 +204,14 @@ public static partial class TAFunc
 
             prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
             prevClose = inClose[today];
-            minusDI = 100.0 * (prevMinusDM / prevTR);
-            plusDI = 100.0 * (prevPlusDM / prevTR);
+            minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
+            plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
             tempReal = minusDI + plusDI;
-            tempReal = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
-            prevADX = ((prevADX * (optInTimePeriod - 1)) + tempReal) / optInTimePeriod;
+            if (!IsZero(tempReal))
+            {
+                tempReal = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
+                prevADX = ((prevADX * (optInTimePeriod - 1)) + tempReal) / optInTimePeriod;
+            }
         }
 
         outReal[0] = prevADX;
@@ -253,11 +256,14 @@ public static partial class TAFunc
 
             prevTR = prevTR - (prevTR / optInTimePeriod) + tempReal;
             prevClose = inClose[today];
-            minusDI = 100.0 * (prevMinusDM / prevTR);
-            plusDI = 100.0 * (prevPlusDM / prevTR);
+            minusDI = 100.0 * SafeDiv(prevMinusDM, prevTR);
+            plusDI = 100.0 * SafeDiv(prevPlusDM, prevTR);
             tempReal = minusDI + plusDI;
-            tempReal = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
-            prevADX = ((prevADX * (optInTimePeriod - 1)) + tempReal) / optInTimePeriod;
+            if (!IsZero(tempReal))
+            {
+                tempReal = 100.0 * (Math.Abs(minusDI - plusDI) / tempReal);
+                prevADX = ((prevADX * (optInTimePeriod - 1)) + tempReal) / optInTimePeriod;
+            }
 
             outReal[outIdx] = prevADX;
             outIdx++;

@@ -111,33 +111,20 @@ public static partial class TAFunc
             return retCode;
         }
 
-        if (optInMAType == MAType.Sma)
+        retCode = StdDev(
+            outBegIdx,
+            endIdx,
+            inReal,
+            optInTimePeriod,
+            1.0,
+            ref outBegIdx,
+            ref outNBElement,
+            ref tempBuffer2);
+
+        if (retCode != Success)
         {
-            TA_INT_stddev_using_precalc_ma(
-                inReal,
-                tempBuffer1,
-                outBegIdx,
-                outNBElement,
-                optInTimePeriod,
-                tempBuffer2);
-        }
-        else
-        {
-            retCode = StdDev(
-                outBegIdx,
-                endIdx,
-                inReal,
-                optInTimePeriod,
-                1.0,
-                ref outBegIdx,
-                ref outNBElement,
-                ref tempBuffer2);
-                
-            if (retCode != Success)
-            {
-                outNBElement = 0;
-                return retCode;
-            }
+            outNBElement = 0;
+            return retCode;
         }
 
         if (tempBuffer1 != outRealMiddleBand)

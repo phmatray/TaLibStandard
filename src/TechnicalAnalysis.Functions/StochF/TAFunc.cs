@@ -165,7 +165,7 @@ public static partial class TAFunc
                 diff = (highest - lowest) / 100.0;
             }
 
-            if (diff != 0.0)
+            if (!IsZero(diff))
             {
                 tempBuffer[outIdx] = (inClose[today] - lowest) / diff;
                 outIdx++;

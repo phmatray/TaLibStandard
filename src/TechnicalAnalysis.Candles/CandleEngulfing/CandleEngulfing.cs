@@ -63,7 +63,7 @@ public class CandleEngulfing<T>(in T[] open, in T[] high, in T[] low, in T[] clo
         int outIdx = 0;
         do
         {
-            outInteger[outIdx++] = GetPatternRecognition(i) ? (int)GetCandleColor(i) * 100 : 0;
+            outInteger[outIdx++] = GetPatternRecognition(i) ? (int)GetCandleColor(i) * (Open[i] != Close[i - 1] && Close[i] != Open[i - 1] ? 100 : 80) : 0;
             i++;
         } while (i <= endIdx);
 
@@ -82,8 +82,8 @@ public class CandleEngulfing<T>(in T[] open, in T[] high, in T[] low, in T[] clo
                 // white engulfs black
                 IsColorGreen(i) &&
                 IsColorRed(i - 1) &&
-                Close[i] > Open[i - 1] &&
-                Open[i] <= Close[i - 1]
+                Close[i] >= Open[i - 1] &&
+                Open[i] <= Close[i - 1] && (Close[i] != Open[i-1] || Open[i] != Close[i-1])
             )
             ||
             (
@@ -91,7 +91,7 @@ public class CandleEngulfing<T>(in T[] open, in T[] high, in T[] low, in T[] clo
                 IsColorRed(i) &&
                 IsColorGreen(i - 1) &&
                 Open[i] >= Close[i - 1] &&
-                Close[i] < Open[i - 1]
+                Close[i] <= Open[i - 1] && (Close[i] != Open[i-1] || Open[i] != Close[i-1])
             );
             
         return isEngulfing;

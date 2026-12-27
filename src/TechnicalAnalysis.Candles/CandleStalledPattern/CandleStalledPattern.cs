@@ -34,6 +34,12 @@ public class CandleStalledPattern<T>(in T[] open, in T[] high, in T[] low, in T[
         // Initialize output variables 
         (int outBegIdx, int outNBElement, int[] outInteger) = PrepareOutput(startIdx, endIdx);
 
+        // An instance can be computed more than once: start from a clean state.
+        Array.Clear(_bodyLongPeriodTotal);
+        Array.Clear(_nearPeriodTotal);
+        _bodyShortPeriodTotal = T.Zero;
+        _shadowVeryShortPeriodTotal = T.Zero;
+
         // Validations
         ValidateIndices(ref startIdx, ref endIdx);
         ValidatePriceArrays();

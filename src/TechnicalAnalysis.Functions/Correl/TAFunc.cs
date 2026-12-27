@@ -57,8 +57,6 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double y;
-        double x;
         double[] inReal0Local = inReal0;
         double[] inReal1Local = inReal1;
         double[] outRealLocal = outReal;
@@ -73,12 +71,7 @@ public static partial class TAFunc
             return validation;
         }
 
-        int lookbackTotal = optInTimePeriod - 1;
-        if (startIdx < lookbackTotal)
-        {
-            startIdx = lookbackTotal;
-        }
-
+        startIdx = Math.Max(startIdx, optInTimePeriod - 1);
         if (startIdx > endIdx)
         {
             outBegIdx = 0;
@@ -86,67 +79,18 @@ public static partial class TAFunc
             return Success;
         }
 
+        RollingMoments window = new(inReal0, inReal1, optInTimePeriod);
+        for (int today = startIdx; today <= endIdx; today++)
+        {
+            window.MoveTo(today);
+            double squares = window.SquaresX * window.SquaresY;
+            outReal[today - startIdx] = squares > 0.0
+                ? Math.Clamp(window.Products / Math.Sqrt(squares), -1.0, 1.0)
+                : 0.0;
+        }
+
         outBegIdx = startIdx;
-        int trailingIdx = startIdx - lookbackTotal;
-        double sumY2 = 0.0;
-        double sumX2 = sumY2;
-        double sumY = sumX2;
-        double sumX = sumY;
-        double sumXY = sumX;
-        int today = trailingIdx;
-        while (today <= startIdx)
-        {
-            x = inReal0[today];
-            sumX += x;
-            sumX2 += x * x;
-            y = inReal1[today];
-            sumXY += x * y;
-            sumY += y;
-            sumY2 += y * y;
-            today++;
-        }
-
-        double trailingX = inReal0[trailingIdx];
-        double trailingY = inReal1[trailingIdx];
-        trailingIdx++;
-        double tempReal = (sumX2 - (sumX * sumX / optInTimePeriod))
-                          * (sumY2 - (sumY * sumY / optInTimePeriod));
-        outReal[0] = tempReal >= 1E-08 ? (sumXY - (sumX * sumY / optInTimePeriod)) / Math.Sqrt(tempReal) : 0.0;
-
-        int outIdx = 1;
-        while (today <= endIdx)
-        {
-            sumX -= trailingX;
-            sumX2 -= trailingX * trailingX;
-            sumXY -= trailingX * trailingY;
-            sumY -= trailingY;
-            sumY2 -= trailingY * trailingY;
-            x = inReal0[today];
-            sumX += x;
-            sumX2 += x * x;
-            y = inReal1[today];
-            today++;
-            sumXY += x * y;
-            sumY += y;
-            sumY2 += y * y;
-            trailingX = inReal0[trailingIdx];
-            trailingY = inReal1[trailingIdx];
-            trailingIdx++;
-            tempReal = (sumX2 - (sumX * sumX / optInTimePeriod))
-                       * (sumY2 - (sumY * sumY / optInTimePeriod));
-            if (tempReal >= 1E-08)
-            {
-                outReal[outIdx] = (sumXY - (sumX * sumY / optInTimePeriod)) / Math.Sqrt(tempReal);
-                outIdx++;
-            }
-            else
-            {
-                outReal[outIdx] = 0.0;
-                outIdx++;
-            }
-        }
-
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

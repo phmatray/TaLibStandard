@@ -69,7 +69,7 @@ public static partial class TAFunc
         for (int i = startIdx; i <= endIdx; i++)
         {
             double tempReal = inHigh[i] - inLow[i];
-            if (tempReal < 1E-08)
+            if (tempReal < ZeroEpsilon)
             {
                 outReal[outIdx] = 0.0;
                 outIdx++;
