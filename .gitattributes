@@ -1,0 +1,5 @@
+# Text files are stored and checked out with LF, whatever the contributor's Git settings: the build fails on
+# a line ending that .editorconfig refuses, and a Windows runner would otherwise check out CRLF.
+* text=auto eol=lf
+
+*.png binary
