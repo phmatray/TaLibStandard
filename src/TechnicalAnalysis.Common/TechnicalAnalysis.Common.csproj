@@ -20,4 +20,10 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- The memory of a live indicator is not public, and the two packages write their own. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="TechnicalAnalysis.Functions" />
+    <InternalsVisibleTo Include="TechnicalAnalysis.Candles" />
+  </ItemGroup>
+
 </Project>

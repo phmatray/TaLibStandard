@@ -211,6 +211,34 @@ double[] rsi = result.Align(result.Real); // rsi[i] belongs to closingPrices[i],
 double latestRsi = rsi[^1];
 ```
 
+### Real time (`Live`)
+
+For bars that arrive one at a time. Each of the 32 indicators keeps only what it needs between two bars, and gives the
+values that `TAMath` gives on the whole series. `LiveCandle` does the same for the 61 candlestick patterns.
+
+```csharp
+using TechnicalAnalysis.Candles;
+using TechnicalAnalysis.Common;
+using TechnicalAnalysis.Functions;
+
+var rsi = Live.Rsi(14);
+foreach (double past in history)
+{
+    rsi.Update(past);
+}
+
+double forming = rsi.Peek(lastTrade);     // the bar still moves: nothing is kept
+double closed = rsi.Update(close);        // the bar is closed
+
+var stochastic = Live.Stoch();
+var (k, d) = stochastic.Update(new LiveBar(open, high, low, close));
+
+var hammer = LiveCandle.Of(TACandle.CdlHammer);
+bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
+```
+
+See [Real-time streaming](./docs/guides/real-time-streaming.md#-one-bar-at-a-time).
+
 ### Low-level API (`TAFunc`) — original TA-Lib signature
 
 ```csharp
