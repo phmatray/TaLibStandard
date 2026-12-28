@@ -675,7 +675,7 @@
       state.session = session;
       const picker = el('symbol');
       if (picker.childElementCount !== session.symbols.length) {
-        picker.innerHTML = session.symbols.map((s) => `<option value="${s}">${s}</option>`).join('');
+        picker.replaceChildren(...session.symbols.map((s) => new Option(s, s)));
       }
       picker.value = session.symbol;
       el('legendFast').textContent = `SMA(${session.periods.smaFast})`;
