@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.6.0](https://github.com/phmatray/TaLibStandard/compare/v3.5.0...v3.6.0) (2026-12-28)
+
+
+### Added
+
+* follow SarExt, Mama and the Hilbert transform in Live ([#149](https://github.com/phmatray/TaLibStandard/issues/149)) ([eb7a117](https://github.com/phmatray/TaLibStandard/commit/eb7a11764931fc3bdeda400c8f5f304edecebd84))
+
 ## [3.5.0](https://github.com/phmatray/TaLibStandard/compare/v3.4.0...v3.5.0) (2026-12-28)
 
 
