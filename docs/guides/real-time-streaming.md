@@ -30,7 +30,7 @@ bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
 ```
 
 * `Update` adds a closed bar. `Peek` gives the value for a bar that is still forming, and leaves the indicator as it was.
-* The value is `NaN` until there are enough bars, or 0 for a pattern or a fractal.
+* The value is `NaN` until there are enough bars, or 0 for a pattern, a fractal or `HtTrendMode`.
 * Price indicators read a `double`, the others a `LiveBar`. Those with several outputs return a named tuple.
 * A number that is not finite throws an `ArgumentException`, and the indicator does not change.
 * No memory is allocated for a bar, except by `Live.Of` and `LiveCandle`, which call the function on the last bars again. An indicator is not made for several threads at once, `Peek` included.
@@ -39,8 +39,8 @@ bool found = hammer.Update(new LiveBar(open, high, low, close)) != 0;
 
 | Reads | Indicators |
 |-------|------------|
-| A price | `Sma`, `Ema`, `Dema`, `Tema`, `Wma`, `Max`, `Min`, `Mom`, `Roc`, `StdDev`, `Rsi`, `Macd`, `BollingerBands`, `StochRsi`, `Rma`, `Kama`, `T3`, `Trix`, `Zlema`, `Vidya`, `Mcgd`, `Ssf`, `SwakGauss`, `SwakButter`, `SwakHp`, `Swak2Php`, `SwakBp`, `Cmo`, `Tsi`, `Rvi`, `Crsi`, `Dosc`, `Stc`, `CumSum`, `MacdFix` |
-| A bar | `TrueRange`, `Atr`, `Natr`, `PlusDI`, `MinusDI`, `Dx`, `Adx`, `Stoch`, `StochF`, `WillR`, `Cci`, `Mfi`, `Obv`, `Ad`, `Vwap`, `Donchian`, `Kc`, `Supertrend`, `Ha`, `PlusDM`, `MinusDM`, `Adxr`, `Sar`, `Ce`, `Cksp`, `Alligator`, `Gator`, `Fractal`, `Frama`, `Fisher`, `Kdj`, `Smi`, `Pso`, `WaveTrend`, `Macdv`, `Rvir`, `Cvi`, `Massi`, `Eri`, `Asi`, `Efi`, `AdOsc`, `Kvo`, `Pvo`, `Pvt`, `Nvi`, `Pvi`, `Wad`, and the 61 patterns with `LiveCandle.Of` |
+| A price | `Sma`, `Ema`, `Dema`, `Tema`, `Wma`, `Max`, `Min`, `Mom`, `Roc`, `StdDev`, `Rsi`, `Macd`, `BollingerBands`, `StochRsi`, `Rma`, `Kama`, `T3`, `Trix`, `Zlema`, `Vidya`, `Mcgd`, `Ssf`, `SwakGauss`, `SwakButter`, `SwakHp`, `Swak2Php`, `SwakBp`, `Cmo`, `Tsi`, `Rvi`, `Crsi`, `Dosc`, `Stc`, `CumSum`, `MacdFix`, `Mama`, `HtDcPeriod`, `HtDcPhase`, `HtPhasor`, `HtSine`, `HtTrendline`, `HtTrendMode` |
+| A bar | `TrueRange`, `Atr`, `Natr`, `PlusDI`, `MinusDI`, `Dx`, `Adx`, `Stoch`, `StochF`, `WillR`, `Cci`, `Mfi`, `Obv`, `Ad`, `Vwap`, `Donchian`, `Kc`, `Supertrend`, `Ha`, `PlusDM`, `MinusDM`, `Adxr`, `Sar`, `Ce`, `Cksp`, `Alligator`, `Gator`, `Fractal`, `Frama`, `Fisher`, `Kdj`, `Smi`, `Pso`, `WaveTrend`, `Macdv`, `Rvir`, `Cvi`, `Massi`, `Eri`, `Asi`, `Efi`, `AdOsc`, `Kvo`, `Pvo`, `Pvt`, `Nvi`, `Pvi`, `Wad`, `SarExt`, and the 61 patterns with `LiveCandle.Of` |
 
 `Live.Of` follows an indicator of `Prices` that has no method of its own in `Live`, if it depends only on the last bars.
 These 71 do: `Ac`, `AccBands`, `Adr`, `Alma`, `Ao`, `Apo`, `Aroon`, `AroonOsc`, `AvgDev`, `AvgPrice`, `Bbw`, `Bop`, `Cg`, `Chop`, `ChopTr`, `Cmf`, `Cmou`, `Coppock`, `Cpr`, `Cti`, `Dpo`, `Emv`, `Er`, `Fosc`, `Hma`, `Ibs`, `Ichimoku`, `Imi`, `Kst`, `KstExt`, `Kurtosis`, `LinearReg`, `LinearRegAngle`, `LinearRegIntercept`, `LinearRegSlope`, `MaEnv`, `MacdExt`, `MarketFi`, `MedPrice`, `Median`, `MidPoint`, `MidPrice`, `MinMax`, `MovingAverage`, `PercentB`, `PercentRank`, `Percentile`, `Ppo`, `Psy`, `QStick`, `RocP`, `RocR`, `RocR100`, `RogersSatchell`, `Rvol`, `Sharpe`, `Si`, `Skew`, `Sortino`, `Sum`, `Trima`, `Tsf`, `TypPrice`, `Ulcer`, `UlcerRoll`, `UltOsc`, `Variance`, `Vhf`, `Vortex`, `Vwma`, `WclPrice`.
@@ -49,8 +49,7 @@ It tries the indicator on made-up bars first, and throws an `ArgumentException` 
 first one, as for `HtTrendline`. Create it once, not for each bar. A bar costs from 0.1 to 0.6 microseconds, as measured
 on an Apple Silicon Mac with the default options.
 
-`ZigZag` cannot be followed: it changes past values when new bars come. The Hilbert transform (`HtDcPeriod`, `HtDcPhase`,
-`HtPhasor`, `HtSine`, `HtTrendline`, `HtTrendMode`, `Mama`) and `SarExt` have no method in `Live` yet.
+`ZigZag` cannot be followed: it changes past values when new bars come.
 
 An average with a memory, such as `Ema` or `Rsi`, depends on its first bar: give `Live` the same history as the
 calculation you compare it with.

@@ -213,7 +213,7 @@ double latestRsi = rsi[^1];
 
 ### Real time (`Live`)
 
-For bars that arrive one at a time. Each of the 83 indicators keeps only what it needs between two bars, and gives the
+For bars that arrive one at a time. Each of the 91 indicators keeps only what it needs between two bars, and gives the
 values that `TAMath` gives on the whole series. `Live.Of` follows 71 others, those that depend only on the last bars, and
 `LiveCandle` the 61 candlestick patterns.
 
