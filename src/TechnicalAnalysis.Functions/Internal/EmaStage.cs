@@ -7,12 +7,17 @@
 namespace TechnicalAnalysis.Functions;
 
 /// <summary>An exponential average fed one value at a time, for averages of averages: no buffer between them.</summary>
-internal struct EmaStage(int period)
+internal struct EmaStage(int period, double factor)
 {
-    private readonly double _k = 2.0 / (period + 1);
-    private readonly double _beta = 1.0 - (2.0 / (period + 1));
+    private readonly double _k = factor;
+    private readonly double _beta = 1.0 - factor;
     private readonly int _seedBars = TACore.Globals.Compatibility == Compatibility.Default ? period : 1;
     private int _count;
+
+    public EmaStage(int period)
+        : this(period, 2.0 / (period + 1))
+    {
+    }
 
     /// <summary>The average, once as many values as the seed takes have been added.</summary>
     public double Value { get; private set; }

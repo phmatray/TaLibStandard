@@ -44,8 +44,8 @@ public class LiveTests
         foreach (int period in (int[])[0, 1, 2, 3, 7, 40])
         {
             object[] options = [.. method.GetParameters().Select((parameter, i) => period == 0 ? parameter.DefaultValue!
-                : parameter.ParameterType == typeof(double) ? (object)(1.5 + i)
-                : Math.Max(period + (3 * i), Least(name, parameter.Name!)))];
+                : parameter.DefaultValue is double usual ? (object)(usual * (1.1 + (0.1 * i)))
+                : Math.Max(name == "Frama" ? 2 * period : period + (3 * i), Least(method, i)))];
             if (period == 0 || options.Length > 0)
             {
                 Compare(name, bars, method.Invoke(null, options)!, options);
@@ -60,6 +60,25 @@ public class LiveTests
         Compare("Rsi", bars, Live.Rsi(), [14]);
         Compare("BollingerBands", bars, Live.BollingerBands(20), [20, 2.0, 2.0]);
         Compare("Mfi", bars, Live.Mfi(), [14]);
+    }
+
+    // The first bars, and the rounding left in a sum when the price stops, differ from one market to the next.
+    [Fact]
+    public void Update_OnManyMarkets_GivesTheValuesOfTheWholeSeries()
+    {
+        for (int seed = 0; seed < 60; seed++)
+        {
+            LiveBar[] bars = Market("flat", 400, seed);
+            Compare("Sar", bars[150..], Live.Sar(), [0.02, 0.2]);
+            Compare("Kvo", bars, Live.Kvo(3, 10, 5), [3, 10, 5]);
+
+            // Prices so far apart that the sums are not exact, then one that stands still.
+            Random random = new(seed);
+            LiveBar[] rough = [.. Enumerable.Range(0, 80).Select(i => i < 40 ? Math.Exp(8 * random.NextDouble()) : 7).Select(price => new LiveBar(price, price, price, price, 1))];
+            Compare("Kama", rough, Live.Kama(10), [10]);
+            Compare("Vidya", rough, Live.Vidya(), [12, 9]);
+            Compare("Mfi", rough, Live.Mfi(), [14]);
+        }
     }
 
     [Fact]
@@ -80,6 +99,10 @@ public class LiveTests
         Should.Throw<ArgumentOutOfRangeException>(() => Live.Rsi(1));
         Should.Throw<ArgumentOutOfRangeException>(() => Live.Sma(100_001));
         Should.Throw<ArgumentOutOfRangeException>(() => Live.Macd(12, 26, 0)).ParamName.ShouldBe("signalPeriod");
+        Should.Throw<ArgumentOutOfRangeException>(() => Live.Frama(15));
+        Should.Throw<ArgumentOutOfRangeException>(() => Live.Ssf(10_001));
+        Should.Throw<ArgumentOutOfRangeException>(() => Live.T3(5, 1.1));
+        Should.Throw<ArgumentOutOfRangeException>(() => Live.Sar(-0.1));
     }
 
     private static void Compare(string name, LiveBar[] bars, object indicator, object[] options)
@@ -87,7 +110,9 @@ public class LiveTests
         IndicatorResult whole = WholeSeries(name, bars, options);
         whole.RetCode.ShouldBe(RetCode.Success);
         Array[] outputs = Outputs(whole);
-        bool readsPrices = indicator is LiveIndicator<double, double> or LiveIndicator<double, (double, double)> or LiveIndicator<double, (double, double, double)>;
+
+        double[] scales = [.. outputs.Select(output => output.Cast<object>().Max(value => Math.Abs(Convert.ToDouble(value, CultureInfo.InvariantCulture))))];
+        bool readsPrices = indicator.GetType().GenericTypeArguments[1] == typeof(double);
         MethodInfo update = indicator.GetType().GetMethod("Update")!;
         MethodInfo peek = indicator.GetType().GetMethod("Peek")!;
         object wild = readsPrices ? 1e6 : new LiveBar(5, 1e6, 1e-3, 77, 1e5);
@@ -115,22 +140,38 @@ public class LiveTests
                 string where = $"{name}({string.Join(", ", options)}) output {i} at bar {bar}";
                 if (bar < whole.BegIdx || whole.NBElement == 0)
                 {
-                    (double.IsNaN(numbers[i]) || (name == "Supertrend" && i == 1 && numbers[i] == 0)).ShouldBeTrue(where);
+                    (double.IsNaN(numbers[i]) || (name is "Supertrend" or "Fractal" && numbers[i] == 0)).ShouldBeTrue(where);
                 }
                 else
                 {
                     double expected = Convert.ToDouble(((IList)outputs[i])[bar - whole.BegIdx], CultureInfo.InvariantCulture);
-                    numbers[i].ShouldBe(expected, 1e-11 * Math.Max(Math.Abs(expected), readsPrices || i > 0 ? bars[bar].Close : 1e-3), where);
+                    numbers[i].ShouldBe(expected, 1e-11 * scales[i], where);
                 }
             }
         }
     }
 
-    private static int Least(string name, string parameter)
-        => parameter is "atrPeriod" or "signalPeriod" || name is "Mom" or "Roc" or "Atr" or "Natr" || (name.StartsWith("Stoch", StringComparison.Ordinal) && parameter != "timePeriod") ? 1 : 2;
+    // The smallest number of bars that the option accepts.
+    private static int Least(MethodInfo method, int option)
+    {
+        object[] options = [.. method.GetParameters().Select(parameter => parameter.DefaultValue!)];
+        for (int least = 0; ; least++)
+        {
+            options[option] = least;
+            try
+            {
+                method.Invoke(null, options);
+                return least;
+            }
+            catch (TargetInvocationException exception) when (exception.InnerException is ArgumentOutOfRangeException)
+            {
+            }
+        }
+    }
 
     private static double[]? Input(LiveBar[] bars, string parameter) => parameter switch
     {
+        "open" => [.. bars.Select(bar => bar.Open)],
         "real" or "close" => [.. bars.Select(bar => bar.Close)],
         "high" => [.. bars.Select(bar => bar.High)],
         "low" => [.. bars.Select(bar => bar.Low)],
@@ -147,7 +188,7 @@ public class LiveTests
             .First();
         Queue<object> remaining = new(options);
         return (IndicatorResult)method.Invoke(null, [0, bars.Length - 1, .. method.GetParameters().Skip(2).Select(parameter =>
-            Input(bars, parameter.Name!) ?? (parameter.ParameterType == typeof(MAType) ? MAType.Sma : remaining.Dequeue()))])!;
+            Input(bars, parameter.Name!) ?? (parameter.ParameterType == typeof(MAType) || (name == "Alligator" && parameter.Name!.EndsWith("Shift", StringComparison.Ordinal)) ? parameter.DefaultValue! : remaining.Dequeue()))])!;
     }
 
     // In the order of the constructor, which is that of the outputs of TA-Lib.
@@ -156,9 +197,9 @@ public class LiveTests
             .Select(parameter => (Array)result.GetType().GetProperties()
                 .Single(property => property.PropertyType.IsArray && property.Name.Equals(parameter.Name, StringComparison.OrdinalIgnoreCase)).GetValue(result)!)];
 
-    internal static LiveBar[] Market(string kind, int count = Bars)
+    internal static LiveBar[] Market(string kind, int count = Bars, int seed = 11)
     {
-        Random random = new(11);
+        Random random = new(seed);
         double close = 100;
         LiveBar[] bars = new LiveBar[count];
         for (int i = 0; i < count; i++)

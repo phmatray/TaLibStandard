@@ -30,10 +30,15 @@ internal struct SmaState(int period) : ILiveState<double, double>
     }
 }
 
-internal struct EmaState(int period) : ILiveState<double, double>
+internal struct EmaState(int period, double factor) : ILiveState<double, double>
 {
-    private EmaStage _average = new(period);
+    private EmaStage _average = new(period, factor);
     private int _count;
+
+    public EmaState(int period)
+        : this(period, 2.0 / (period + 1))
+    {
+    }
 
     public static double Nothing => double.NaN;
 
@@ -116,6 +121,9 @@ internal struct RsiState(int period) : ILiveState<double, double>
 
     public static double Nothing => double.NaN;
 
+    /// <summary>The gains less the losses, from -100 to 100.</summary>
+    public readonly double Momentum => 100.0 * TAFunc.SafeDiv(_gain - _loss, _gain + _loss);
+
     public double Next(double input)
     {
         double move = input - _previous;
@@ -146,12 +154,18 @@ internal struct RsiState(int period) : ILiveState<double, double>
     }
 }
 
-internal struct MacdState(int fastPeriod, int slowPeriod, int signalPeriod) : ILiveState<double, (double Macd, double Signal, double Histogram)>
+internal struct MacdState(int fastPeriod, double fastFactor, int slowPeriod, double slowFactor, int signalPeriod)
+    : ILiveState<double, (double Macd, double Signal, double Histogram)>
 {
-    private EmaState _fast = new(fastPeriod);
-    private EmaState _slow = new(slowPeriod);
+    private EmaState _fast = new(fastPeriod, fastFactor);
+    private EmaState _slow = new(slowPeriod, slowFactor);
     private EmaState _signal = new(signalPeriod);
     private int _skipped;
+
+    public MacdState(int fastPeriod, int slowPeriod, int signalPeriod)
+        : this(fastPeriod, 2.0 / (fastPeriod + 1), slowPeriod, 2.0 / (slowPeriod + 1), signalPeriod)
+    {
+    }
 
     public static (double Macd, double Signal, double Histogram) Nothing => (double.NaN, double.NaN, double.NaN);
 
@@ -267,6 +281,11 @@ internal struct AverageRangeState(int period, double alpha, double beta) : ILive
     private double _close;
     private double _average;
     private int _ranges = -1;
+
+    public AverageRangeState(int period)
+        : this(period, 1.0 - ((double)(period - 1) / period), (double)(period - 1) / period)
+    {
+    }
 
     public static AverageRangeState Wilder(int period) => new(period, 1.0 / period, 1.0 - (1.0 / period));
 
@@ -621,7 +640,7 @@ internal struct KcState(int period, int rangePeriod, double deviations) : ILiveS
 
 internal struct SupertrendState(int period, double multiplier) : ILiveState<LiveBar, (double Value, int Trend)>
 {
-    private AverageRangeState _range = new(period, 1.0 - ((double)(period - 1) / period), (double)(period - 1) / period);
+    private AverageRangeState _range = new(period);
     private double _upper;
     private double _lower;
     private double _close;
