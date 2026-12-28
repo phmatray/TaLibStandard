@@ -27,6 +27,26 @@ internal struct DirectionalMovement
         return movement;
     }
 
+    /// <summary>
+    /// Writes +DM or -DM alone, which need no close. Period 1 gives the movement of each bar. The output may be an input.
+    /// </summary>
+    public static void Smooth(double[] high, double[] low, int startIdx, int endIdx, int first, int period, double[] output, bool plus)
+    {
+        double kept = 1.0 - (1.0 / period);
+        double total = 0.0;
+        for (int today = first; today <= endIdx; today++)
+        {
+            double up = high[today] - high[today - 1];
+            double down = low[today - 1] - low[today];
+            (double own, double other) = plus ? (up, down) : (down, up);
+            total = (total * (today < first + period - 1 ? 1.0 : kept)) + TaLibCore.KeepIfGt(own, other, TaLibCore.MaxGt(own, 0.0));
+            if (today >= startIdx)
+            {
+                output[today - startIdx] = total;
+            }
+        }
+    }
+
     /// <summary>Adds the movement of a bar, after keeping only a share of what came before.</summary>
     public void Add(double[] high, double[] low, double[] close, int bar, double kept)
     {

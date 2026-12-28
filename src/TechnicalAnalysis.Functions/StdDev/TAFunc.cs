@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Functions.TaLib;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -53,14 +55,7 @@ public static partial class TAFunc
             return validationResult;
         }
 
-        RetCode retCode = TA_INT_VAR(
-            startIdx,
-            endIdx,
-            inReal,
-            optInTimePeriod,
-            ref outBegIdx,
-            ref outNBElement,
-            outReal);
+        RetCode retCode = TaLibCore.VarImpl(startIdx, endIdx, inReal, optInTimePeriod, 1.0, out outBegIdx, out outNBElement, outReal);
         
         if (retCode != Success)
         {
