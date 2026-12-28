@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using System.Runtime.CompilerServices;
+
 namespace TechnicalAnalysis.Functions;
 
 /// <summary>
@@ -24,11 +26,13 @@ internal struct RollingVariance(double[] values, int period)
     private double _peak;
 
     /// <summary>Moves the window's last bar to <paramref name="today"/>: any bar at first, then the next one each time.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double MoveTo(int today)
     {
         if (--_barsLeft < 0)
         {
-            return Rebuild(today);
+            (this, double rebuilt) = Rebuilt(this, today);
+            return rebuilt;
         }
 
         double added = values[today] - _origin;
@@ -40,7 +44,8 @@ internal struct RollingVariance(double[] values, int period)
         double variance = (squares * _inverse) - (mean * mean);
         if (variance < Collapsed * _peak * _inverse)
         {
-            return Rebuild(today);
+            (this, double rebuilt) = Rebuilt(this, today);
+            return rebuilt;
         }
 
         // Now rather than on the next bar: the caller may write its output over the input.
@@ -48,6 +53,14 @@ internal struct RollingVariance(double[] values, int period)
         _sum = sum - removed;
         _squares = squares - (removed * removed);
         return variance;
+    }
+
+    // On a copy: the caller's window can then stay in registers.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static (RollingVariance Window, double Variance) Rebuilt(RollingVariance window, int today)
+    {
+        double variance = window.Rebuild(today);
+        return (window, variance);
     }
 
     private double Rebuild(int today)
