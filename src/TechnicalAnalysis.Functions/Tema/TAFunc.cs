@@ -70,28 +70,7 @@ public static partial class TAFunc
         double[] output = outReal;
         double k = 2.0 / (optInTimePeriod + 1);
         double beta = 1.0 - k;
-        int first = startIdx - (lookbackEMA * 2);
-        double once = EmaAt(input, first, optInTimePeriod, k);
-        EmaStage twice = new(optInTimePeriod);
-        EmaStage thrice = new(optInTimePeriod);
-        twice.Add(once);
-        if (lookbackEMA == 0)
-        {
-            thrice.Add(twice.Value);
-        }
-
-        for (int today = first + 1; today <= startIdx; today++)
-        {
-            once = Math.FusedMultiplyAdd(beta, once, k * input[today]);
-            twice.Add(once);
-            if (today >= first + lookbackEMA)
-            {
-                thrice.Add(twice.Value);
-            }
-        }
-
-        double second = twice.Value;
-        double third = thrice.Value;
+        (double once, double second, double third) = TripleEmaAt(input, startIdx, optInTimePeriod, lookbackEMA);
         output[0] = (3.0 * once) - (3.0 * second) + third;
         for (int today = startIdx + 1; today <= endIdx; today++)
         {
@@ -114,5 +93,33 @@ public static partial class TAFunc
     public static int TemaLookback(int optInTimePeriod)
     {
         return optInTimePeriod is < 2 or > 100000 ? -1 : EmaLookback(optInTimePeriod) * 3;
+    }
+
+    /// <summary>The average, its average and the average of that one, at a bar.</summary>
+    private static (double Once, double Twice, double Thrice) TripleEmaAt(double[] input, int bar, int period, int lookback)
+    {
+        double k = 2.0 / (period + 1);
+        double beta = 1.0 - k;
+        int first = bar - (lookback * 2);
+        double once = EmaAt(input, first, period, k);
+        EmaStage twice = new(period);
+        EmaStage thrice = new(period);
+        twice.Add(once);
+        if (lookback == 0)
+        {
+            thrice.Add(twice.Value);
+        }
+
+        for (int today = first + 1; today <= bar; today++)
+        {
+            once = Math.FusedMultiplyAdd(beta, once, k * input[today]);
+            twice.Add(once);
+            if (today >= first + lookback)
+            {
+                thrice.Add(twice.Value);
+            }
+        }
+
+        return (once, twice.Value, thrice.Value);
     }
 }
