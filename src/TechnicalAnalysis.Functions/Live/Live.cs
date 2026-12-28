@@ -345,6 +345,37 @@ public static class Live
         return new LiveIndicator<SupertrendState, LiveBar, (double Value, int Trend)>(new SupertrendState(timePeriod, multiplier));
     }
 
+    /// <summary>Follows an indicator that has no method of its own here, if it depends only on the last bars.</summary>
+    /// <param name="indicator">A function of <see cref="PriceIndicators"/> with its options, such as <c>prices => prices.LinearReg(14)</c>.</param>
+    /// <returns>The indicator, before its first bar. Its value is that of the function on the whole series.</returns>
+    /// <remarks>
+    /// The function reads the last bars again for each new one, as many as it needs. It is tried here on made-up bars: one that
+    /// depends on every bar since the first, such as an exponential average, is refused.
+    /// </remarks>
+    /// <exception cref="ArgumentException">The indicator depends on every bar since the first one, gives no value, or refuses its options.</exception>
+    public static LiveIndicator<LiveBar, double> Of(Func<Prices, double[]> indicator)
+        => Follow(indicator, output => [output], (output, bar) => output[bar]);
+
+    /// <inheritdoc cref="Of(Func{Prices, double[]})"/>
+    public static LiveIndicator<LiveBar, (double, double)> Of(Func<Prices, (double[], double[])> indicator)
+        => Follow(indicator, outputs => [outputs.Item1, outputs.Item2], (outputs, bar) => (outputs.Item1[bar], outputs.Item2[bar]));
+
+    /// <inheritdoc cref="Of(Func{Prices, double[]})"/>
+    public static LiveIndicator<LiveBar, (double, double, double)> Of(Func<Prices, (double[], double[], double[])> indicator)
+        => Follow(indicator, outputs => [outputs.Item1, outputs.Item2, outputs.Item3], (outputs, bar) => (outputs.Item1[bar], outputs.Item2[bar], outputs.Item3[bar]));
+
+    /// <inheritdoc cref="Of(Func{Prices, double[]})"/>
+    public static LiveIndicator<LiveBar, (double, double, double, double)> Of(Func<Prices, (double[], double[], double[], double[])> indicator)
+        => Follow(indicator, outputs => [outputs.Item1, outputs.Item2, outputs.Item3, outputs.Item4], (outputs, bar) => (outputs.Item1[bar], outputs.Item2[bar], outputs.Item3[bar], outputs.Item4[bar]));
+
+    private static LiveIndicator<LiveBar, TOutput> Follow<TSeries, TOutput>(
+        Func<Prices, TSeries> indicator, Func<TSeries, double[][]> split, Func<TSeries, int, TOutput> valueAt)
+    {
+        ArgumentNullException.ThrowIfNull(indicator);
+        int lookback = WindowProbe.Lookback(prices => split(indicator(prices)), nameof(indicator));
+        return new LiveIndicator<WindowState<TSeries, TOutput>, LiveBar, TOutput>(new WindowState<TSeries, TOutput>(indicator, valueAt, lookback));
+    }
+
     private static void Check(int period, int least, string name)
     {
         if (ValidationHelper.ValidatePeriodRange(period, least) != Success)

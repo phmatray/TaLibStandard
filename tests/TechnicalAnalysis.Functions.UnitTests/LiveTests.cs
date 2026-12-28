@@ -21,7 +21,7 @@ public class LiveTests
         get
         {
             TheoryData<string, string> cases = [];
-            foreach (MethodInfo method in typeof(Live).GetMethods(BindingFlags.Public | BindingFlags.Static))
+            foreach (MethodInfo method in typeof(Live).GetMethods(BindingFlags.Public | BindingFlags.Static).Where(method => method.Name != nameof(Live.Of)))
             {
                 foreach (string market in (string[])["wide", "gridded", "flat", "tiny"])
                 {
@@ -156,7 +156,7 @@ public class LiveTests
             .Select(parameter => (Array)result.GetType().GetProperties()
                 .Single(property => property.PropertyType.IsArray && property.Name.Equals(parameter.Name, StringComparison.OrdinalIgnoreCase)).GetValue(result)!)];
 
-    private static LiveBar[] Market(string kind, int count = Bars)
+    internal static LiveBar[] Market(string kind, int count = Bars)
     {
         Random random = new(11);
         double close = 100;
