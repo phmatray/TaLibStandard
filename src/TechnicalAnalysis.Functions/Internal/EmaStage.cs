@@ -7,15 +7,15 @@
 namespace TechnicalAnalysis.Functions;
 
 /// <summary>An exponential average fed one value at a time, for averages of averages: no buffer between them.</summary>
-internal struct EmaStage(int period, double factor)
+internal struct EmaStage(int seedBars, double factor)
 {
     private readonly double _k = factor;
     private readonly double _beta = 1.0 - factor;
-    private readonly int _seedBars = TACore.Globals.Compatibility == Compatibility.Default ? period : 1;
     private int _count;
 
+    /// <summary>The stage of a function on a whole series, whose seed follows <c>TACore.Globals.Compatibility</c>.</summary>
     public EmaStage(int period)
-        : this(period, 2.0 / (period + 1))
+        : this(TACore.Globals.Compatibility == Compatibility.Default ? period : 1, 2.0 / (period + 1))
     {
     }
 
@@ -24,7 +24,7 @@ internal struct EmaStage(int period, double factor)
 
     public void Add(double value)
     {
-        if (_count >= _seedBars)
+        if (_count >= seedBars)
         {
             Value = Math.FusedMultiplyAdd(_beta, Value, _k * value);
             return;
@@ -32,6 +32,6 @@ internal struct EmaStage(int period, double factor)
 
         _count++;
         Value += value;
-        Value = _count == _seedBars ? Value / _seedBars : Value;
+        Value = _count == seedBars ? Value / seedBars : Value;
     }
 }
