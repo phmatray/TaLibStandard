@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.5.0](https://github.com/phmatray/TaLibStandard/compare/v3.4.0...v3.5.0) (2026-12-28)
+
+
+### Added
+
+* add Live.Of, 71 more indicators one bar at a time ([#145](https://github.com/phmatray/TaLibStandard/issues/145)) ([ddba8a6](https://github.com/phmatray/TaLibStandard/commit/ddba8a6c45177505175c35b40d49d706d68f2b89))
+* follow 51 more indicators with a memory in Live ([#146](https://github.com/phmatray/TaLibStandard/issues/146)) ([dfc907d](https://github.com/phmatray/TaLibStandard/commit/dfc907dad736a22d050447d87c8d012b08046829))
+
 ## [3.4.0](https://github.com/phmatray/TaLibStandard/compare/v3.3.0...v3.4.0) (2026-12-27)
 
 
