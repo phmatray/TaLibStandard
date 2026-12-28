@@ -70,6 +70,14 @@ public class LiveTests
         {
             LiveBar[] bars = Market("flat", 400, seed);
             Compare("Sar", bars[150..], Live.Sar(), [0.02, 0.2]);
+            foreach (double start in (double[])[-100, 0, 100])
+            {
+                Compare("SarExt", bars, Live.SarExt(start, 0.01, 0.03, 0.02, 0.2, 0.01, 0.03, 0.1), [start, 0.01, 0.03, 0.02, 0.2, 0.01, 0.03, 0.1]);
+            }
+
+            Compare("HtSine", bars, Live.HtSine(), []);
+            Compare("HtTrendMode", bars, Live.HtTrendMode(), []);
+            Compare("Mama", bars, Live.Mama(), [0.5, 0.05]);
             Compare("Kvo", bars, Live.Kvo(3, 10, 5), [3, 10, 5]);
 
             // Prices so far apart that the sums are not exact, then one that stands still.
@@ -103,6 +111,8 @@ public class LiveTests
         Should.Throw<ArgumentOutOfRangeException>(() => Live.Ssf(10_001));
         Should.Throw<ArgumentOutOfRangeException>(() => Live.T3(5, 1.1));
         Should.Throw<ArgumentOutOfRangeException>(() => Live.Sar(-0.1));
+        Should.Throw<ArgumentOutOfRangeException>(() => Live.SarExt(offsetOnReverse: -0.1));
+        Should.Throw<ArgumentOutOfRangeException>(() => Live.Mama(1));
     }
 
     private static void Compare(string name, LiveBar[] bars, object indicator, object[] options)
@@ -133,14 +143,14 @@ public class LiveTests
                 value.ShouldBe(forming);
             }
 
-            double[] numbers = value is ITuple tuple ? [.. Enumerable.Range(0, tuple.Length).Select(i => Convert.ToDouble(tuple[i], CultureInfo.InvariantCulture))] : [(double)value];
+            double[] numbers = value is ITuple tuple ? [.. Enumerable.Range(0, tuple.Length).Select(i => Convert.ToDouble(tuple[i], CultureInfo.InvariantCulture))] : [Convert.ToDouble(value, CultureInfo.InvariantCulture)];
             numbers.Length.ShouldBe(outputs.Length);
             for (int i = 0; i < numbers.Length; i++)
             {
                 string where = $"{name}({string.Join(", ", options)}) output {i} at bar {bar}";
                 if (bar < whole.BegIdx || whole.NBElement == 0)
                 {
-                    (double.IsNaN(numbers[i]) || (name is "Supertrend" or "Fractal" && numbers[i] == 0)).ShouldBeTrue(where);
+                    (double.IsNaN(numbers[i]) || (name is "Supertrend" or "Fractal" or "HtTrendMode" && numbers[i] == 0)).ShouldBeTrue(where);
                 }
                 else
                 {

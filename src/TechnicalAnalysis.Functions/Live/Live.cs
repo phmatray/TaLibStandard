@@ -618,7 +618,7 @@ public static class Live
     {
         ArgumentOutOfRangeException.ThrowIfNegative(acceleration);
         ArgumentOutOfRangeException.ThrowIfNegative(maximum);
-        return new LiveIndicator<SarState, LiveBar, double>(new SarState(acceleration, maximum));
+        return new LiveIndicator<SarState, LiveBar, double>(new SarState(new SarPace(acceleration, acceleration, maximum)));
     }
 
     /// <summary>Chandelier exits, for a long and for a short position. See <see cref="TAMath"/>.Ce.</summary>
@@ -902,6 +902,86 @@ public static class Live
     /// <returns>The indicator, before its first bar.</returns>
     public static LiveIndicator<LiveBar, double> Wad()
         => new LiveIndicator<WadState, LiveBar, double>(new WadState());
+
+    /// <summary>Parabolic stop and reverse with its options for each side, negative for a short position. See <see cref="TAMath"/>.SarExt.</summary>
+    /// <param name="startValue">The first stop: above 0 for a long position, below 0 for a short one, 0 to find out.</param>
+    /// <param name="offsetOnReverse">How far to move the stop when the position turns, as a part of it, 0 or more.</param>
+    /// <param name="accelerationInitLong">The first acceleration of a long position, 0 or more.</param>
+    /// <param name="accelerationLong">The step of that acceleration, 0 or more.</param>
+    /// <param name="accelerationMaxLong">The highest acceleration of a long position, 0 or more.</param>
+    /// <param name="accelerationInitShort">The first acceleration of a short position, 0 or more.</param>
+    /// <param name="accelerationShort">The step of that acceleration, 0 or more.</param>
+    /// <param name="accelerationMaxShort">The highest acceleration of a short position, 0 or more.</param>
+    /// <returns>The indicator, before its first bar.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">An option is out of its range.</exception>
+    public static LiveIndicator<LiveBar, double> SarExt(
+        double startValue = 0.0,
+        double offsetOnReverse = 0.0,
+        double accelerationInitLong = 0.02,
+        double accelerationLong = 0.02,
+        double accelerationMaxLong = 0.2,
+        double accelerationInitShort = 0.02,
+        double accelerationShort = 0.02,
+        double accelerationMaxShort = 0.2)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(offsetOnReverse);
+        ArgumentOutOfRangeException.ThrowIfNegative(accelerationInitLong);
+        ArgumentOutOfRangeException.ThrowIfNegative(accelerationLong);
+        ArgumentOutOfRangeException.ThrowIfNegative(accelerationMaxLong);
+        ArgumentOutOfRangeException.ThrowIfNegative(accelerationInitShort);
+        ArgumentOutOfRangeException.ThrowIfNegative(accelerationShort);
+        ArgumentOutOfRangeException.ThrowIfNegative(accelerationMaxShort);
+        return new LiveIndicator<SarState, LiveBar, double>(new SarState(
+            startValue,
+            offsetOnReverse,
+            new SarPace(accelerationInitLong, accelerationLong, accelerationMaxLong),
+            new SarPace(accelerationInitShort, accelerationShort, accelerationMaxShort),
+            true));
+    }
+
+    /// <summary>Average that follows the phase of the cycle, and the average that follows it. See <see cref="TAMath"/>.Mama.</summary>
+    /// <param name="fastLimit">The highest weight of the last price, from 0.01 to 0.99.</param>
+    /// <param name="slowLimit">The lowest weight of the last price, from 0.01 to 0.99.</param>
+    /// <returns>The indicator, before its first bar.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">An option is out of its range.</exception>
+    public static LiveIndicator<double, (double Mama, double Fama)> Mama(double fastLimit = 0.5, double slowLimit = 0.05)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(fastLimit, 0.01);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(fastLimit, 0.99);
+        ArgumentOutOfRangeException.ThrowIfLessThan(slowLimit, 0.01);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(slowLimit, 0.99);
+        return new LiveIndicator<MamaState, double, (double Mama, double Fama)>(new MamaState(fastLimit, slowLimit));
+    }
+
+    /// <summary>Length of the dominant cycle, in bars. See <see cref="TAMath"/>.HtDcPeriod.</summary>
+    /// <returns>The indicator, before its first bar.</returns>
+    public static LiveIndicator<double, double> HtDcPeriod()
+        => new LiveIndicator<HtDcPeriodState, double, double>(new HtDcPeriodState());
+
+    /// <summary>Phase of the dominant cycle, in degrees. See <see cref="TAMath"/>.HtDcPhase.</summary>
+    /// <returns>The indicator, before its first bar.</returns>
+    public static LiveIndicator<double, double> HtDcPhase()
+        => new LiveIndicator<HtDcPhaseState, double, double>(new HtDcPhaseState());
+
+    /// <summary>Two components of the dominant cycle. See <see cref="TAMath"/>.HtPhasor.</summary>
+    /// <returns>The indicator, before its first bar.</returns>
+    public static LiveIndicator<double, (double InPhase, double Quadrature)> HtPhasor()
+        => new LiveIndicator<HtPhasorState, double, (double InPhase, double Quadrature)>(new HtPhasorState());
+
+    /// <summary>Sine of the phase of the dominant cycle, and the same 45 degrees ahead. See <see cref="TAMath"/>.HtSine.</summary>
+    /// <returns>The indicator, before its first bar.</returns>
+    public static LiveIndicator<double, (double Sine, double LeadSine)> HtSine()
+        => new LiveIndicator<HtSineState, double, (double Sine, double LeadSine)>(new HtSineState());
+
+    /// <summary>Mean price over the dominant cycle, smoothed. See <see cref="TAMath"/>.HtTrendline.</summary>
+    /// <returns>The indicator, before its first bar.</returns>
+    public static LiveIndicator<double, double> HtTrendline()
+        => new LiveIndicator<HtTrendlineState, double, double>(new HtTrendlineState());
+
+    /// <summary>Whether the market follows a trend: 1, or 0 in a cycle. See <see cref="TAMath"/>.HtTrendMode.</summary>
+    /// <returns>The indicator, before its first bar.</returns>
+    public static LiveIndicator<double, int> HtTrendMode()
+        => new LiveIndicator<HtTrendModeState, double, int>(new HtTrendModeState());
 
     /// <summary>Follows an indicator that has no method of its own here, if it depends only on the last bars.</summary>
     /// <param name="indicator">A function of <see cref="PriceIndicators"/> with its options, such as <c>prices => prices.LinearReg(14)</c>.</param>

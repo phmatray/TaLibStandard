@@ -592,9 +592,17 @@ internal struct DirectionalMoveState(int period, bool down) : ILiveState<LiveBar
     }
 }
 
-internal struct SarState(double acceleration, double maximum) : ILiveState<LiveBar, double>
+/// <summary>The acceleration of a stop: where it starts, how it grows, and where it ends.</summary>
+internal readonly struct SarPace(double first, double step, double maximum)
 {
-    private readonly double _step = Math.Min(acceleration, maximum);
+    public double First { get; } = Math.Min(first, maximum);
+
+    public double After(double factor) => Math.Min(factor + Math.Min(step, maximum), maximum);
+}
+
+/// <summary>The stop of a position. When <paramref name="signed"/>, that of a short one is negative.</summary>
+internal struct SarState(double start, double offset, SarPace rise, SarPace fall, bool signed) : ILiveState<LiveBar, double>
+{
     private LiveBar _previous;
     private double _sar;
     private double _extreme;
@@ -602,7 +610,14 @@ internal struct SarState(double acceleration, double maximum) : ILiveState<LiveB
     private bool _long;
     private int _count;
 
+    public SarState(SarPace pace)
+        : this(0.0, 0.0, pace, pace, false)
+    {
+    }
+
     public static double Nothing => double.NaN;
+
+    private readonly SarPace Pace => _long ? rise : fall;
 
     public double Next(LiveBar input)
     {
@@ -617,10 +632,11 @@ internal struct SarState(double acceleration, double maximum) : ILiveState<LiveB
         if (_count == 1)
         {
             _count = 2;
-            double fall = before.Low - input.Low;
-            _long = !(fall > 0.0 && fall > input.High - before.High);
+            double drop = before.Low - input.Low;
+            _long = start != 0.0 ? start > 0.0 : !(drop > 0.0 && drop > input.High - before.High);
             (_extreme, _sar) = _long ? (input.High, before.Low) : (input.Low, before.High);
-            _factor = _step;
+            _sar = start != 0.0 ? Math.Abs(start) : _sar;
+            _factor = Pace.First;
 
             // The first bar is judged against itself, not against the one before.
             before = input;
@@ -631,17 +647,18 @@ internal struct SarState(double acceleration, double maximum) : ILiveState<LiveB
         {
             _long = !_long;
             stop = Outside(_extreme, before, input);
-            _factor = _step;
+            stop += _long ? -(stop * offset) : stop * offset;
+            _factor = Pace.First;
             _extreme = _long ? input.High : input.Low;
         }
         else if (_long ? input.High > _extreme : input.Low < _extreme)
         {
             _extreme = _long ? input.High : input.Low;
-            _factor = Math.Min(_factor + _step, maximum);
+            _factor = Pace.After(_factor);
         }
 
         _sar = Outside(stop + (_factor * (_extreme - stop)), before, input);
-        return stop;
+        return signed && !_long ? -stop : stop;
     }
 
     // The stop is never inside the last two bars.
