@@ -1,0 +1,357 @@
+/* _content/DaisyBlazor.Components/AppCard.razor.rz.scp.css */
+.app-card[b-c6gwz8qpfj] {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    cursor: pointer;
+    padding: 12px 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    width: 220px;
+    gap: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--color-base-300, oklch(90% 0 0));
+    background: var(--color-base-100, #fff);
+}
+
+.app-card:hover[b-c6gwz8qpfj] {
+    transform: scale(1.03);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app-card:active[b-c6gwz8qpfj] {
+    transform: scale(0.97);
+}
+
+[b-c6gwz8qpfj] .app-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.2s ease;
+}
+
+[b-c6gwz8qpfj] .app-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.3;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+[b-c6gwz8qpfj] .app-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+}
+/* _content/DaisyBlazor.Components/Components/DatePicker.razor.rz.scp.css */
+/* The native date input is invisible and stretched over the calendar glyph: clicking the glyph
+   opens the browser's picker, while the visible text keeps the app's date format. */
+.dz-date__pick[b-ydh6c1umrs] {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    cursor: pointer;
+}
+
+.dz-date__pick input[type="date"][b-ydh6c1umrs] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.dz-date__pick input[type="date"][b-ydh6c1umrs]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+/* _content/DaisyBlazor.Components/FeatureHero.razor.rz.scp.css */
+.feature-hero[b-szjj1tq3pn] {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 2.25rem 2.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--hero-start, var(--color-primary)) 0%, var(--hero-end, var(--color-secondary)) 100%);
+    box-shadow:
+        0 18px 40px -18px color-mix(in srgb, var(--hero-end, var(--color-secondary)) 70%, transparent),
+        0 2px 8px rgba(15, 23, 42, 0.12);
+    animation: hero-rise-b-szjj1tq3pn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.feature-hero--dense[b-szjj1tq3pn] {
+    padding: 1.5rem 1.75rem;
+    border-radius: 20px;
+}
+
+/* Left scrim guarantees white text/icon contrast even on light gradients
+   (amber, cyan), plus a soft top-right key light and bottom-left shade for depth */
+.feature-hero__glow[b-szjj1tq3pn] {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.14) 40%, rgba(0, 0, 0, 0) 72%),
+        radial-gradient(circle at 88% -10%, rgba(255, 255, 255, 0.28), transparent 46%),
+        radial-gradient(circle at 0% 120%, rgba(0, 0, 0, 0.20), transparent 50%);
+}
+
+/* Faint engineering grid, fading out toward the bottom-left */
+.feature-hero__grid[b-szjj1tq3pn] {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(circle at 80% 0%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle at 80% 0%, #000 0%, transparent 70%);
+}
+
+/* Oversized translucent feature icon as a watermark */
+[b-szjj1tq3pn] .feature-hero__watermark {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: -1.5rem;
+    font-size: 13rem !important;
+    line-height: 1;
+    transform: translateY(-50%) rotate(-12deg);
+    color: rgba(255, 255, 255, 0.10);
+    pointer-events: none;
+}
+
+.feature-hero__row[b-szjj1tq3pn] {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.feature-hero__lead[b-szjj1tq3pn] {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.feature-hero__badge[b-szjj1tq3pn] {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 20px;
+    /* Dark translucent fill keeps the white icon legible on light gradients,
+       while the bright ring keeps the tile defined on dark gradients. */
+    background: rgba(0, 0, 0, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.20), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    animation: hero-pop-b-szjj1tq3pn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+[b-szjj1tq3pn] .feature-hero__badge .material-symbols-outlined {
+    font-size: 2.25rem;
+    line-height: 1;
+    color: #fff;
+}
+
+.feature-hero__copy[b-szjj1tq3pn] {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    animation: hero-fade-b-szjj1tq3pn 0.5s ease 0.14s both;
+}
+
+.feature-hero__eyebrow[b-szjj1tq3pn] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(15, 23, 42, 0.35);
+}
+
+.feature-hero__eyebrow[b-szjj1tq3pn]::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.feature-hero__title[b-szjj1tq3pn] {
+    margin: 0;
+    font-family: var(--font-heading, "Plus Jakarta Sans", sans-serif);
+    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 14px rgba(15, 23, 42, 0.35);
+}
+
+.feature-hero__subtitle[b-szjj1tq3pn] {
+    margin: 0.35rem 0 0;
+    max-width: 60ch;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 8px rgba(15, 23, 42, 0.3);
+}
+
+.feature-hero__actions[b-szjj1tq3pn] {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    animation: hero-fade-b-szjj1tq3pn 0.5s ease 0.2s both;
+}
+
+/* Make passed-in buttons legible on the gradient without each page restyling */
+[b-szjj1tq3pn] .feature-hero__actions .btn {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+[b-szjj1tq3pn] .feature-hero__actions .btn:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.feature-hero__stats[b-szjj1tq3pn] {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    animation: hero-fade-b-szjj1tq3pn 0.5s ease 0.26s both;
+}
+
+@keyframes hero-rise-b-szjj1tq3pn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-pop-b-szjj1tq3pn {
+    from {
+        opacity: 0;
+        transform: scale(0.82);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes hero-fade-b-szjj1tq3pn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .feature-hero[b-szjj1tq3pn] {
+        padding: 1.75rem 1.5rem;
+    }
+
+    .feature-hero__badge[b-szjj1tq3pn] {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 16px;
+    }
+
+    [b-szjj1tq3pn] .feature-hero__badge .material-symbols-outlined {
+        font-size: 1.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-hero[b-szjj1tq3pn],
+    .feature-hero__badge[b-szjj1tq3pn],
+    .feature-hero__copy[b-szjj1tq3pn],
+    .feature-hero__actions[b-szjj1tq3pn],
+    .feature-hero__stats[b-szjj1tq3pn] {
+        animation: none;
+    }
+}
+/* _content/DaisyBlazor.Components/FeatureHomePage.razor.rz.scp.css */
+[b-mrsldtjf0f] .equal-height-cards .card {
+    display: flex;
+    flex-direction: column;
+}
+
+[b-mrsldtjf0f] .equal-height-cards .card-body {
+    flex-grow: 1;
+}
+/* _content/DaisyBlazor.Components/FeatureNavCard.razor.rz.scp.css */
+/* FeatureNavCard visual styling lives in the package's global preset
+   (styles/preset.css, the ".nav-card*" block). Blazor scoped CSS cannot reliably
+   target the Card / CardContent / Typography root elements here because they are
+   rendered by child components and carry no scope attribute, so the gradient accent,
+   eyebrow/title and circular "go" affordance are styled globally instead. */
+/* _content/DaisyBlazor.Components/Snackbar/SnackbarProvider.razor.rz.scp.css */
+/* Time-left bar of a toast with ShowProgress; the provider pauses it with the countdown. */
+.snackbar-progress[b-542r2n3dyo] {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 0.25rem;
+    background: currentColor;
+    opacity: 0.35;
+    transform-origin: left;
+    animation-name: snackbar-countdown-b-542r2n3dyo;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+[dir=rtl] .snackbar-progress[b-542r2n3dyo] {
+    transform-origin: right;
+}
+
+@keyframes snackbar-countdown-b-542r2n3dyo {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
