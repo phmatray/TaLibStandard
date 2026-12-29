@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.6.1](https://github.com/phmatray/TaLibStandard/compare/v3.6.0...v3.6.1) (2026-12-29)
+
+
+### Fixed
+
+* keep Live independent of the Metastock compatibility setting ([#150](https://github.com/phmatray/TaLibStandard/issues/150)) ([9ae992b](https://github.com/phmatray/TaLibStandard/commit/9ae992b6d8109c1212a51921f87957ea4262594e))
+
+
+### Performance
+
+* speed up Variance, Correl, Max, Min, PlusDM, MinusDM, UltOsc and Trix ([#152](https://github.com/phmatray/TaLibStandard/issues/152)) ([aa6ac69](https://github.com/phmatray/TaLibStandard/commit/aa6ac69b6fef0d3817d9c7f675f1bd7d57f27e1d))
+
 ## [3.6.0](https://github.com/phmatray/TaLibStandard/compare/v3.5.0...v3.6.0) (2026-12-28)
 
 
