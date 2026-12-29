@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using TechnicalAnalysis.Proved;
+
 namespace TechnicalAnalysis.Functions;
 
 public static partial class TAFunc
@@ -50,7 +52,6 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        int i;
         RetCode validation = ValidationHelper.ValidateAll(
             ValidationHelper.ValidateIndexRange(startIdx, endIdx),
             ValidationHelper.ValidateArrays(inHigh, inLow, outReal),
@@ -73,73 +74,22 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int today = startIdx;
-        int trailingIdx = startIdx - optInTimePeriod;
-        int lowestIdx = -1;
-        int highestIdx = -1;
-        double lowest = 0.0;
-        double highest = 0.0;
-        double factor = 100.0 / optInTimePeriod;
-        
-        while (today <= endIdx)
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] output = outReal;
+        int period = optInTimePeriod;
+        double factor = 100.0 / period;
+        int highest = -1;
+        int lowest = -1;
+        for (int today = startIdx; today <= endIdx; today++)
         {
-            double tmp = inLow[today];
-            
-            // Update lowest value and index
-            if (lowestIdx < trailingIdx)
-            {
-                lowestIdx = trailingIdx;
-                lowest = inLow[lowestIdx];
-                for (i = lowestIdx + 1; i <= today; i++)
-                {
-                    tmp = inLow[i];
-                    if (tmp <= lowest)
-                    {
-                        lowestIdx = i;
-                        lowest = tmp;
-                    }
-                }
-            }
-            else if (tmp <= lowest)
-            {
-                lowestIdx = today;
-                lowest = tmp;
-            }
-
-            // Update highest value and index
-            tmp = inHigh[today];
-            if (highestIdx < trailingIdx)
-            {
-                highestIdx = trailingIdx;
-                highest = inHigh[highestIdx];
-                for (i = highestIdx + 1; i <= today; i++)
-                {
-                    tmp = inHigh[i];
-                    if (tmp >= highest)
-                    {
-                        highestIdx = i;
-                        highest = tmp;
-                    }
-                }
-            }
-            else if (tmp >= highest)
-            {
-                highestIdx = today;
-                highest = tmp;
-            }
-
-            // Calculate Aroon Oscillator
-            double aroon = factor * (highestIdx - lowestIdx);
-            outReal[outIdx] = aroon;
-            
-            outIdx++;
-            trailingIdx++;
-            today++;
+            highest = Extreme.Highest(high, today - period, today, highest);
+            lowest = Extreme.Lowest(low, today - period, today, lowest);
+            output[today - startIdx] = factor * (highest - lowest);
         }
-        
+
         outBegIdx = startIdx;
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

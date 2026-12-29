@@ -84,77 +84,11 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int trailingIdx = startIdx - lookbackTotal;
-        int today = trailingIdx + lookbackK;
-        int highestIdx = -1;
-        int lowestIdx = highestIdx;
-        double lowest = 0.0;
-        double highest = lowest;
-        double[] tempBuffer = outSlowK == inHigh || outSlowK == inLow || outSlowK == inClose
-            ? outSlowK
-            : outSlowD == inHigh || outSlowD == inLow || outSlowD == inClose
-                ? outSlowD
-                : new double[endIdx - today + 1];
-
-        while (today <= endIdx)
-        {
-            double tmp = inLow[today];
-            if (lowestIdx < trailingIdx)
-            {
-                lowestIdx = trailingIdx;
-                lowest = inLow[lowestIdx];
-                int i = lowestIdx;
-                while (i <= today)
-                {
-                    tmp = inLow[i];
-                    if (tmp < lowest)
-                    {
-                        lowestIdx = i;
-                        lowest = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (tmp <= lowest)
-            {
-                lowestIdx = today;
-                lowest = tmp;
-            }
-
-            tmp = inHigh[today];
-            if (highestIdx < trailingIdx)
-            {
-                highestIdx = trailingIdx;
-                highest = inHigh[highestIdx];
-                int i = highestIdx;
-                while (i <= today)
-                {
-                    tmp = inHigh[i];
-                    if (tmp > highest)
-                    {
-                        highestIdx = i;
-                        highest = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (tmp >= highest)
-            {
-                highestIdx = today;
-                highest = tmp;
-            }
-
-            tempBuffer[outIdx] = PercentOfRange(inClose[today] - lowest, lowest, highest);
-            outIdx++;
-
-            trailingIdx++;
-            today++;
-        }
-
+        // A buffer of its own: an output may be an input.
+        double[] tempBuffer = RawStochastic(inHigh, inLow, inClose, startIdx - lookbackTotal + lookbackK, endIdx, optInFastKPeriod);
         RetCode retCode = MovingAverage(
             0,
-            outIdx - 1,
+            tempBuffer.Length - 1,
             tempBuffer,
             optInSlowKPeriod,
             optInSlowKMAType,

@@ -65,7 +65,6 @@ public static partial class TAFunc
         ref double[] outFastK,
         ref double[] outFastD)
     {
-        double[] tempBuffer;
         RetCode validation = ValidationHelper.ValidateAll(
             ValidationHelper.ValidateIndexRange(startIdx, endIdx),
             ValidationHelper.ValidateArrays(inHigh, inLow, inClose, outFastK, outFastD),
@@ -92,77 +91,11 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        int trailingIdx = startIdx - lookbackTotal;
-        int today = trailingIdx + lookbackK;
-        int highestIdx = -1;
-        int lowestIdx = highestIdx;
-        double lowest = 0.0;
-        double highest = lowest;
-        tempBuffer = outFastK == inHigh || outFastK == inLow || outFastK == inClose
-            ? outFastK
-            : outFastD == inHigh || outFastD == inLow || outFastD == inClose
-                ? outFastD
-                : new double[endIdx - today + 1];
-
-        while (today <= endIdx)
-        {
-            double tmp = inLow[today];
-            if (lowestIdx < trailingIdx)
-            {
-                lowestIdx = trailingIdx;
-                lowest = inLow[lowestIdx];
-                int i = lowestIdx;
-                while (i <= today)
-                {
-                    tmp = inLow[i];
-                    if (tmp < lowest)
-                    {
-                        lowestIdx = i;
-                        lowest = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (tmp <= lowest)
-            {
-                lowestIdx = today;
-                lowest = tmp;
-            }
-
-            tmp = inHigh[today];
-            if (highestIdx < trailingIdx)
-            {
-                highestIdx = trailingIdx;
-                highest = inHigh[highestIdx];
-                int i = highestIdx;
-                while (i <= today)
-                {
-                    tmp = inHigh[i];
-                    if (tmp > highest)
-                    {
-                        highestIdx = i;
-                        highest = tmp;
-                    }
-                    i++;
-                }
-            }
-            else if (tmp >= highest)
-            {
-                highestIdx = today;
-                highest = tmp;
-            }
-
-            tempBuffer[outIdx] = PercentOfRange(inClose[today] - lowest, lowest, highest);
-            outIdx++;
-
-            trailingIdx++;
-            today++;
-        }
-
+        // A buffer of its own: an output may be an input.
+        double[] tempBuffer = RawStochastic(inHigh, inLow, inClose, startIdx - lookbackTotal + lookbackK, endIdx, optInFastKPeriod);
         RetCode retCode = MovingAverage(
             0,
-            outIdx - 1,
+            tempBuffer.Length - 1,
             tempBuffer,
             optInFastDPeriod,
             optInFastDMAType,
@@ -200,5 +133,20 @@ public static partial class TAFunc
 
         int retValue = optInFastKPeriod - 1;
         return retValue + MovingAverageLookback(optInFastDPeriod, optInFastDMAType);
+    }
+
+    /// <summary>Where each close stands in the range of the last bars, in percent, before any smoothing.</summary>
+    private static double[] RawStochastic(double[] high, double[] low, double[] close, int startIdx, int endIdx, int period)
+    {
+        double[] output = new double[endIdx - startIdx + 1];
+        double[] lowest = new double[output.Length];
+        WindowExtremes.Highest(high, startIdx, endIdx, period, output);
+        WindowExtremes.Lowest(low, startIdx, endIdx, period, lowest);
+        for (int i = 0; i < output.Length; i++)
+        {
+            output[i] = PercentOfRange(close[startIdx + i] - lowest[i], lowest[i], output[i]);
+        }
+
+        return output;
     }
 }

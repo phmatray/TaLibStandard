@@ -57,34 +57,25 @@ public static partial class TAFunc
             return validation;
         }
 
-        int nbBar = endIdx - startIdx + 1;
-        outNBElement = nbBar;
-        outBegIdx = startIdx;
-        int currentBar = startIdx;
-        int outIdx = 0;
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] close = inClose;
+        double[] volume = inVolume;
+        double[] output = outReal;
         double ad = 0.0;
-        while (true)
+        for (int i = startIdx; i <= endIdx; i++)
         {
-            if (nbBar == 0)
+            double range = high[i] - low[i];
+            if (range > 0.0)
             {
-                break;
+                ad += (close[i] - low[i] - (high[i] - close[i])) / range * volume[i];
             }
 
-            double high = inHigh[currentBar];
-            double low = inLow[currentBar];
-            double tmp = high - low;
-            double close = inClose[currentBar];
-            if (tmp > 0.0)
-            {
-                ad += (close - low - (high - close)) / tmp * inVolume[currentBar];
-            }
-
-            outReal[outIdx] = ad;
-            outIdx++;
-            currentBar++;
-            nbBar--;
+            output[i - startIdx] = ad;
         }
 
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 
