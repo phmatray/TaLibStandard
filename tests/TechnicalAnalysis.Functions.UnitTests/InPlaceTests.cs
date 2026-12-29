@@ -34,6 +34,15 @@ public class InPlaceTests
             ["PlusDM"] = (high, low, _, ref output) => TAFunc.PlusDM(0, Last, high, low, Period, ref begin, ref count, ref output),
             ["MinusDM"] = (high, low, _, ref output) => TAFunc.MinusDM(0, Last, high, low, 1, ref begin, ref count, ref output),
             ["Trix"] = (_, _, close, ref output) => TAFunc.Trix(0, Last, close, Period, ref begin, ref count, ref output),
+            ["Stoch, slow K"] = (high, low, close, ref output) => TAFunc.Stoch(0, Last, high, low, close, 5, 3, MAType.Sma, 3, MAType.Sma, ref begin, ref count, ref output, ref other),
+            ["Stoch, slow D"] = (high, low, close, ref output) => TAFunc.Stoch(0, Last, high, low, close, 5, 3, MAType.Sma, 3, MAType.Sma, ref begin, ref count, ref other, ref output),
+            ["StochF, fast K"] = (high, low, close, ref output) => TAFunc.StochF(0, Last, high, low, close, 5, 3, MAType.Sma, ref begin, ref count, ref output, ref other),
+            ["StochF, fast D"] = (high, low, close, ref output) => TAFunc.StochF(0, Last, high, low, close, 5, 3, MAType.Sma, ref begin, ref count, ref other, ref output),
+            ["AroonOsc"] = (high, low, close, ref output) => TAFunc.AroonOsc(0, Last, high, low, Period, ref begin, ref count, ref output),
+            ["Aroon, down"] = (high, low, close, ref output) => TAFunc.Aroon(0, Last, high, low, Period, ref begin, ref count, ref output, ref other),
+            ["Aroon, up"] = (high, low, close, ref output) => TAFunc.Aroon(0, Last, high, low, Period, ref begin, ref count, ref other, ref output),
+            ["Cci"] = (high, low, close, ref output) => TAFunc.Cci(0, Last, high, low, close, Period, ref begin, ref count, ref output),
+            ["Bop"] = (high, low, close, ref output) => TAFunc.Bop(0, Last, low, high, low, close, ref begin, ref count, ref output),
             ["UltOsc"] = (high, low, close, ref output) => TAFunc.UltOsc(0, Last, high, low, close, 3, 5, Period, ref begin, ref count, ref output),
         };
 
@@ -42,11 +51,13 @@ public class InPlaceTests
             double[] expected = new double[Last + 1];
             double[][] prices = Prices();
             calculate(prices[0], prices[1], prices[2], ref expected).ShouldBe(RetCode.Success);
+            double[] expectedOther = [.. other];
             for (int input = 0; input < 3; input++)
             {
                 prices = Prices();
                 calculate(prices[0], prices[1], prices[2], ref prices[input]).ShouldBe(RetCode.Success);
                 prices[input][..count].ShouldBe(expected[..count], $"{name}, output in input {input}");
+                other[..count].ShouldBe(expectedOther[..count], $"{name}, other output, with input {input}");
             }
         }
     }

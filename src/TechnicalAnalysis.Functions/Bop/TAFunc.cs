@@ -60,18 +60,23 @@ public static partial class TAFunc
             return validation;
         }
 
+        double[] open = inOpen;
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] close = inClose;
+        double[] output = outReal;
         int outIdx = 0;
         for (int i = startIdx; i <= endIdx; i++)
         {
-            double tempReal = inHigh[i] - inLow[i];
+            double tempReal = high[i] - low[i];
             if (tempReal < ZeroEpsilon)
             {
-                outReal[outIdx] = 0.0;
+                output[outIdx] = 0.0;
                 outIdx++;
             }
             else
             {
-                outReal[outIdx] = (inClose[i] - inOpen[i]) / tempReal;
+                output[outIdx] = (close[i] - open[i]) / tempReal;
                 outIdx++;
             }
         }

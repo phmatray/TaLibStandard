@@ -73,13 +73,18 @@ public static partial class TAFunc
             return Success;
         }
 
-        double[] circBuffer = new double[optInTimePeriod];
+        double[] high = inHigh;
+        double[] low = inLow;
+        double[] close = inClose;
+        double[] output = outReal;
+        int period = optInTimePeriod;
+        double[] circBuffer = new double[period];
 
-        int maxIdxCircBuffer = optInTimePeriod - 1;
+        int maxIdxCircBuffer = period - 1;
         int i = startIdx - lookbackTotal;
         while (i < startIdx)
         {
-            circBuffer[circBufferIdx] = (inHigh[i] + inLow[i] + inClose[i]) / 3.0;
+            circBuffer[circBufferIdx] = (high[i] + low[i] + close[i]) / 3.0;
             i++;
             circBufferIdx++;
             if (circBufferIdx > maxIdxCircBuffer)
@@ -91,19 +96,19 @@ public static partial class TAFunc
         int outIdx = 0;
         do
         {
-            double lastValue = (inHigh[i] + inLow[i] + inClose[i]) / 3.0;
+            double lastValue = (high[i] + low[i] + close[i]) / 3.0;
             circBuffer[circBufferIdx] = lastValue;
             double theAverage = 0.0;
             int j = 0;
-            while (j < optInTimePeriod)
+            while (j < period)
             {
                 theAverage += circBuffer[j];
                 j++;
             }
 
-            theAverage /= optInTimePeriod;
+            theAverage /= period;
             double tempReal2 = 0.0;
-            for (j = 0; j < optInTimePeriod; j++)
+            for (j = 0; j < period; j++)
             {
                 tempReal2 += Math.Abs(circBuffer[j] - theAverage);
             }
@@ -111,12 +116,12 @@ public static partial class TAFunc
             double tempReal = lastValue - theAverage;
             if (!IsZero(tempReal) && !IsZero(tempReal2))
             {
-                outReal[outIdx] = tempReal / (0.015 * (tempReal2 / optInTimePeriod));
+                output[outIdx] = tempReal / (0.015 * (tempReal2 / period));
                 outIdx++;
             }
             else
             {
-                outReal[outIdx] = 0.0;
+                output[outIdx] = 0.0;
                 outIdx++;
             }
 
