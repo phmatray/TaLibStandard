@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.6.2](https://github.com/phmatray/TaLibStandard/compare/v3.6.1...v3.6.2) (2026-12-29)
+
+
+### Fixed
+
+* keep SlowK right in Stoch when the output is an input, and share the window scans ([#154](https://github.com/phmatray/TaLibStandard/issues/154)) ([df08c6f](https://github.com/phmatray/TaLibStandard/commit/df08c6f89fca5d3f990ce7a22f5032b532400982))
+
 ## [3.6.1](https://github.com/phmatray/TaLibStandard/compare/v3.6.0...v3.6.1) (2026-12-29)
 
 
