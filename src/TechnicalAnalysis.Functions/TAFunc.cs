@@ -378,40 +378,4 @@ public static partial class TAFunc
         outBegIdx = startIdx;
         return Success;
     }
-        
-    /// <summary>
-    /// Internal implementation of Variance calculation.
-    /// </summary>
-    /// <param name="startIdx">The starting index for the calculation.</param>
-    /// <param name="endIdx">The ending index for the calculation.</param>
-    /// <param name="inReal0">Input array of values.</param>
-    /// <param name="optInTimePeriod0">Number of periods for the variance calculation.</param>
-    /// <param name="outBegIdx">The index of the first valid output value.</param>
-    /// <param name="outNbElement">The number of valid output elements.</param>
-    /// <param name="outReal0">Output array for the variance values.</param>
-    /// <returns>A RetCode indicating the success or failure of the calculation.</returns>
-    /// <remarks>
-    /// Calculates variance using the formula: Var = E[X²] - E[X]², on values measured from the window's
-    /// mean: see <see cref="RollingMoments"/>.
-    /// </remarks>
-    private static RetCode TA_INT_VAR(int startIdx, int endIdx, double[] inReal0, int optInTimePeriod0, ref int outBegIdx, ref int outNbElement, double[] outReal0)
-    {
-        startIdx = Math.Max(startIdx, optInTimePeriod0 - 1);
-        if (startIdx > endIdx)
-        {
-            outBegIdx = 0;
-            outNbElement = 0;
-            return Success;
-        }
-
-        RollingVariance window = new(inReal0, optInTimePeriod0);
-        for (int today = startIdx; today <= endIdx; today++)
-        {
-            outReal0[today - startIdx] = window.MoveTo(today);
-        }
-
-        outNbElement = endIdx - startIdx + 1;
-        outBegIdx = startIdx;
-        return Success;
-    }
 }

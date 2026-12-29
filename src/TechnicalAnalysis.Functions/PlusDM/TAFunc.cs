@@ -49,12 +49,6 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        double tempReal;
-        int today;
-        double diffP;
-        double prevLow;
-        double prevHigh;
-        double diffM;
         RetCode validation = ValidationHelper.ValidateAll(
             ValidationHelper.ValidateIndexRange(startIdx, endIdx),
             ValidationHelper.ValidateArrays(inHigh, inLow, outReal),
@@ -79,113 +73,10 @@ public static partial class TAFunc
             return Success;
         }
 
-        int outIdx = 0;
-        if (optInTimePeriod <= 1)
-        {
-            outBegIdx = startIdx;
-            today = startIdx - 1;
-            prevHigh = inHigh[today];
-            prevLow = inLow[today];
-            while (today < endIdx)
-            {
-                today++;
-                tempReal = inHigh[today];
-                diffP = tempReal - prevHigh;
-                prevHigh = tempReal;
-                tempReal = inLow[today];
-                diffM = prevLow - tempReal;
-                prevLow = tempReal;
-                if (diffP > 0.0 && diffP > diffM)
-                {
-                    outReal[outIdx] = diffP;
-                    outIdx++;
-                }
-                else
-                {
-                    outReal[outIdx] = 0.0;
-                    outIdx++;
-                }
-            }
-
-            outNBElement = outIdx;
-            return Success;
-        }
+        DirectionalMovement.Smooth(inHigh, inLow, startIdx, endIdx, startIdx - lookbackTotal + 1, optInTimePeriod, outReal, plus: true);
 
         outBegIdx = startIdx;
-        double prevPlusDM = 0.0;
-        today = startIdx - lookbackTotal;
-        prevHigh = inHigh[today];
-        prevLow = inLow[today];
-        int i = optInTimePeriod - 1;
-        
-        while (i > 0)
-        {
-            i--;
-            today++;
-            tempReal = inHigh[today];
-            diffP = tempReal - prevHigh;
-            prevHigh = tempReal;
-            tempReal = inLow[today];
-            diffM = prevLow - tempReal;
-            prevLow = tempReal;
-            if (diffP > 0.0 && diffP > diffM)
-            {
-                prevPlusDM += diffP;
-            }
-        }
-
-        i = (int)TACore.Globals.UnstablePeriod[FuncUnstId.PlusDM];
-        
-        while (i != 0)
-        {
-            i--;
-            today++;
-            tempReal = inHigh[today];
-            diffP = tempReal - prevHigh;
-            prevHigh = tempReal;
-            tempReal = inLow[today];
-            diffM = prevLow - tempReal;
-            prevLow = tempReal;
-            if (diffP > 0.0 && diffP > diffM)
-            {
-                prevPlusDM = prevPlusDM - (prevPlusDM / optInTimePeriod) + diffP;
-            }
-            else
-            {
-                prevPlusDM -= prevPlusDM / optInTimePeriod;
-            }
-        }
-
-        outReal[0] = prevPlusDM;
-        outIdx = 1;
-        while (true)
-        {
-            if (today >= endIdx)
-            {
-                break;
-            }
-
-            today++;
-            tempReal = inHigh[today];
-            diffP = tempReal - prevHigh;
-            prevHigh = tempReal;
-            tempReal = inLow[today];
-            diffM = prevLow - tempReal;
-            prevLow = tempReal;
-            if (diffP > 0.0 && diffP > diffM)
-            {
-                prevPlusDM = prevPlusDM - (prevPlusDM / optInTimePeriod) + diffP;
-            }
-            else
-            {
-                prevPlusDM -= prevPlusDM / optInTimePeriod;
-            }
-
-            outReal[outIdx] = prevPlusDM;
-            outIdx++;
-        }
-
-        outNBElement = outIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

@@ -55,8 +55,6 @@ public static partial class TAFunc
         ref int outNBElement,
         ref double[] outReal)
     {
-        int nbElement = 0;
-        int begIdx = 0;
         RetCode validationResult = ValidationHelper.ValidateSingleInputIndicator(
             startIdx, endIdx, inReal, outReal, optInTimePeriod, 1);
         if (validationResult != Success)
@@ -79,72 +77,22 @@ public static partial class TAFunc
             return Success;
         }
 
-        outBegIdx = startIdx;
-        int nbElementToOutput = endIdx - startIdx + 1 + totalLookback;
-        double[] tempBuffer = new double[nbElementToOutput];
-
+        double[] input = inReal;
+        double[] output = outReal;
         double k = 2.0 / (optInTimePeriod + 1);
-        RetCode retCode = TA_INT_EMA(
-            startIdx - totalLookback + emaLookback,
-            endIdx,
-            inReal,
-            optInTimePeriod,
-            k,
-            ref begIdx,
-            ref nbElement,
-            tempBuffer);
-        if (retCode != Success || nbElement == 0)
+        double beta = 1.0 - k;
+        (double once, double twice, double thrice) = TripleEmaAt(input, startIdx - 1, optInTimePeriod, emaLookback);
+        for (int today = startIdx; today <= endIdx; today++)
         {
-            outNBElement = 0;
-            outBegIdx = 0;
-            return retCode;
+            double previous = thrice;
+            once = Math.FusedMultiplyAdd(beta, once, k * input[today]);
+            twice = Math.FusedMultiplyAdd(beta, twice, k * once);
+            thrice = Math.FusedMultiplyAdd(beta, thrice, k * twice);
+            output[today - startIdx] = previous != 0.0 ? ((thrice / previous) - 1.0) * 100.0 : 0.0;
         }
 
-        nbElementToOutput--;
-        nbElementToOutput -= emaLookback;
-        retCode = TA_INT_EMA(
-            0,
-            nbElementToOutput,
-            tempBuffer,
-            optInTimePeriod,
-            k,
-            ref begIdx,
-            ref nbElement,
-            tempBuffer);
-        if (retCode != Success || nbElement == 0)
-        {
-            outNBElement = 0;
-            outBegIdx = 0;
-            return retCode;
-        }
-
-        nbElementToOutput -= emaLookback;
-        retCode = TA_INT_EMA(
-            0,
-            nbElementToOutput,
-            tempBuffer,
-            optInTimePeriod,
-            k,
-            ref begIdx,
-            ref nbElement,
-            tempBuffer);
-        if (retCode != Success || nbElement == 0)
-        {
-            outNBElement = 0;
-            outBegIdx = 0;
-            return retCode;
-        }
-
-        nbElementToOutput -= emaLookback;
-        retCode = Roc(0, nbElementToOutput, tempBuffer, 1, ref begIdx, ref outNBElement, ref outReal);
-            
-        if (retCode != Success || outNBElement == 0)
-        {
-            outNBElement = 0;
-            outBegIdx = 0;
-            return retCode;
-        }
-
+        outBegIdx = startIdx;
+        outNBElement = endIdx - startIdx + 1;
         return Success;
     }
 

@@ -44,7 +44,7 @@ internal static class WindowExtreme
                 decreases i + 1
             {
                 double value = values[block + i];
-                double longer = Math.Max(value, extreme);
+                double longer = Larger(value, extreme);
                 assert IsHighest(values, block + i, block + i, value);
                 JoinHighest(values, block + i, block + i, end, value, extreme, longer);
                 extreme = longer;
@@ -56,7 +56,7 @@ internal static class WindowExtreme
             if (count > 1)
             {
                 extreme = values[end + 1];
-                double second = Math.Max(extreme, fromBar[1]);
+                double second = Larger(extreme, fromBar[1]);
                 assert IsHighest(values, block + 1, end, fromBar[1]);
                 assert values[end + 1] == extreme;
                 assert IsHighest(values, end + 1, end + 1, extreme);
@@ -69,11 +69,11 @@ internal static class WindowExtreme
                     modifies output
                 {
                     double value = values[end + i];
-                    double longer = Math.Max(value, extreme);
+                    double longer = Larger(value, extreme);
                     assert IsHighest(values, end + i, end + i, value);
                     JoinHighest(values, end + 1, end + i - 1, end + i, extreme, value, longer);
                     extreme = longer;
-                    double both = Math.Max(extreme, fromBar[i]);
+                    double both = Larger(extreme, fromBar[i]);
                     JoinHighest(values, block + i, end, end + i, fromBar[i], extreme, both);
                     output[done + i] = both;
                 }
@@ -127,7 +127,7 @@ internal static class WindowExtreme
                 decreases i + 1
             {
                 double value = values[block + i];
-                double longer = Math.Min(value, extreme);
+                double longer = Smaller(value, extreme);
                 assert IsLowest(values, block + i, block + i, value);
                 JoinLowest(values, block + i, block + i, end, value, extreme, longer);
                 extreme = longer;
@@ -139,7 +139,7 @@ internal static class WindowExtreme
             if (count > 1)
             {
                 extreme = values[end + 1];
-                double second = Math.Min(extreme, fromBar[1]);
+                double second = Smaller(extreme, fromBar[1]);
                 assert IsLowest(values, block + 1, end, fromBar[1]);
                 assert values[end + 1] == extreme;
                 assert IsLowest(values, end + 1, end + 1, extreme);
@@ -152,11 +152,11 @@ internal static class WindowExtreme
                     modifies output
                 {
                     double value = values[end + i];
-                    double longer = Math.Min(value, extreme);
+                    double longer = Smaller(value, extreme);
                     assert IsLowest(values, end + i, end + i, value);
                     JoinLowest(values, end + 1, end + i - 1, end + i, extreme, value, longer);
                     extreme = longer;
-                    double both = Math.Min(extreme, fromBar[i]);
+                    double both = Smaller(extreme, fromBar[i]);
                     JoinLowest(values, block + i, end, end + i, fromBar[i], extreme, both);
                     output[done + i] = both;
                 }
@@ -179,6 +179,20 @@ internal static class WindowExtreme
         ensures IsLowest(values, first, last, both)
     {
     }
+
+    // Not proved but trusted: each is one instruction of the processor. Math.Max and Math.Min cost several on x64, for NaN
+    // and for the sign of zero, which do not matter here.
+    [NotVerified]
+    private static double Larger(double left, double right)
+        requires !double.IsNaN(left) && !double.IsNaN(right)
+        ensures left <= result && right <= result && (result == left || result == right)
+        => double.MaxNative(left, right);
+
+    [NotVerified]
+    private static double Smaller(double left, double right)
+        requires !double.IsNaN(left) && !double.IsNaN(right)
+        ensures left >= result && right >= result && (result == left || result == right)
+        => double.MinNative(left, right);
 
     /// <summary>True when no value of first..last is NaN, as the two methods above require.</summary>
     public static bool HasNoNaN(double[] values, int first, int last)

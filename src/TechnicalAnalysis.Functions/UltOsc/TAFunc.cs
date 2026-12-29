@@ -94,17 +94,25 @@ public static partial class TAFunc
         int middlePeriod = periods[1];
         int longPeriod = periods[2];
 
-        double[] high = inHigh;
-        double[] low = inLow;
-        double[] close = inClose;
-        double[] output = outReal;
-        (double shortPressure, double shortRange) = PressureBefore(high, low, close, startIdx, shortPeriod);
-        (double middlePressure, double middleRange) = PressureBefore(high, low, close, startIdx, middlePeriod);
-        (double longPressure, double longRange) = PressureBefore(high, low, close, startIdx, longPeriod);
-        for (int today = startIdx; today <= endIdx; today++)
+        // Kept for the bars that leave the three windows. The output may be one of the inputs.
+        int first = startIdx - longPeriod + 1;
+        double[] pressures = new double[endIdx - first + 1];
+        double[] ranges = new double[pressures.Length];
+        for (int i = 0; i < pressures.Length; i++)
         {
-            double pressure = PressureAt(low, close, today);
-            double range = TrueRangeAt(high, low, close, today);
+            // How far the close rose above the true low.
+            pressures[i] = inClose[first + i] + TaLibCore.MaxGt(-inLow[first + i], -inClose[first + i - 1]);
+            ranges[i] = TrueRangeAt(inHigh, inLow, inClose, first + i);
+        }
+
+        (double shortPressure, double shortRange) = SumsBefore(pressures, ranges, longPeriod - 1, shortPeriod);
+        (double middlePressure, double middleRange) = SumsBefore(pressures, ranges, longPeriod - 1, middlePeriod);
+        (double longPressure, double longRange) = SumsBefore(pressures, ranges, longPeriod - 1, longPeriod);
+        double[] output = outReal;
+        for (int i = longPeriod - 1; i < pressures.Length; i++)
+        {
+            double pressure = pressures[i];
+            double range = ranges[i];
             shortPressure += pressure;
             shortRange += range;
             middlePressure += pressure;
@@ -112,18 +120,14 @@ public static partial class TAFunc
             longPressure += pressure;
             longRange += range;
             double value = (4.0 * SafeDiv(shortPressure, shortRange)) + (2.0 * SafeDiv(middlePressure, middleRange)) + SafeDiv(longPressure, longRange);
+            output[i - longPeriod + 1] = 100.0 * (value / 7.0);
 
-            // Before the output is written: it may be one of the inputs.
-            int leaving = today - shortPeriod + 1;
-            shortPressure -= PressureAt(low, close, leaving);
-            shortRange -= TrueRangeAt(high, low, close, leaving);
-            leaving = today - middlePeriod + 1;
-            middlePressure -= PressureAt(low, close, leaving);
-            middleRange -= TrueRangeAt(high, low, close, leaving);
-            leaving = today - longPeriod + 1;
-            longPressure -= PressureAt(low, close, leaving);
-            longRange -= TrueRangeAt(high, low, close, leaving);
-            output[today - startIdx] = 100.0 * (value / 7.0);
+            shortPressure -= pressures[i - shortPeriod + 1];
+            shortRange -= ranges[i - shortPeriod + 1];
+            middlePressure -= pressures[i - middlePeriod + 1];
+            middleRange -= ranges[i - middlePeriod + 1];
+            longPressure -= pressures[i - longPeriod + 1];
+            longRange -= ranges[i - longPeriod + 1];
         }
 
         outBegIdx = startIdx;
@@ -154,18 +158,14 @@ public static partial class TAFunc
         return SmaLookback(maxPeriod) + 1;
     }
 
-    // How far the close rose above the true low.
-    private static double PressureAt(double[] low, double[] close, int bar)
-        => close[bar] + TaLibCore.MaxGt(-low[bar], -close[bar - 1]);
-
-    private static (double Pressure, double Range) PressureBefore(double[] high, double[] low, double[] close, int bar, int period)
+    private static (double Pressure, double Range) SumsBefore(double[] pressures, double[] ranges, int bar, int period)
     {
         double pressure = 0.0;
         double range = 0.0;
         for (int i = bar - period + 1; i < bar; i++)
         {
-            pressure += PressureAt(low, close, i);
-            range += TrueRangeAt(high, low, close, i);
+            pressure += pressures[i];
+            range += ranges[i];
         }
 
         return (pressure, range);

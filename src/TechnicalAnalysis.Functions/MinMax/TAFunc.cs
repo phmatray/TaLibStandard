@@ -65,13 +65,11 @@ public static partial class TAFunc
             return Success;
         }
 
-        // Two buffers: the output may be one of the inputs.
+        // A buffer for one of the two: the output may be an input.
         double[] highest = new double[endIdx - startIdx + 1];
-        double[] lowest = new double[highest.Length];
         WindowExtremes.Highest(inReal, startIdx, endIdx, optInTimePeriod, highest);
-        WindowExtremes.Lowest(inReal, startIdx, endIdx, optInTimePeriod, lowest);
+        WindowExtremes.Lowest(inReal, startIdx, endIdx, optInTimePeriod, outMin);
         highest.CopyTo(outMax, 0);
-        lowest.CopyTo(outMin, 0);
 
         outBegIdx = startIdx;
         outNBElement = endIdx - startIdx + 1;

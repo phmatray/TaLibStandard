@@ -4,6 +4,8 @@
 // See the LICENSE file in the project root for the full license text.
 // For more information, visit https://github.com/phmatray/TaLibStandard.
 
+using System.Runtime.CompilerServices;
+
 namespace TechnicalAnalysis.Functions;
 
 /// <summary>
@@ -40,11 +42,12 @@ internal struct RollingMoments(double[] x, double[] y, int period)
     public double Products { get; private set; }
 
     /// <summary>Moves the window's last bar to <paramref name="today"/>: any bar at first, then the next one each time.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void MoveTo(int today)
     {
         if (--_barsLeft < 0)
         {
-            Rebuild(today);
+            this = Rebuilt(this, today);
             return;
         }
 
@@ -55,7 +58,7 @@ internal struct RollingMoments(double[] x, double[] y, int period)
 
         if (SquaresX < Collapsed * _peakXX || SquaresY < Collapsed * _peakYY)
         {
-            Rebuild(today);
+            this = Rebuilt(this, today);
             return;
         }
 
@@ -74,6 +77,14 @@ internal struct RollingMoments(double[] x, double[] y, int period)
         }
 
         return flat ? values[first] : sum / (last - first + 1); // the mean of equal values can be off by a rounding
+    }
+
+    // On a copy: the caller's window can then stay in registers.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static RollingMoments Rebuilt(RollingMoments window, int today)
+    {
+        window.Rebuild(today);
+        return window;
     }
 
     private void Rebuild(int today)
@@ -96,6 +107,7 @@ internal struct RollingMoments(double[] x, double[] y, int period)
         Add(first, -1);
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void Add(int bar, int sign)
     {
         double dx = x[bar] - _originX;
@@ -107,6 +119,7 @@ internal struct RollingMoments(double[] x, double[] y, int period)
         _sumXY += sign * dx * dy;
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void Extract()
     {
         SquaresX = _sumXX - (_sumX * _sumX / period);
